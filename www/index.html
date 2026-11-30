@@ -669,6 +669,10 @@ nav.tabs button svg{padding-inline:12px}
 .ipv-mem{display:flex;flex-wrap:wrap;gap:10px}
 .ipv-u{display:flex;flex-direction:column;align-items:center;gap:3px;width:58px;font-size:11.5px;text-align:center}
 .ipv-u span:last-child{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* v47: settings verse */
+.about-aya{font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",serif!important;font-size:19px;line-height:1.9;color:var(--ink);margin:6px 8px 0;text-align:center}
+.about-ref{font-size:12px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -1390,7 +1394,7 @@ function vSettings(){
   let h=`<h2>${t('settings')}</h2>`;
   h+=`<div class="card"><label style="margin-top:0">${t('look')}</label><div class="seg">${['auto','light','dark'].map(x=>`<button class="${U.theme===x?'on':''}" data-act="theme" data-t="${x}">${t(x)}</button>`).join('')}</div>${remHTML()}${HF?`<label>${t('hadj')}</label><div class="seg">${[-1,0,1].map(x=>`<button class="${(U.hadj||0)===x?'on':''}" data-act="hadj" data-a="${x}"><span class="ltr">${x>0?'+1':x<0?'−1':'0'}</span></button>`).join('')}</div><p class="note">${t('hadjTxt')} ${esc(fmtH(today()))}</p>`:''}`;
   h+=`</div><div class="sec">${t('phone')}</div><div class="card"><button class="btn ghost block red" data-act="reset2">${t('reset')}</button></div>`;
-  h+=`<div class="about"><div class="brand"><span>${esc(t('t1'))}</span></div><div class="mut">تحدياتٌ في الخير بين الأصدقاء</div></div>`;
+  h+=`<div class="about"><div class="brand"><span>${esc(t('t1'))}</span></div><div class="about-aya">أَيْنَ مَا تَكُونُوا يَأْتِ بِكُمُ اللَّهُ جَمِيعًا ۚ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ</div><div class="mut about-ref">البقرة · ١٤٨</div></div>`;
   return h;
 }
 function meDlg(){
@@ -2390,12 +2394,13 @@ async function invPrevDlg(cid,nid){
 }
 function profDlg(u){
   if(!D.users[u])return;const me=u===C.me,shared=myCh(false).filter(c=>memIds(c.id).includes(u));
-  let best=0,days=0;shared.forEach(c=>{const s_=ustats(c,u);best=Math.max(best,s_.streak||0);days+=s_.done||0});
+  const rk=c=>{const st=period([c.id],memIds(c.id),c.start||today(),today());const i=st.findIndex(x=>x.id===u);return i<0||!(st[i].pts>0)?null:i+1};
+  let best=null,days=0;shared.forEach(c=>{days+=ustats(c,u).done||0;const r=rk(c);if(r&&(best===null||r<best))best=r});
   const flw=!!((D.followers||{})[C.me]||{})[u];
   const mine=myCh(false).filter(c=>!memIds(c.id).includes(u)&&cStatus(c)!=='done');
   dialog(`<div class="prof">${av(u)}<h3>${esc(uname(u))}${me?' '+t('you'):''}</h3><div class="mut" style="font-size:13px">${flw&&!me?'يتابعك':''}${flw&&isF(u)?' · صديق':''}</div></div>
-  <div class="pstats"><div><b>${best}</b><span>أفضل سلسلة حالية</span></div><div><b>${days}</b><span>أيام منجزة${me?'':' معك'}</span></div><div><b>${shared.length}</b><span>${me?'تحدياتك':'تحديات مشتركة'}</span></div></div>
-  ${shared.length&&!me?`<div class="sec">في تحدياتكما</div>`+shared.slice(0,6).map(c=>{const s_=ustats(c,u);return `<div class="list-row"><div class="l">${ci(c)}<span class="name">${esc(cname(c))}</span></div><span class="mut">🔥 ${s_.streak} · ${dN(s_.done)}</span></div>`}).join(''):''}
+  <div class="pstats"><div><b>${best||'—'}</b><span>أفضل ترتيب</span></div><div><b>${days}</b><span>أيام منجزة${me?'':' معك'}</span></div><div><b>${shared.length}</b><span>${me?'تحدياتك':'تحديات مشتركة'}</span></div></div>
+  ${shared.length&&!me?`<div class="sec">في تحدياتكما</div>`+shared.slice(0,6).map(c=>{const s_=ustats(c,u);return `<div class="list-row"><div class="l">${ci(c)}<span class="name">${esc(cname(c))}</span></div><span class="mut">${rk(c)?'المركز '+rk(c)+' · ':''}${dN(s_.done)}</span></div>`}).join(''):''}
   ${me?'':`<div class="row" style="margin-top:16px">${isF(u)?`<button class="btn ghost" id="pfu">إلغاء المتابعة</button>`:`<button class="btn" id="pff">＋ متابعة</button>`}${mine.length?`<button class="btn ghost" id="pinv">دعوة إلى تحدٍّ</button>`:''}</div>`}
   <button class="btn ghost block" data-x style="margin-top:8px">${t('close')||'إغلاق'}</button>`,d=>{
     const f=d.querySelector('#pff');if(f)f.onclick=()=>{doFollow(u,true);closeDlg();setTimeout(()=>profDlg(u),50)};
