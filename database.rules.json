@@ -1,0 +1,80 @@
+{
+  "rules": {
+    "cw": {
+      "users": {
+        ".read": "auth != null",
+        "$uid": { ".write": "auth != null && auth.uid === $uid" }
+      },
+      "my": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      },
+      "pub": {
+        ".read": "auth != null",
+        "$cid": { ".write": "auth != null && (!data.exists() || data.child('owner').val() === auth.uid || (data.child('official').val() === true && newData.child('official').val() === true))" }
+      },
+      "ccodes": {
+        "$code": {
+          ".read": "auth != null",
+          ".write": "auth != null && !data.exists()"
+        }
+      },
+      "challenges": {
+        "$cid": {
+          ".read": "auth != null",
+          ".write": "auth != null && ((!data.exists() && (newData.child('owner').val() === auth.uid || newData.child('official').val() === true)) || (data.exists() && data.child('owner').val() === auth.uid))"
+        }
+      },
+      "members": {
+        "$cid": {
+          ".read": "auth != null",
+          "$uid": { ".write": "auth != null && auth.uid === $uid" }
+        }
+      },
+      "scores": {
+        "$cid": {
+          ".read": "auth != null",
+          "$date": { "$uid": { ".write": "auth != null && auth.uid === $uid" } }
+        }
+      },
+      "reacts": {
+        "$cid": {
+          ".read": "auth != null",
+          "$date": { "$target": { "$from": { ".write": "auth != null && auth.uid === $from" } } }
+        }
+      },
+      "recs": {
+        "$cid": {
+          ".read": "auth != null",
+          "$rid": { ".write": "auth != null && ((!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('by').val() === auth.uid || root.child('cw/challenges/' + $cid + '/owner').val() === auth.uid)))" }
+        }
+      },
+      "comments": {
+        "$cid": {
+          ".read": "auth != null",
+          "$id": { ".write": "auth != null && ((!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('by').val() === auth.uid || root.child('cw/challenges/' + $cid + '/owner').val() === auth.uid)))" }
+        }
+      },
+      "nudges": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          "$nid": { ".write": "auth != null && (auth.uid === $uid || (!data.exists() && newData.child('from').val() === auth.uid))" }
+        }
+      },
+      "follows": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      },
+      "followers": {
+        "$uid": {
+          ".read": "auth != null",
+          "$f": { ".write": "auth != null && auth.uid === $f" }
+        }
+      }
+    }
+  }
+}

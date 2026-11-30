@@ -1,0 +1,8 @@
+{
+  "appId": "com.fastabiqu.app",
+  "appName": "فاستبقوا الخيرات",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0A1633"
+  }
+}
