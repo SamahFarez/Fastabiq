@@ -512,6 +512,21 @@ input[type=time]{max-width:160px}
 .lb-row.me+.lb-row{border-top-color:transparent}
 .lb-row.me .name{color:var(--pg2)}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:10px;justify-items:center}
+
+/* welcome screen */
+body.welcome header.top,body.welcome nav.tabs{display:none}
+body.welcome main{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.wel{min-height:calc(100vh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top) + 30px) 4px 10px}
+.wel-moon{width:150px;height:150px;filter:drop-shadow(0 0 18px rgba(243,217,143,.35));animation:wfl 6s ease-in-out infinite}
+@keyframes wfl{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.wel-moon{animation:none}}
+.wel-logo{font-size:46px!important;line-height:1.6;margin-top:6px;justify-content:center}
+.wel-logo::before{display:none}
+.wel-aya{font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",serif;font-size:17px;line-height:1.9;color:var(--ink);margin:4px 0 18px;opacity:.9}
+.wel-aya span{font-size:13px;color:var(--mut);font-family:system-ui,sans-serif}
+.wel-card{width:100%;max-width:420px;text-align:start;padding:20px}
+.wel-card label{font-size:16px}
+.wel-note{color:var(--mut);font-size:13px;margin-top:14px;max-width:320px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -1181,6 +1196,8 @@ function vPeople(){
 }
 function render(){
   applyPrefs();
+  if(!C.me||!D.users[C.me]){renderWelcome();return}
+  document.body.classList.remove('welcome');
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===U.view));
   if(U.view==='dash'||U.view==='cal')document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===U.prev));
   M.innerHTML=U.view==='today'?vToday():U.view==='rank'?vRank():U.view==='ch'?vCh():U.view==='dash'?vDash():U.view==='cal'?vCal():vPeople();
@@ -1840,6 +1857,32 @@ function pushWidget(){
     wg.update({data:JSON.stringify({date:td,hd:h?h.d+' '+hName(h.m):'',hadj:U.hadj||0,total:act.length,done,streak,items,rt:pos(sT),rtn:sT.length,rm:pos(sM),rmn:sM.length,lm:lm?uname(lm):''})});
   }catch(e){}},600);
 }
+
+
+/* first-launch welcome screen (full screen, no app content behind) */
+const MOON_SVG='<svg class="wel-moon" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="wg"><stop offset="0" stop-color="#f6e2a8" stop-opacity=".3"/><stop offset="1" stop-color="#f6e2a8" stop-opacity="0"/></radialGradient><linearGradient id="wm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e3a6"/><stop offset="1" stop-color="#e9c66f"/></linearGradient></defs><circle cx="40" cy="52" r="46" fill="url(#wg)"/><path d="M62 22a30 30 0 1 0 16 46 24 24 0 1 1-16-46z" fill="url(#wm)"/><path transform="translate(78 30) scale(.9)" d="M0-6L1.2-1.2 6 0 1.2 1.2 0 6-1.2 1.2-6 0-1.2-1.2z" fill="#f8e3a6"/><path transform="translate(84 46) scale(.5)" d="M0-6L1.2-1.2 6 0 1.2 1.2 0 6-1.2 1.2-6 0-1.2-1.2z" fill="#fff" fill-opacity=".85"/></svg>';
+function renderWelcome(){
+  document.body.classList.add('welcome');lockDlg=false;
+  document.getElementById('hdr').innerHTML='';fab.hidden=true;
+  const prev=(document.getElementById('on')||{}).value||'';
+  M.innerHTML=`<div class="wel">${MOON_SVG}<div class="brand wel-logo"><span>${esc(t('t1'))}</span></div>
+  <p class="wel-aya">﴿وَلِكُلٍّ وِجْهَةٌ هُوَ مُوَلِّيهَا ۖ فَاسْتَبِقُوا الْخَيْرَاتِ﴾<br><span>البقرة · 148</span></p>
+  <div class="card wel-card"><label for="on" style="margin-top:0">من أنت؟</label><input id="on" maxlength="24" placeholder="اكتب اسمك" value="${esc(prev)}">${nickUI('on')}<p class="err" id="oerr"></p><button class="btn block" style="margin-top:8px" id="ogo">ابدأ</button></div>
+  <p class="wel-note">تحدَّ أصدقاءك في الخير كل يوم، وتابع تقدّمك بالتقويم الهجري.</p></div>`;
+  const fl={anon:false},box=M;bindNick(box,'on',fl);
+  const btn=document.getElementById('ogo'),err=document.getElementById('oerr'),inp=document.getElementById('on');
+  const go=async()=>{const n=inp.value.trim();if(!n){err.textContent=t('needName');inp.focus();return}
+    let id=uid();
+    if(BUILT_IN_KEY&&C.db){btn.disabled=true;btn.textContent='…';await authQ();btn.disabled=false;btn.textContent='ابدأ';
+      if(!AUTH||!AUTH.uid){err.textContent='تحتاج اتصالًا بالإنترنت عند أول تشغيل. تأكد من الاتصال وحاول مرة أخرى.';return}
+      id=AUTH.uid;}
+    C.me=id;save(CFG,C);
+    const used=Object.values(D.users).map(x=>x.color);
+    setPath('users/'+id,{name:n,anon:fl.anon,color:COLORS.find(c=>!used.includes(c))||COLORS[0],code:mkCode(x=>Object.values(D.users).some(y=>y.code===x)),created:Date.now()});
+    U.view='ch';render();window.scrollTo(0,0);pull(true);beat()};
+  btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
+}
+function onboard(){render()}
 
 render();
 if(U.rem&&U.rem.on)schedRem();
