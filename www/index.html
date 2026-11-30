@@ -557,6 +557,72 @@ header.top .hdate b,[lang=ar] .hdate b{font-weight:600;font-size:18px}
 .wel-aya,.wel-aya *{font-family:"Noto Naskh Arabic","Amiri","Geeza Pro","Traditional Arabic",serif!important}
 .brand,.brand *{font-family:"Ruqaa","Noto Naskh Arabic",serif!important}
 .codebox{font-family:"Baloo Bhaijaan 2",system-ui,sans-serif!important}
+
+/* v36: notifications */
+header.top .hdate{margin-inline-start:auto}
+.hbell{position:relative;flex:none;width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);display:grid;place-items:center;padding:0}
+.hbell.on{background:var(--acc);color:#1a1405;border-color:transparent}
+.nbadge{position:absolute;top:-5px;inset-inline-end:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#f0596a;color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.nsect{margin:16px 4px 8px;font-size:13px;color:var(--mut);font-weight:600}
+.nlist{display:flex;flex-direction:column;gap:8px}
+.nitem{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:18px;background:var(--card);border:1px solid var(--line);position:relative}
+.nitem[data-act]{cursor:pointer}
+.nitem.unread{border-color:color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.nitem.unread::before{content:"";position:absolute;top:12px;inset-inline-start:7px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.nitem .av,.nitem .ci{flex:none}
+.nbody{flex:1;min-width:0}
+.nbody b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.nbody .mut{font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nago{display:block;font-size:11.5px;color:var(--mut);opacity:.8;margin-top:2px}
+.nempty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:30px 20px}
+
+/* v38: people */
+.ptabs{margin:4px 0 10px}.ptabs button{display:flex;align-items:center;justify-content:center;gap:6px}
+.pcount{display:inline-block;min-width:22px;padding:0 6px;border-radius:10px;background:color-mix(in srgb,currentColor 14%,transparent);font-size:12px;line-height:20px}
+.pfab{position:fixed;inset-inline-start:max(18px,calc(50vw - 240px));bottom:calc(env(safe-area-inset-bottom) + 88px);height:56px;padding-block:0;padding-inline-start:8px;padding-inline-end:24px;border-radius:28px;border:1px solid rgba(255,240,200,.55);background:linear-gradient(135deg,#ffe7a3 0%,#f3cf73 45%,#d9a93f 100%);color:#2a1d02;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;z-index:6;box-shadow:0 10px 28px rgba(217,169,63,.38),0 2px 0 rgba(255,255,255,.45) inset,0 -3px 8px rgba(120,80,0,.18) inset;animation:pfin .35s ease-out both}
+.pfab .pfi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55);box-shadow:0 1px 3px rgba(120,80,0,.25)}
+.pfab::after{content:"✦";position:absolute;top:-7px;inset-inline-end:10px;font-size:13px;color:#fff3c4;text-shadow:0 0 8px rgba(255,220,120,.9)}
+.pfab:active{transform:scale(.95)}
+@keyframes pfin{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+.plist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.popt{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--soft);color:var(--ink);text-align:start}
+.popt b{display:block;font-size:16px;font-weight:600}.popt .mut{display:block;font-size:13px}
+.codebox.big{font-size:30px;letter-spacing:.18em;text-align:center;padding:16px;margin:10px 0 14px;direction:ltr}
+
+/* v39: ranking */
+.rseg{margin-top:2px}
+.rbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 10px}
+.rlbl{text-align:center;flex:1}.rlbl b{display:block;font-size:18px;font-weight:600}.rlbl span{font-size:12px;color:var(--mut)}
+.rfilter{display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;border-radius:16px;border:1px dashed var(--line);background:transparent;color:var(--ink);font-size:14px;margin-bottom:14px}
+.rfilter span{flex:1;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rfilter i{font-style:normal;color:var(--acc);font-weight:600;font-size:13px}
+.podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:end;gap:8px;margin:6px 0 14px}
+.pd{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.pd.empty{visibility:hidden}
+.pav{position:relative;margin-bottom:6px}.pav .av{width:52px;height:52px;font-size:20px}.p1 .pav .av{width:64px;height:64px;font-size:24px;box-shadow:0 0 0 3px #f3d27a,0 0 22px rgba(243,210,122,.45)}
+.p2 .pav .av{box-shadow:0 0 0 3px #c9d3e6}.p3 .pav .av{box-shadow:0 0 0 3px #d79a63}
+.crown{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:20px}
+.pn{font-size:14px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp{font-size:13px;color:var(--mut);margin:2px 0 6px}.pp small{font-size:11px}
+.pblock{width:100%;border-radius:14px 14px 6px 6px;display:grid;place-items:center;color:#1a1405;font-size:22px;font-weight:700}
+.p1 .pblock{height:84px;background:linear-gradient(180deg,#ffe7a3,#d9a93f)}
+.p2 .pblock{height:62px;background:linear-gradient(180deg,#eef2fa,#aab6cc)}
+.p3 .pblock{height:48px;background:linear-gradient(180deg,#f2c39a,#c07a45)}
+.pd.me .pn{color:var(--acc)}
+.rme{margin:2px 2px 14px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);font-size:14px}
+.rme b{color:var(--acc)}
+.rhall summary,.rhow summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:6px}
+.rhall summary::-webkit-details-marker,.rhow summary::-webkit-details-marker{display:none}
+.rhall summary::after,.rhow summary::after{content:"⌄";margin-inline-start:auto;opacity:.6}
+.rhall[open] summary::after,.rhow[open] summary::after{content:"⌃"}
+.rhs{margin:12px 2px 4px;font-size:12px}
+.rhow{margin:4px 4px 20px;color:var(--mut);font-size:14px}.rhow p{margin:8px 0 0;line-height:1.6}
+
+/* v40: floating banner */
+.fban{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 10px);z-index:60;transform:translateY(-140%);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s;pointer-events:none;max-width:520px;margin:0 auto}
+.fban.show{transform:none;opacity:1;pointer-events:auto}
+.fbi{display:flex;align-items:center;gap:10px;padding:12px;border-radius:20px;background:color-mix(in srgb,var(--card) 92%,#000);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.fbb{flex:1;min-width:0}.fbb b{display:block;font-size:15px;font-weight:600}.fbb span{display:block;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fbx{width:28px;height:28px;border-radius:50%;border:0;background:var(--soft);color:var(--mut);font-size:16px;flex:none}
 </style>
 </head>
 <body>
@@ -638,7 +704,7 @@ doneRule:'منجز = 2 نقطة',low:'الأقل يفوز',high:'الأعلى ي
 day:'يوم',week:'أسبوع',month:'شهر',fin:'انتهى',notStart:'لم يبدأ',inProg:'جارٍ',wWeek:'فائز الأسبوع',lWeek:'المتصدر هذا الأسبوع',wMonth:'بطل الشهر',lMonth:'السباق على لقب بطل الشهر',
 noRes:'لا نتائج بعد',win1:'فوز بيوم واحد',winN:'فوز بـ {n} أيام',all:'كل تحدياتي',everyone:'الجميع',following:'من أتابعهم',
 hMonths:'أبطال الشهر',hMonthsE:'يُتوَّج أول بطل عند نهاية الشهر.',hWeeks:'فائزو الأسابيع',hWeeksE:'يُتوَّج أول فائز مساء الأحد.',
-rules:'النقاط لكل تحدٍّ يوميًا: في التحديات الرقمية 3 نقاط للأفضل، و2 للثاني، و1 لكل من سجّل نتيجة. التحديات من نوع «منجز» تعطي نقطتين. عند التعادل يتشارك اللاعبون المركز الأعلى. صاحب أكثر النقاط يفوز باليوم، والأسبوع من الاثنين إلى الأحد.',
+rules:'النقاط لكل تحدٍّ يوميًا: في التحديات الرقمية 3 نقاط للأفضل، و2 للثاني، و1 لكل من سجّل نتيجة. التحديات من نوع «منجز» تعطي نقطتين. عند التعادل يتشارك اللاعبون المركز الأعلى. صاحب أكثر النقاط يفوز باليوم، والأسبوع من السبت إلى الجمعة.',
 tDone:'منجز / غير منجز',tNum:'رقم',open:'فتح',myCh:'تحدياتي',arch:'المؤرشفة',discover:'اكتشاف',fromF:'من أشخاص تتابعهم',allPub:'التحديات العامة',noPub:'لا توجد تحديات عامة للانضمام حاليًا.',
 joinB:'انضمام',joinCode:'الانضمام برمز',codeLbl:'رمز التحدي',codePh:'مثال: K7Q2XM',badCode:'لا يوجد تحدٍّ بهذا الرمز.',alreadyIn:'أنت مشترك في هذا التحدي بالفعل.',joinedCh:'انضممت إلى «{n}»',
 m1:'عضو واحد',mN:'{n} أعضاء',by:'بواسطة {n}',chCode:'الرمز الخاص',shareCode:'مشاركة الرمز',copy:'نسخ',share:'مشاركة',membersT:'الأعضاء',
@@ -690,7 +756,7 @@ const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
 const addDays=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
 const today=()=>key(new Date());
-const weekStart=k=>{const d=parse(k);d.setDate(d.getDate()-(d.getDay()+6)%7);return key(d)};
+const weekStart=k=>{const d=parse(k);d.setDate(d.getDate()-(d.getDay()+1)%7);return key(d)}; /* week: Saturday → Friday */
 const monthStart=k=>k.slice(0,8)+'01';
 const monthEnd=k=>{const d=parse(monthStart(k));d.setMonth(d.getMonth()+1);d.setDate(0);return key(d)};
 const addMonths=(k,n)=>{const d=parse(monthStart(k));d.setMonth(d.getMonth()+n);return key(d)};
@@ -951,7 +1017,7 @@ async function stream_old(){
 }
 function stopStream(){try{ES&&ES.close()}catch(e){}ES=null}
 setInterval(()=>{if(!document.hidden&&(!ES||ES.readyState!==1))pull()},20000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStream();else{pull().then(stream)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStream();else{lastUsers=0;pull().then(stream)}});
 window.addEventListener('online',pull);
 
 
@@ -1276,7 +1342,7 @@ function swatchSel(d,cur){let v=cur;d.querySelectorAll('.sw').forEach(b=>b.oncli
 function vSettings(){
   let h=`<h2>${t('settings')}</h2>`;
   h+=`<div class="card"><label style="margin-top:0">${t('look')}</label><div class="seg">${['auto','light','dark'].map(x=>`<button class="${U.theme===x?'on':''}" data-act="theme" data-t="${x}">${t(x)}</button>`).join('')}</div>${remHTML()}${HF?`<label>${t('hadj')}</label><div class="seg">${[-1,0,1].map(x=>`<button class="${(U.hadj||0)===x?'on':''}" data-act="hadj" data-a="${x}"><span class="ltr">${x>0?'+1':x<0?'−1':'0'}</span></button>`).join('')}</div><p class="note">${t('hadjTxt')} ${esc(fmtH(today()))}</p>`:''}`;
-  h+=`</div><div class="sec">${t('phone')}</div><div class="card"><button class="btn ghost block red" data-act="reset">${t('reset')}</button></div>`;
+  h+=`</div><div class="sec">${t('phone')}</div><div class="card"><button class="btn ghost block red" data-act="reset2">${t('reset')}</button></div>`;
   h+=`<div class="about"><div class="brand"><span>${esc(t('t1'))}</span></div><div class="mut">تحدياتٌ في الخير بين الأصدقاء</div></div>`;
   return h;
 }
@@ -1454,7 +1520,7 @@ scoreNote:'نقطتان لمن أنجز، ونقطة لمن أنجز جزئيً�
 todayDone:'سجّلت اليوم {a} من {b}',moreBtn:'الأعضاء والإعدادات',savedLv:'تم التسجيل'};
 W.lvE='معذور';W.lvEs='لعذر شرعي';W.scoreNote='نقطتان لمن أنجز أو كان معذورًا (مرض، سفر، حيض…)، ونقطة لمن أنجز جزئيًا. الترتيب يقيس الاستمرارية لا الكمية، والكميات تبقى خاصة بكل شخص.';
 W.sub='{d} · سلسلة {s}';Object.assign(L.ar,W);L.ar.m1='1 عضو';L.ar.mN='{n} عضو';Object.assign(L.en,W);
-L.ar.needServer='تحتاج اتصالًا بالإنترنت لرؤية التحديات العامة والأصدقاء.';L.ar.offMode='غير متصل';L.ar.rules=W.scoreNote+' صاحب أكثر النقاط يفوز باليوم، والأسبوع من الاثنين إلى الأحد.';
+L.ar.needServer='تحتاج اتصالًا بالإنترنت لرؤية التحديات العامة والأصدقاء.';L.ar.offMode='غير متصل';L.ar.rules=W.scoreNote+' صاحب أكثر النقاط يفوز باليوم، والأسبوع من السبت إلى الجمعة.';
 if(U.view==='today')U.view='ch';
 let AMT=load('cw2_amt',{});const amtK=(cid,k)=>cid+'|'+k;
 const lvl=v=>v==='g'||v==='e'||v===true?2:v==='p'?1:v==='n'?0:(typeof v==='number'&&isFinite(v))?2:null;
@@ -1516,11 +1582,11 @@ function dMe(c,p){
     const rv=((D.scores[id]||{})[k]||{})[C.me],cur=rv==='e'?'e':rv==='p'?'p':rv==='n'?'n':lvl(rv)===2?'g':null;
     h+=`<div class="card"><div class="qrow"><b>${t('todayQ')}</b>${canY?`<div class="seg mini2"><button class="${k===td?'on':''}" data-act="dk" data-k="t">${t('today')}</button><button class="${k===y?'on':''}" data-act="dk" data-k="y">${t('yest')}</button></div>`:''}</div>
     <div class="lv3 lv4">${[[2,'g','lvG','lvGs','ok'],[1,'p','lvP','lvPs','pt'],[0,'n','lvN','lvNs','no'],[2,'e','lvE','lvEs','ex']].map(([l,v,a,b,cls])=>`<button class="lv ${cls}${cur===v?' on':''}" data-act="lvl" data-v="${v}" data-k="${k}">${LVI[cls]}<b>${t(a)}</b><span>${t(b)}</span></button>`).join('')}</div>`;
-    if(cunit(c)){const a=AMT[amtK(id,k)];h+=`<label for="amt">${t('amtL')}</label><div class="entry" style="margin-top:0"><input id="amt" class="amtin" type="number" inputmode="decimal" step="any" min="0" data-k="${k}" value="${a!=null?esc(a):''}"><span class="unit">${esc(cunit(c))}</span></div>`}
+    {const a=myQty(c,k);h+=`<label for="amt">${c.share?'كميتك (يراها أعضاء التحدي)':t('amtL')}</label><div class="entry" style="margin-top:0"><input id="amt" class="amtin" type="number" inputmode="decimal" step="any" min="0" data-k="${k}" value="${a!=null?esc(a):''}" placeholder="${c.share?'مثال: 10':'اختياري'}">${cunit(c)?`<span class="unit">${esc(cunit(c))}</span>`:''}</div>`}
     h+=`</div>`;
   }
   const tiles=[[us.streak,t('streak')],[us.bestRun,t('bestStreak')],[us.good,t('lvG')]];
-  if(cunit(c)){const tot=Object.keys(AMT).filter(x=>x.startsWith(id+'|')).reduce((s,x)=>s+(+AMT[x]||0),0);tiles.push([(Math.round(tot*100)/100)+' <small style="font-size:12px">'+esc(cunit(c))+'</small>',t('amtTotal')])}
+  {const tot=c.share?qtyTot(c,C.me):Object.keys(AMT).filter(x=>x.startsWith(id+'|')).reduce((s,x)=>s+(+AMT[x]||0),0);if(tot||c.share||cunit(c))tiles.push([(Math.round(tot*100)/100)+' <small style="font-size:12px">'+esc(cunit(c))+'</small>',t('amtTotal')])}
   h+=`<div class="tiles ${tiles.length===3?'t3':'t2'}">${tiles.map(([v,l])=>`<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
   const sc=D.scores[id]||{},sp=cSpan(c),gs=c.start||sp.s,ge=c.days?cEnd(c):td,gd=range(c.days?gs:(dd(gs,td)>59?addDays(td,-59):gs),ge).filter(x=>c.dow==null||parse(x).getDay()===c.dow);
   const cell=x=>{if(x>td)return 'fut';const rv=(sc[x]||{})[C.me];if(rv==='e')return 'exc';const l=lvl(rv);return l===2?'win':l===1?'log':x===td?'td':'miss'};
@@ -1538,7 +1604,7 @@ function dAbout(c){
   return h+`<div class="row">${own?`<button class="btn ghost" data-act="dedit">${t('edit')}</button>`:''}<button class="btn ghost${own?'':' red'}" data-act="info" data-id="${esc(c.id)}">${own?t('moreBtn'):t('leaveCh')}</button></div>`;
 }
 function chDlg(id){
-  const c=id?D.challenges[id]:null;let vis=c?(c.vis||'public'):'public',icon=c?icoK(c):'star8',stc=c&&c.start?'keep':'today';
+  const c=id?D.challenges[id]:null;let vis=c?(c.vis||'public'):'public',icon=c?icoK(c):'star8',stc=c&&c.start?'keep':'today',mode=c&&c.share?'qty':'done';
   const stOpts=(c&&c.start?[['keep',fmtShort(c.start)]]:[]).concat([['today',t('today')],['tom',t('tom')]],HF?[['nexth',t('firstOf',{m:hName(hij(hNext(today())).m)})]]:[]);
   const PRE=[21,30,40,66];let dur=c?(c.days||0):30;if(dur&&!PRE.includes(dur))dur='custom';
   dialog(`<h3>${c?t('editC'):t('newC')}</h3><label for="cn">${t('name')}</label><input id="cn" maxlength="40" placeholder="${esc(t('cPh'))}" value="${esc(c?c.name:'')}">
@@ -1548,14 +1614,17 @@ function chDlg(id){
   <label>${t('startLbl')}</label><div class="chips wrap" id="cst">${stOpts.map(([k,l])=>`<button class="chip" data-s="${k}">${esc(l)}</button>`).join('')}</div>
   <label for="crl">${t('rulesL')}</label><textarea id="crl" class="txt" maxlength="1000" placeholder="${esc(t('rulesPh'))}">${esc(c&&c.rules||'')}</textarea>
   ${c?'':`<label for="crc">${t('recsL')}</label><textarea id="crc" class="txt" maxlength="1000" placeholder="${esc(t('recsPh'))}"></textarea>`}
-  <label for="cu">${t('unitL')}</label><input id="cu" maxlength="14" placeholder="${esc(t('unitPh'))}" value="${esc(c?c.unit||'':'')}"><p class="note">${t('unitTxt')}</p>
+  <label>طريقة التسجيل</label><div class="seg" id="cmode"><button data-m="done">أنجزته أم لا</button><button data-m="qty">بالكمية</button></div><p class="note" id="mtxt"></p>
+  <label for="cu">${t('unitL')}</label><input id="cu" maxlength="14" placeholder="${esc(t('unitPh'))}" value="${esc(c?c.unit||'':'')}">
   <label>${t('vis')}</label><div class="seg" id="cvis"><button data-v="public">${t('pub')}</button><button data-v="private">${t('priv')}</button></div><p class="note" id="vtxt"></p>
   <p class="err" id="cerr"></p><div class="row"><button class="btn ghost" data-x>${t('cancel')}</button><button class="btn" id="csave">${t('save')}</button></div>`,d=>{
     const sync=()=>{
+      d.querySelectorAll('#cmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));d.querySelector('#mtxt').textContent=mode==='qty'?'يسجّل كل مشارك كميته (مثل عدد الصفحات)، وتظهر الكميات لأعضاء التحدي ويُرتَّبون حسب مجموعها.':'يسجّل كل مشارك أنجزته أو لا، ويمكنه إضافة كميته لنفسه فقط، لا يراها غيره.';
       d.querySelectorAll('#cvis button').forEach(b=>b.classList.toggle('on',b.dataset.v===vis));d.querySelector('#vtxt').textContent=vis==='private'?t('privTxt'):t('pubTxt');
       d.querySelectorAll('#cdur button').forEach(b=>b.classList.toggle('on',b.dataset.d===String(dur)));d.querySelector('#cdays').hidden=dur!=='custom';
       d.querySelectorAll('#cst button').forEach(b=>b.classList.toggle('on',b.dataset.s===stc));d.querySelectorAll('#cic button').forEach(b=>b.classList.toggle('on',b.dataset.i===icon))};
     d.querySelectorAll('#cvis button').forEach(b=>b.onclick=()=>{vis=b.dataset.v;sync()});
+    d.querySelectorAll('#cmode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;sync()});
     d.querySelectorAll('#cdur button').forEach(b=>b.onclick=()=>{dur=b.dataset.d==='custom'?'custom':+b.dataset.d;sync()});
     d.querySelectorAll('#cst button').forEach(b=>b.onclick=()=>{stc=b.dataset.s;sync()});
     d.querySelectorAll('#cic button').forEach(b=>b.onclick=()=>{icon=b.dataset.i;sync()});sync();
@@ -1566,7 +1635,7 @@ function chDlg(id){
       const start=stc==='keep'?c.start:stc==='tom'?addDays(today(),1):stc==='nexth'?hNext(today()):today();
       const unit=d.querySelector('#cu').value.trim(),nid=id||uid();
       const code=(c&&c.code)||mkCode(x=>chs().some(y=>y.code===x));
-      setPath('challenges/'+nid,{name:n,type:unit?'number':'done',unit,low:false,vis,code,start,icon,rules:d.querySelector('#crl').value.trim(),days:days||0,owner:c?c.owner||C.me:C.me,arch:c?!!c.arch:false,created:c?c.created||Date.now():Date.now()});
+      setPath('challenges/'+nid,{name:n,type:mode==='qty'?'number':'done',share:mode==='qty',unit:unit||(mode==='qty'?'مرة':''),low:false,vis,code,start,icon,rules:d.querySelector('#crl').value.trim(),days:days||0,owner:c?c.owner||C.me:C.me,arch:c?!!c.arch:false,created:c?c.created||Date.now():Date.now()});
       if(!c){setPath('members/'+nid+'/'+C.me,true);const rc=d.querySelector('#crc');if(rc)rc.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,20).forEach((x,i)=>setPath('recs/'+nid+'/'+uid(),{by:C.me,text:x.slice(0,80),note:'',link:'',at:Date.now()+i}))}
       closeDlg();toast(c?t('cUpd'):t('cNew'));
       if(c)render();else{openDash(nid);U.dt='me';}
@@ -1577,13 +1646,17 @@ M.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='dt'){U.dt=b.dataset.t;render()}
   else if(a==='dk'){U.dk=b.dataset.k;render()}
-  else if(a==='lvl'){const p=`scores/${U.dash}/${b.dataset.k}/${C.me}`,cur=getP(D,p);setPath(p,cur===b.dataset.v?null:b.dataset.v);render();toast(t('savedLv'))}
+  else if(a==='lvl'){const p=`scores/${U.dash}/${b.dataset.k}/${C.me}`,cur=getP(D,p);const sh=(D.challenges[U.dash]||{}).share;if(sh&&typeof cur==='number'&&b.dataset.v==='g'){toast('سجّلت كميتك لهذا اليوم');return}setPath(p,cur===b.dataset.v?null:b.dataset.v);render();toast(t('savedLv'))}
 });
 M.addEventListener('change',e=>{
   const el=e.target;if(!el.classList.contains('amtin'))return;
   const k=amtK(U.dash,el.dataset.k),v=el.value.trim();
   if(v===''||!isFinite(+v))delete AMT[k];else AMT[k]=+v;
-  save('cw2_amt',AMT);render();toast(t('saved'));
+  save('cw2_amt',AMT);
+  const c_=D.challenges[U.dash],p_=`scores/${U.dash}/${el.dataset.k}/${C.me}`,cur_=getP(D,p_);
+  if(c_&&c_.share){if(v!==''&&isFinite(+v)&&+v>0)setPath(p_,+v);else if(typeof cur_==='number')setPath(p_,v===''?null:'n')}
+  else if(v!==''&&isFinite(+v)&&+v>0&&cur_==null)setPath(p_,'g');
+  render();toast(t('saved'));
 });
 
 
@@ -1703,7 +1776,7 @@ function weekStats(){
   return {done,possible,pct:possible?Math.round(done/possible*100):0,pos,n:st.length,best:Math.max(0,...cs.map(c=>ustats(c,C.me).streak))};
 }
 function weeklyHTML(){
-  const td=today(),wd=parse(td).getDay();if(wd!==5&&wd!==6)return '';
+  const td=today(),wd=parse(td).getDay();if(wd!==4&&wd!==5)return '';
   if(load('cw2_wk','')===weekStart(td))return '';if(!myCh(false).length)return '';
   const w=weekStats();
   return `<div class="card wkly"><div class="ch-head"><b style="font-size:17px">ملخص أسبوعك</b><button class="rx sm" data-act="wkx" aria-label="×">×</button></div>
@@ -1753,7 +1826,7 @@ function remHTML(){
 M.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,td=today();
   if(a==='react'){const p=`reacts/${U.dash}/${td}/${b.dataset.u}/${C.me}`,cur=getP(D,p);setPath(p,cur===b.dataset.r?null:b.dataset.r);render()}
-  else if(a==='nudge'){const id=U.dash+'_'+td+'_'+C.me;setPath('nudges/'+b.dataset.u+'/'+id,{from:C.me,cid:U.dash,at:Date.now()});render();toast('تم إرسال التذكير إلى '+uname(b.dataset.u))}
+  else if(a==='nudge'){const id=U.dash+'_'+td+'_'+C.me;setPath('nudges/'+b.dataset.u+'/'+id,{from:C.me,fn:uname(C.me),cid:U.dash,n:cname(D.challenges[U.dash]),at:Date.now()});render();toast('تم إرسال التذكير إلى '+uname(b.dataset.u))}
   else if(a==='nopen'){setPath('nudges/'+C.me+'/'+b.dataset.id,null);openDash(b.dataset.c)}
   else if(a==='ndel'){setPath('nudges/'+C.me+'/'+b.dataset.id,null);render()}
   else if(a==='csend'){const ta=document.getElementById('cmt'),v=(ta&&ta.value||'').trim();if(!v)return;setPath('comments/'+U.dash+'/'+uid(),{by:C.me,text:v.slice(0,280),at:Date.now()});render();toast('تم نشر التعليق')}
@@ -1789,7 +1862,7 @@ async function get(path,shallow){
   const q=await authQ();const r=await fetch(DBR()+path+'.json'+q+(shallow?(q?'&':'?')+'shallow=true':''));
   if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
 }
-function pubStub(c,id){return {name:c.name,tl:c.tl||null,ul:c.ul||null,unit:c.unit||'',type:c.type,icon:c.icon||null,tpl:c.tpl||null,owner:c.owner||'',start:c.start||null,days:c.days||0,dow:c.dow==null?null:c.dow,vis:'public',official:!!c.official,code:c.code||null,created:c.created||0}}
+function pubStub(c,id){return {name:c.name,tl:c.tl||null,ul:c.ul||null,unit:c.unit||'',type:c.type,icon:c.icon||null,tpl:c.tpl||null,owner:c.owner||'',start:c.start||null,days:c.days||0,dow:c.dow==null?null:c.dow,vis:'public',official:!!c.official,code:c.code||null,created:c.created||0,share:!!c.share}}
 function q_(p,v){Q[p]=(v===undefined?null:v)}
 function setPath(p,v){
   const m=p.match(/^challenges\/([^/]+)/),existed=m&&!!D.challenges[m[1]];
@@ -1847,7 +1920,10 @@ async function lightPoll(){
   const jobs=[get('nudges/'+me).then(v=>{D.nudges[me]=v||{}})];
   act.forEach(c=>{jobs.push(get('scores/'+c.id+'/'+td).then(v=>{(D.scores[c.id]=D.scores[c.id]||{})[td]=v||{}}));jobs.push(get('reacts/'+c.id+'/'+td).then(v=>{(D.reacts[c.id]=D.reacts[c.id]||{})[td]=v||{}}))});
   if(U.view==='dash'&&U.dash){const id=U.dash;jobs.push(get('scores/'+id+'/'+y).then(v=>{(D.scores[id]=D.scores[id]||{})[y]=v||{}}));if(U.dt==='about'){jobs.push(get('comments/'+id).then(v=>{D.comments[id]=v||{}}));jobs.push(get('recs/'+id).then(v=>{D.recs[id]=v||{}}))}}
-  if(Date.now()-lastUsers>3*60e3){jobs.push(get('users').then(v=>{if(v)D.users=v}));act.forEach(c=>jobs.push(get('members/'+c.id).then(v=>{if(v)D.members[c.id]=v})));lastUsers=Date.now()}
+  jobs.push(get('pub',true).then(async ks=>{if(!ks)return;const miss=Object.keys(ks).filter(id=>!D.challenges[id]);
+    for(const id in D.challenges){const c=D.challenges[id];if(c&&c.vis!=='private'&&!c.official&&!ks[id]&&!isMem(id)&&c.owner!==me)delete D.challenges[id]}
+    const got=await Promise.all(miss.slice(0,20).map(id=>get('pub/'+id).then(v=>[id,v]).catch(()=>[id,null])));got.forEach(([id,v])=>{if(v&&!D.challenges[id])D.challenges[id]=v})}));
+  if(Date.now()-lastUsers>45e3){jobs.push(get('users').then(v=>{if(v)D.users=v}));act.forEach(c=>jobs.push(get('members/'+c.id).then(v=>{if(v)D.members[c.id]=v})));lastUsers=Date.now()}
   await Promise.all(jobs.map(j=>j.catch(()=>{})));overlayQ();
 }
 async function pull(force){
@@ -1961,7 +2037,7 @@ function inviteDlg(cid){
     const msg=t('shareChMsg',{n:cname(c),c:c.code||''});
     d.querySelector('#vcopy').onclick=()=>copyText(c.code||'');
     d.querySelector('#vshare').onclick=()=>shareText(msg);
-    const send=u=>{setPath('nudges/'+u+'/inv_'+cid+'_'+C.me,{t:'inv',from:C.me,cid,n:cname(c),at:Date.now()});toast('تم إرسال الدعوة إلى '+uname(u))};
+    const send=u=>{setPath('nudges/'+u+'/inv_'+cid+'_'+C.me,{t:'inv',from:C.me,fn:uname(C.me),cid,n:cname(c),at:Date.now()});toast('تم إرسال الدعوة إلى '+uname(u))};
     d.querySelectorAll('[data-iu]').forEach(b=>b.onclick=()=>{send(b.dataset.iu);b.disabled=true;b.textContent='تمت الدعوة';b.classList.add('ghost')});
     d.querySelector('#vgo').onclick=async()=>{const v=d.querySelector('#vcode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),err=d.querySelector('#verr');if(!v)return;
       if(C.db&&Date.now()-lastUsers>30000){const u_=await get('users').catch(()=>null);if(u_){D.users=u_;lastUsers=Date.now()}}
@@ -1981,6 +2057,227 @@ M.addEventListener('click',async e=>{
 });
 
 if(C.me&&D.users[C.me]&&!D.users[C.me].pic)setPath('users/'+C.me+'/pic',PFPK[Math.floor(Math.random()*PFPK.length)]);
+/* ---------- v36: notifications center ---------- */
+let nRead=load('cw2_nread',{}),flSeen=load('cw2_flseen',null);
+const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" fill="currentColor" fill-opacity=".14"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>';
+function notifList(){
+  if(!C.me)return [];
+  const out=[],td=today(),now=Date.now(),me=C.me;
+  // invites
+  myInvites().forEach(n=>out.push({id:'n:'+n.id,at:n.at,kind:'inv',who:n.from,title:`${uname(n.from)} يدعوك`,sub:`إلى تحدي «${n.n||''}»`,btn:`<button class="btn small" data-act="ijoin" data-id="${esc(n.id)}" data-c="${esc(n.cid)}">انضمام</button>`,del:n.id}));
+  // reminders from friends
+  myNudges().forEach(n=>out.push({id:'n:'+n.id,at:n.at,kind:'nudge',who:n.from,title:`تذكير من ${uname(n.from)}`,sub:`لا تنسَ «${cname(D.challenges[n.cid])}» اليوم`,open:n.cid,del:n.id}));
+  // cheers on my logs (today)
+  myCh(false).forEach(c=>{const r=rxOf(c.id,td,me);for(const f in r)if(D.users[f]&&RX[r[f]])out.push({id:'rx:'+c.id+':'+td+':'+f+':'+r[f],at:(nRead['rx:'+c.id+':'+td+':'+f+':'+r[f]])||now-1,kind:'cheer',who:f,title:`${uname(f)}: ${RX[r[f]]}`,sub:`على إنجازك في «${cname(c)}»`,open:c.id})});
+  // comments by others (last 3 days)
+  myCh(false).forEach(c=>{const cm=D.comments[c.id]||{};for(const k in cm){const x=cm[k];if(x&&x.text&&x.by&&x.by!==me&&D.users[x.by]&&now-(x.at||0)<3*864e5)out.push({id:'cm:'+c.id+':'+k,at:x.at,kind:'cmt',who:x.by,title:`${uname(x.by)} علّق`,sub:`في «${cname(c)}»: ${String(x.text).slice(0,70)}`,open:c.id,tab:'about'})}});
+  // new followers
+  const fl=Object.keys((D.followers||{})[me]||{});
+  if(!flSeen){flSeen={};fl.forEach(u=>flSeen[u]=1);save('cw2_flseen',flSeen)}
+  let chg=false;fl.forEach(u=>{if(!flSeen[u]){flSeen[u]=now;chg=true}});if(chg)save('cw2_flseen',flSeen);
+  fl.forEach(u=>{const at=flSeen[u];if(at>1&&now-at<7*864e5&&D.users[u])out.push({id:'fl:'+u,at,kind:'fol',who:u,title:`${uname(u)} بدأ بمتابعتك`,sub:'يمكنك متابعته أيضًا من «الأشخاص»'})});
+  // app reminders
+  const act=myCh(false).filter(c=>cStatus(c)==='on'&&inWin(c,td));
+  const left=act.filter(c=>lvl(((D.scores[c.id]||{})[td]||{})[me])===null);
+  const hr=new Date().getHours(),rh=(U.rem&&U.rem.on&&U.rem.time)?(+U.rem.time.split(':')[0]||17):12;
+  if(left.length&&hr>=rh)out.push({id:'rm:'+td,at:new Date().setHours(rh,0,0,0),kind:'rem',title:'لم تسجّل يومك بعد',sub:left.length===1?`«${cname(left[0])}» بانتظارك`:`${left.length} تحديات بانتظارك: ${left.slice(0,3).map(cname).join('، ')}`,open:left.length===1?left[0].id:null});
+  const tm=addDays(td,1);
+  myCh(false).forEach(c=>{
+    if(c.start===tm)out.push({id:'st:'+c.id,at:new Date().setHours(8,0,0,0),kind:'soon',title:'يبدأ غدًا',sub:`تحدي «${cname(c)}» يبدأ غدًا إن شاء الله`,open:c.id});
+    if(cEnd(c)===td)out.push({id:'en:'+c.id+':'+td,at:new Date().setHours(8,0,0,0),kind:'end',title:'اليوم الأخير',sub:`اليوم آخر يوم في «${cname(c)}». أنهِه بقوة!`,open:c.id});
+  });
+  return out.sort((a,b)=>b.at-a.at);
+}
+const nUnread=()=>notifList().filter(n=>!nRead[n.id]).length;
+const NK={inv:['users','#3d5bd0'],nudge:['bell','#c97a16'],cheer:['heart','#d4486a'],cmt:['chat','#13907d'],fol:['users','#7a46c9'],rem:['bell','#b98a1c'],soon:['calmoon','#4a5bd4'],end:['target','#e08a1e']};
+function nIcon(n){if(n.who)return av(n.who);const k=NK[n.kind]||['bell','#6b6480'];return `<span class="ci" style="--ic:${k[1]}">${k[0]==='bell'?BELL:svgI(k[0])}</span>`}
+function vNotif(){
+  const L_=notifList();
+  let h=`<div class="dhead"><button class="icon sm" data-act="back" aria-label="رجوع">‹</button><span class="ci" style="--ic:#b98a1c">${BELL}</span><div style="flex:1"><h2 class="dname">الإشعارات</h2><div class="mut" style="font-size:13px">الدعوات والتذكيرات والتفاعلات</div></div></div>`;
+  if(!L_.length)return h+`<div class="card empty nempty"><span class="ci" style="--ic:#4a5bd4">${BELL}</span><b>لا توجد إشعارات</b><div class="mut">ستظهر هنا الدعوات وتذكيرات أصدقائك وتشجيعهم.</div></div>`;
+  const grp={'اليوم':[],'سابقًا':[]};const st=new Date().setHours(0,0,0,0);
+  L_.forEach(n=>grp[n.at>=st?'اليوم':'سابقًا'].push(n));
+  for(const g in grp){if(!grp[g].length)continue;h+=`<div class="sect nsect">${g}</div><div class="nlist">`;
+    h+=grp[g].map(n=>`<div class="nitem${nRead[n.id]?'':' unread'}"${n.open?` data-act="nfopen" data-c="${esc(n.open)}" data-t="${n.tab||''}"`:''}>${nIcon(n)}<div class="nbody"><b>${esc(n.title)}</b><div class="mut">${esc(n.sub)}</div><span class="nago">${ago(n.at)}</span></div>${n.btn||''}${n.del?`<button class="rx" data-act="ndel" data-id="${esc(n.del)}" aria-label="حذف">×</button>`:''}</div>`).join('')+'</div>'}
+  return h;
+}
+function markNRead(){let ch=false;notifList().forEach(n=>{if(!nRead[n.id]){nRead[n.id]=n.kind==='cheer'?Date.now():1;ch=true}});
+  const keep={},lim=Date.now()-30*864e5;for(const k in nRead){if(!(typeof nRead[k]==='number'&&nRead[k]>1&&nRead[k]<lim))keep[k]=nRead[k]}nRead=keep;
+  if(ch)save('cw2_nread',nRead)}
+const _hdr36=headerHTML;
+headerHTML=function(){
+  const base=_hdr36();if(!C.me)return base;const n=nUnread();
+  return base+`<button class="hbell${U.view==='notif'?' on':''}" id="bellBtn" aria-label="الإشعارات">${BELL}${n?`<i class="nbadge">${n>9?'9+':n}</i>`:''}</button>`;
+};
+const _render36=render;
+render=function(){
+  if(U.view==='notif'&&C.me&&D.users[C.me]){
+    applyPrefs();document.body.classList.remove('welcome');
+    document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',false));
+    M.innerHTML=vNotif();fab.hidden=true;markNRead();
+    document.getElementById('hdr').innerHTML=headerHTML();const pb=document.getElementById('presBtn');if(pb)pb.onclick=()=>presDlg();
+    bindBell();renderSync();pushWidget();return;
+  }
+  _render36();bindBell();
+};
+function bindBell(){const b=document.getElementById('bellBtn');if(b)b.onclick=()=>{if(U.view==='notif'){U.view=U.prev||'ch'}else{if(U.view!=='dash'&&U.view!=='cal')U.prev=U.view;U.view='notif'}render();window.scrollTo(0,0)}}
+M.addEventListener('click',e=>{
+  if(e.target.closest('button'))return;
+  const b=e.target.closest('[data-act="nfopen"]');if(!b)return;
+  const cid=b.dataset.c,tab=b.dataset.t;if(!D.challenges[cid])return;
+  const back=U.prev;openDash(cid);U.prev=back||'ch';if(tab){U.dt=tab;render()}
+});
+
+/* ---------- v37: one account per phone, owner can remove members ---------- */
+Object.assign(L.ar,{reset:'حذف حسابي والبدء من جديد',resetQ:'حذف حسابك؟',resetTxt:'سيُحذف اسمك وتخرج من كل تحدياتك عند الجميع، وتُنقل تحدياتك التي أنشأتها إلى عضو آخر (أو تُحذف إن كنت وحدك). لتغيير اسمك فقط استخدم «تعديل» في صفحة الأشخاص.',resetB:'حذف الحساب'});
+async function wipeAccount(){
+  const me=C.me;if(!me)return;
+  if(C.db&&BUILT_IN_KEY){
+    const body={};
+    try{
+      const my=await get('my/'+me).catch(()=>null)||{};const ids=new Set([...Object.keys(my),...Object.keys(D.challenges).filter(id=>isMem(id)||(D.challenges[id]&&D.challenges[id].owner===me))]);
+      for(const id of ids){
+        body['members/'+id+'/'+me]=null;
+        let c=D.challenges[id];if(!c){c=await get('challenges/'+id).catch(()=>null)}
+        if(c&&c.owner===me&&!c.official){
+          const m=await get('members/'+id).catch(()=>null)||{};const others=Object.keys(m).filter(u=>u!==me&&m[u]);
+          if(others.length){body['challenges/'+id+'/owner']=others[0];if(c.vis!=='private'&&!c.arch)body['pub/'+id]=Object.assign(pubStub(c,id),{owner:others[0]})}
+          else{body['challenges/'+id]=null;body['pub/'+id]=null}
+        }
+      }
+      for(const f in ((D.follows||{})[me]||{}))body['followers/'+f+'/'+me]=null;
+      body['follows/'+me]=null;body['my/'+me]=null;body['nudges/'+me]=null;body['users/'+me]=null;
+      let r=await patchQ(body);
+      if(!r.ok)for(const k in body){try{await patchQ({[k]:body[k]})}catch(e){}}
+    }catch(e){}
+  }
+  /* keep the same sign-in so a new profile reuses this account instead of making a ghost */
+  D=norm(null);Q={};C={me:null,db:BUILT_IN_DB};save(LS,D);save(PQ,Q);save(CFG,C);save('cw2_nread',{});save('cw2_flseen',null);
+  U.view='ch';render();onboard();
+}
+M.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='reset2')confirmBox(t('resetQ'),t('resetTxt'),t('resetB'),async()=>{toast('جارٍ الحذف…');await wipeAccount()});
+  else if(a==='kick'){const u=b.dataset.u,cid=U.dash;confirmBox('إزالة '+esc(uname(u))+'؟','سيخرج من التحدي «'+esc(cname(D.challenges[cid]))+'» ولن يظهر في ترتيبه.','إزالة',()=>{setPath('members/'+cid+'/'+u,null);render();toast('تمت الإزالة')})}
+});
+const _dAbout37=dAbout;
+dAbout=function(c){
+  let h=_dAbout37(c);
+  if(c.owner===C.me){const mem=memIds(c.id).filter(u=>u!==C.me);
+    if(mem.length)h+=`<div class="sec">الأعضاء (${mem.length+1})</div><div class="card">`+mem.map(u=>`<div class="lb-row">${av(u)}<div style="flex:1;min-width:0"><div class="name">${esc(uname(u))}</div></div><button class="btn ghost small" data-act="kick" data-u="${esc(u)}">إزالة</button></div>`).join('')+`</div><p class="note">بصفتك منشئ التحدي يمكنك إزالة الأعضاء، مثل حساب قديم مكرر.</p>`}
+  return h;
+};
+
+/* ---------- v37: shared quantity challenges ---------- */
+function myQty(c,k){const v=((D.scores[c.id]||{})[k]||{})[C.me];if(c.share&&typeof v==='number')return v;const a=AMT[amtK(c.id,k)];return a!=null?a:null}
+function qtyTot(c,u){let s=0;const sc=D.scores[c.id]||{};for(const k in sc){const v=sc[k]&&sc[k][u];if(typeof v==='number'&&isFinite(v)&&inWin(c,k))s+=v}return Math.round(s*100)/100}
+const _dRank37=dRank;
+dRank=function(c){
+  if(!c.share)return _dRank37(c);
+  const id=c.id,td=today(),mem=memIds(id),ppl=mem.length?mem:[C.me],sc=D.scores[id]||{},un=cunit(c);
+  const st=ppl.map(u=>({id:u,q:qtyTot(c,u),tq:(typeof (sc[td]||{})[u]==='number')?(sc[td]||{})[u]:null})).sort((a,b)=>b.q-a.q);
+  const mx=Math.max(1,...st.map(x=>x.q));
+  return `<div class="card">${st.map((x,i)=>{const us=ustats(c,x.id);return `<div class="lb-row rk${x.id===C.me?' me':''}"><span class="rank ${i===0&&x.q>0?'g1':''}">${i+1}</span>${av(x.id)}<div><div class="name">${esc(uname(x.id))}${x.id===C.me?' '+t('you'):''}</div><div class="mut" style="font-size:12px">${x.tq!=null?'اليوم: '+x.tq+(un?' '+esc(un):'')+' · ':''}${t('sub',{d:dN(us.done),s:us.streak})}</div><div class="bar"><span style="width:${Math.round(x.q/mx*100)}%;background:${x.id===C.me?'var(--mebar)':esc(ucol(x.id))}"></span></div>${reactLine(id,x.id)}</div><div class="pts">${x.q}<small>${esc(un||'')}</small></div>${stDot((sc[td]||{})[x.id])}</div>`}).join('')}</div><p class="note">الترتيب حسب مجموع الكميات منذ بداية التحدي.</p>`;
+};
+
+/* ---------- v37: background reminders (native, ~15 min) + fast check while open ---------- */
+let pushSent='';
+function pushCreds(){try{const P=WGp();if(!P||!P.setPush||!AUTH||!AUTH.refreshToken||!C.me||!C.db)return;
+  const seen=Object.keys(seenN||{}).slice(-200),sig=AUTH.refreshToken+'|'+C.me+'|'+seen.length;if(sig===pushSent)return;pushSent=sig;
+  P.setPush({uid:C.me,rt:AUTH.refreshToken,key:BUILT_IN_KEY,db:String(C.db).replace(/\/cw\/?$/,'').replace(/\/?$/,'/'),seen}).catch(()=>{})}catch(e){}}
+setInterval(async()=>{if(document.hidden||!C.db||!C.me||!D.users[C.me])return;try{const v=await get('nudges/'+C.me);const before=JSON.stringify(D.nudges[C.me]||{});D.nudges[C.me]=v||{};overlayQ();if(JSON.stringify(D.nudges[C.me])!==before){checkNewNudges();schedRender()}}catch(e){}pushCreds()},8000);
+
+/* ---------- v38: people tabs, + menu, badges in calendar ---------- */
+vPeople=function(){
+  const me=D.users[C.me]||{},fw=Object.keys((D.followers||{})[C.me]||{}).filter(u=>D.users[u]&&u!==C.me),fg=fol(),tab=U.ptab==='fg'?'fg':'fw';
+  let h=`<h2>${t('people')}</h2><div class="card"><div class="list-row"><div class="l">${av(C.me)}<div><div class="name">${esc(me.name||'')}</div><div class="mut">${fw.length} يتابعونك · تتابع ${fg.length}</div></div></div><button class="btn ghost small" data-act="editme">${t('edit')}</button></div></div>`;
+  h+=`<div class="seg ptabs"><button class="${tab==='fw'?'on':''}" data-act="ptab" data-t="fw">يتابعونني <span class="pcount">${fw.length}</span></button><button class="${tab==='fg'?'on':''}" data-act="ptab" data-t="fg">أتابعهم <span class="pcount">${fg.length}</span></button></div>`;
+  const list=tab==='fw'?fw:fg;
+  h+=`<div class="card">${list.length?list.map(personRow).join(''):`<p class="mut" style="margin:0;text-align:center;padding:10px 0">${tab==='fw'?'لا أحد يتابعك بعد. شارك رمزك مع أصدقائك من زر ＋':'لا تتابع أحدًا بعد. أضف صديقًا برمزه من زر ＋'}</p>`}</div>`;
+  const sug=[...new Set(myCh(false).flatMap(c=>memIds(c.id)))].filter(u=>u!==C.me&&!isF(u)&&D.users[u]&&!fw.includes(u));
+  if(sug.length)h+=`<div class="sec">${t('suggest')}</div><div class="card">${sug.map(personRow).join('')}</div>`;
+  h+=`<div style="height:70px"></div><button class="pfab" data-act="pplus" aria-label="إضافة"><span class="pfi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span>إضافة</span></button>`;
+  return h;
+};
+function myCodeDlg(){const code=(D.users[C.me]||{}).code||'';
+  dialog(`<h3>رمزي</h3><p class="mut">أعطِ هذا الرمز لأصدقائك ليتابعوك أو يدعوك إلى تحدياتهم.</p><div class="codebox big">${esc(code)}</div><div class="row"><button class="btn ghost" id="mcopy">نسخ</button><button class="btn" id="mshare">مشاركة</button></div><button class="btn ghost block" data-x style="margin-top:8px">${t('cancel')}</button>`,d=>{d.querySelector('#mcopy').onclick=()=>copyText(code);d.querySelector('#mshare').onclick=()=>shareText(t('shareMe',{c:code}))},true)}
+function plusDlg(){
+  dialog(`<h3>الأصدقاء</h3><div class="plist"><button class="popt" id="padd"><span class="ci" style="--ic:#3d5bd0">${svgI('users')}</span><div><b>أضف صديقًا</b><span class="mut">أدخل رمزه لتتابعه</span></div></button><button class="popt" id="pcode"><span class="ci" style="--ic:#b98a1c">${svgI('star8')}</span><div><b>رمزي</b><span class="mut">انسخه أو شاركه مع أصدقائك</span></div></button></div><button class="btn ghost block" data-x style="margin-top:10px">${t('cancel')}</button>`,d=>{
+    d.querySelector('#padd').onclick=()=>{closeDlg();codeDlg('person')};d.querySelector('#pcode').onclick=()=>{closeDlg();myCodeDlg()}},true)}
+M.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='ptab'){U.ptab=b.dataset.t;render()}else if(a==='pplus')plusDlg()});
+const _vCal38=vCal;
+vCal=function(){return _vCal38()+badgesHTML()};
+
+/* ---------- v39: simpler ranking page ---------- */
+vRank=function(){
+  const m=U.rm||'week',a=U.ra||today(),td=today();let s,e,label;
+  if(m==='day'){s=e=a;label=a===td?'اليوم':fmtDay(a)}
+  else if(m==='week'){s=weekStart(a);e=addDays(s,6);label=(td>=s&&td<=e)?'هذا الأسبوع':fmtShort(s)+' – '+fmtShort(e)}
+  else{s=mS(a);e=mE(a);label=(td>=s&&td<=e)?'هذا الشهر':mFmt(a)}
+  if(U.scope!=='all'&&!(D.challenges[U.scope]&&isMem(U.scope)))U.scope='all';
+  const ids=scopeIds(U.scope),ppl=people(ids,U.who),st=period(ids,ppl,s,e),over=e<td,isNow=td>=s&&td<=e;
+  const fl=(U.scope==='all'?'كل التحديات':cname(D.challenges[U.scope]))+' · '+(U.who==='f'?'من أتابعهم':'الجميع');
+  let h=`<h2>${t('rank')}</h2>`;
+  h+=`<div class="seg rseg">${[['day','اليوم'],['week','الأسبوع'],['month','الشهر']].map(([x,l])=>`<button class="${x===m?'on':''}" data-act="rm" data-m="${x}">${l}</button>`).join('')}</div>`;
+  h+=`<div class="rbar"><button class="icon sm" data-act="rnav" data-n="-1" aria-label="السابق">‹</button><div class="rlbl"><b>${esc(label)}</b><span>${over?'انتهى':isNow?'جارٍ الآن':'لم يبدأ'}</span></div><button class="icon sm" data-act="rnav" data-n="1" aria-label="التالي" ${isNow?'disabled style="opacity:.35"':''}>›</button></div>`;
+  h+=`<button class="rfilter" data-act="rfilt"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>${esc(fl)}</span><i>تغيير</i></button>`;
+  const any=st.some(x=>x.pts>0);
+  if(!any){h+=`<div class="card nempty"><span class="ci" style="--ic:#b98a1c">${TROPHY}</span><b>لا نتائج بعد</b><div class="mut">${isNow?'سجّل يومك في تحدياتك لتظهر هنا.':'لم يسجّل أحد في هذه الفترة.'}</div></div>`}
+  else{
+    const top=st.slice(0,3),order=[top[1],top[0],top[2]];
+    h+=`<div class="podium">${order.map((x,i)=>{if(!x)return '<div class="pd empty"></div>';const r=st.indexOf(x)+1;return `<div class="pd p${r}${x.id===C.me?' me':''}"><div class="pav">${av(x.id)}${r===1?'<span class="crown">👑</span>':''}</div><div class="pn">${esc(uname(x.id))}${x.id===C.me?' (أنت)':''}</div><div class="pp">${x.pts} <small>نقطة</small></div><div class="pblock"><b>${r}</b></div></div>`}).join('')}</div>`;
+    const rest=st.slice(3),max=Math.max(1,...st.map(x=>x.pts));
+    if(rest.length)h+=`<div class="card">${rest.map((x,i)=>`<div class="lb-row${x.id===C.me?' me':''}"><span class="rank">${i+4}</span>${av(x.id)}<div><div class="name">${esc(uname(x.id))}${x.id===C.me?' '+t('you'):''}</div><div class="bar"><span style="width:${Math.round(x.pts/max*100)}%;background:${x.id===C.me?'var(--mebar)':esc(ucol(x.id))}"></span></div></div><div class="pts">${x.pts}<small>نقطة</small></div></div>`).join('')}</div>`;
+    const mi=st.findIndex(x=>x.id===C.me);
+    if(mi>=0)h+=`<div class="rme">ترتيبك <b>${mi+1}</b> من ${st.length}${mi>0&&st[mi-1].pts>st[mi].pts?` · ينقصك <b>${st[mi-1].pts-st[mi].pts}</b> نقطة لتتقدّم`:mi===0?' · أنت في الصدارة، ما شاء الله!':''}</div>`;
+  }
+  const H=halls(ids,ppl);
+  if(H.weeks.length||H.months.length){
+    h+=`<details class="card rhall"><summary>🏆 سجل الأبطال <span class="mut">(${H.weeks.length+H.months.length})</span></summary>`;
+    if(H.months.length)h+=`<div class="mut rhs">الأشهر</div>`+H.months.map(x=>`<div class="list-row"><span>${esc(mFmt(x.k))}</span><b>${names(x.tp)}</b></div>`).join('');
+    if(H.weeks.length)h+=`<div class="mut rhs">الأسابيع</div>`+H.weeks.map(x=>`<div class="list-row"><span>${esc(fmtShort(x.k))} – ${esc(fmtShort(addDays(x.k,6)))}</span><b>${names(x.tp)}</b></div>`).join('');
+    h+=`</details>`;
+  }
+  h+=`<details class="rhow"><summary>كيف تُحسب النقاط؟</summary><p>في كل تحدٍّ وكل يوم: <b>أنجزته</b> أو <b>معذور</b> = نقطتان، <b>جزئيًا</b> = نقطة، <b>لم أنجزه</b> = صفر. تُجمع النقاط على الفترة المختارة، والأسبوع من السبت إلى الجمعة.</p></details>`;
+  return h;
+};
+function rFiltDlg(){
+  const chs_=myCh(false);
+  dialog(`<h3>عرض الترتيب لـ</h3><label>التحدي</label><div class="chips wrap" id="fsc"><button class="chip ${U.scope==='all'?'on':''}" data-id="all">كل التحديات</button>${chs_.map(c=>`<button class="chip ${U.scope===c.id?'on':''}" data-id="${esc(c.id)}">${esc(cname(c))}</button>`).join('')}</div>
+  <label>الأشخاص</label><div class="seg" id="fwho"><button class="${U.who!=='f'?'on':''}" data-w="all">الجميع</button><button class="${U.who==='f'?'on':''}" data-w="f">من أتابعهم فقط</button></div>
+  <button class="btn block" data-x style="margin-top:16px">تم</button>`,d=>{
+    d.querySelectorAll('#fsc .chip').forEach(b=>b.onclick=()=>{U.scope=b.dataset.id;d.querySelectorAll('#fsc .chip').forEach(x=>x.classList.toggle('on',x===b));render()});
+    d.querySelectorAll('#fwho button').forEach(b=>b.onclick=()=>{U.who=b.dataset.w;d.querySelectorAll('#fwho button').forEach(x=>x.classList.toggle('on',x===b));render()});
+  },true)}
+M.addEventListener('click',e=>{const b=e.target.closest('[data-act="rfilt"]');if(b)rFiltDlg()});
+
+/* ---------- v40: floating in-app banners instead of cards on the home screen ---------- */
+nudgeHTML=function(){return ''};
+let fbT=null;
+function floatBanner(n,more){
+  let el=document.getElementById('fban');if(!el){el=document.createElement('div');el.id='fban';document.body.appendChild(el)}
+  const inv=n.t==='inv';
+  el.className='fban';
+  el.innerHTML=`<div class="fbi" data-fb="open">${av(n.from)}<div class="fbb"><b>${esc(inv?uname(n.from)+' يدعوك':'تذكير من '+uname(n.from))}</b><span>${esc(inv?'إلى تحدي «'+(n.n||'')+'»':'لا تنسَ «'+cname(D.challenges[n.cid])+'» اليوم')}${more?' · +'+more:''}</span></div>${inv?`<button class="btn small" data-fb="join">انضمام</button>`:`<button class="btn small" data-fb="go">افتح</button>`}<button class="fbx" data-fb="x" aria-label="إغلاق">×</button></div>`;
+  requestAnimationFrame(()=>el.classList.add('show'));
+  const hide=()=>{el.classList.remove('show');clearTimeout(fbT)};
+  clearTimeout(fbT);fbT=setTimeout(hide,7000);
+  el.onclick=e=>{const a=(e.target.closest('[data-fb]')||{}).dataset;if(!a)return;const k=a.fb;hide();
+    if(k==='join'){if(!D.challenges[n.cid]){toast('هذا التحدي لم يعد موجودًا');return}setPath('members/'+n.cid+'/'+C.me,true);setPath('nudges/'+C.me+'/'+n.id,null);toast(t('joinedCh',{n:cname(D.challenges[n.cid])}));openDash(n.cid)}
+    else if(k==='go'){if(D.challenges[n.cid])openDash(n.cid)}
+    else if(k==='open'){if(U.view!=='dash'&&U.view!=='cal'&&U.view!=='notif')U.prev=U.view;U.view='notif';render();window.scrollTo(0,0)}};
+  let y0=null;el.ontouchstart=e=>{y0=e.touches[0].clientY};el.ontouchmove=e=>{if(y0!=null&&e.touches[0].clientY-y0<-25){hide();y0=null}};
+}
+checkNewNudges=function(){
+  const fresh=[];
+  myInvites().forEach(n=>{if(!seenN[n.id]){seenN[n.id]=1;fresh.push(n)}});
+  myNudges().forEach(n=>{if(!seenN[n.id]){seenN[n.id]=1;fresh.push(n)}});
+  if(!fresh.length)return;save('cw2_seenN',seenN);
+  if(!document.hidden){fresh.sort((a,b)=>b.at-a.at);floatBanner(fresh[0],fresh.length-1);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
+  else fresh.forEach(n=>n.t==='inv'?notifyNow(uname(n.from)+' يدعوك','إلى تحدي «'+(n.n||'')+'» في فاستبقوا الخيرات'):notifyNow('تذكير من '+uname(n.from),'لا تنسَ «'+cname(D.challenges[n.cid])+'» اليوم'));
+};
+
 render();
 if(U.rem&&U.rem.on)schedRem();
 if(!C.me||!D.users[C.me])onboard();else pull();

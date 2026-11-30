@@ -3,7 +3,9 @@
     "cw": {
       "users": {
         ".read": "auth != null",
-        "$uid": { ".write": "auth != null && auth.uid === $uid" }
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid"
+        }
       },
       "my": {
         "$uid": {
@@ -13,7 +15,9 @@
       },
       "pub": {
         ".read": "auth != null",
-        "$cid": { ".write": "auth != null && (!data.exists() || data.child('owner').val() === auth.uid || (data.child('official').val() === true && newData.child('official').val() === true))" }
+        "$cid": {
+          ".write": "auth != null && (!data.exists() || data.child('owner').val() === auth.uid || (data.child('official').val() === true && newData.child('official').val() === true))"
+        }
       },
       "ccodes": {
         "$code": {
@@ -30,37 +34,55 @@
       "members": {
         "$cid": {
           ".read": "auth != null",
-          "$uid": { ".write": "auth != null && auth.uid === $uid" }
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || (!newData.exists() && root.child('cw').child('challenges').child($cid).child('owner').val() === auth.uid))"
+          }
         }
       },
       "scores": {
         "$cid": {
           ".read": "auth != null",
-          "$date": { "$uid": { ".write": "auth != null && auth.uid === $uid" } }
+          "$date": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid"
+            }
+          }
         }
       },
       "reacts": {
         "$cid": {
           ".read": "auth != null",
-          "$date": { "$target": { "$from": { ".write": "auth != null && auth.uid === $from" } } }
+          "$date": {
+            "$target": {
+              "$from": {
+                ".write": "auth != null && auth.uid === $from"
+              }
+            }
+          }
         }
       },
       "recs": {
         "$cid": {
           ".read": "auth != null",
-          "$rid": { ".write": "auth != null && ((!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('by').val() === auth.uid || root.child('cw/challenges/' + $cid + '/owner').val() === auth.uid)))" }
+          "$rid": {
+            ".write": "auth != null && ((!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('by').val() === auth.uid || root.child('cw/challenges/' + $cid + '/owner').val() === auth.uid)))"
+          }
         }
       },
       "comments": {
         "$cid": {
           ".read": "auth != null",
-          "$id": { ".write": "auth != null && ((!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('by').val() === auth.uid || root.child('cw/challenges/' + $cid + '/owner').val() === auth.uid)))" }
+          "$id": {
+            ".write": "auth != null && ((!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('by').val() === auth.uid || root.child('cw/challenges/' + $cid + '/owner').val() === auth.uid)))"
+          }
         }
       },
       "nudges": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
-          "$nid": { ".write": "auth != null && (auth.uid === $uid || (!data.exists() && newData.child('from').val() === auth.uid))" }
+          "$nid": {
+            ".write": "auth != null && (auth.uid === $uid || (!data.exists() && newData.child('from').val() === auth.uid))"
+          }
         }
       },
       "follows": {
@@ -72,7 +94,9 @@
       "followers": {
         "$uid": {
           ".read": "auth != null",
-          "$f": { ".write": "auth != null && auth.uid === $f" }
+          "$f": {
+            ".write": "auth != null && auth.uid === $f"
+          }
         }
       }
     }

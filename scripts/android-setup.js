@@ -64,4 +64,14 @@ android {
 `;
   fs.writeFileSync(gradlePath, g);
 }
+g = fs.readFileSync(gradlePath, 'utf8');
+if (!g.includes('androidx.work:work-runtime')) {
+  g += `
+// Background check for friend reminders and invitations (added by scripts/android-setup.js)
+dependencies {
+    implementation "androidx.work:work-runtime:2.9.1"
+}
+`;
+  fs.writeFileSync(gradlePath, g);
+}
 console.log('[setup] widgets, icon, splash, version and signing key added');
