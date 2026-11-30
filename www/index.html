@@ -640,6 +640,35 @@ nav.tabs button svg{padding-inline:12px}
 .npn{font-size:15px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
 .npm{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .npc .btn{margin-top:6px}
+
+/* v44: longer remind + follow buttons */
+.rxl .rxb.nd{min-width:112px;padding:0 18px;min-height:34px;font-size:13px}
+.rxb.fo{min-height:34px;padding:0 14px;font-size:13px;border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.rxb.fo.sm{min-height:28px;padding:0 10px;font-size:12px;flex:none}
+.pd .rxb.fo{margin:0 0 6px}
+.rxl{display:flex;flex-wrap:wrap;gap:6px}
+
+/* v45: bell reminder button */
+.rbell{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;padding:0;border:1px solid color-mix(in srgb,var(--goldtx) 45%,transparent);background:color-mix(in srgb,#f3d27a 14%,transparent);color:var(--goldtx)}
+.rbell svg{width:19px;height:19px}
+.rbell:not(.on){animation:ring 2.8s ease-in-out infinite;transform-origin:50% 20%}
+.rbell.on{opacity:.65;color:#4cc79a;border-color:transparent}
+@keyframes ring{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(14deg)}92%{transform:rotate(-12deg)}95%{transform:rotate(8deg)}98%{transform:rotate(-4deg)}}
+.lb-row .rxb.fo.sm{display:inline-flex;align-items:center;margin:4px 0 2px;min-height:26px;padding:0 10px;font-size:12px}
+
+/* v46: profile + invite preview */
+.badge.bfr{background:color-mix(in srgb,#7a46c9 22%,transparent);color:#c9b3f2}
+.prof{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-top:4px}
+.prof .av{width:76px;height:76px;font-size:28px;margin-bottom:4px}.prof .av svg{width:46px;height:46px}
+.prof h3{margin:4px 0 0}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
+.pstats div{background:var(--soft);border-radius:16px;padding:12px 6px;text-align:center}
+.pstats b{display:block;font-size:22px;font-weight:700;color:var(--acc)}.pstats span{font-size:11.5px;color:var(--mut);line-height:1.3;display:block}
+.lb-row,.pd{cursor:pointer}
+.ipv-head{display:flex;align-items:center;gap:12px}
+.ipv-mem{display:flex;flex-wrap:wrap;gap:10px}
+.ipv-u{display:flex;flex-direction:column;align-items:center;gap:3px;width:58px;font-size:11.5px;text-align:center}
+.ipv-u span:last-child{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -917,7 +946,7 @@ const M=document.getElementById('main'),dlg=document.getElementById('dlg'),fab=d
 /* ---------- model helpers ---------- */
 const uname=u=>(D.users[u]&&D.users[u].name)||'?';
 const ucol=u=>(D.users[u]&&D.users[u].color)||'#8a97a5';
-const av=u=>{const k=D.users[u]&&D.users[u].pic;return `<span class="av${isOn(u)?' onl':''}" style="background:${esc(ucol(u))}">${PFP[k]?pfpSvg(k):esc((uname(u)[0]||'?').toUpperCase())}</span>`};
+const av=u=>{const k=D.users[u]&&D.users[u].pic;return `<span class="av${isOn(u)?' onl':''}" data-u="${esc(u)}" style="background:${esc(ucol(u))}">${PFP[k]?pfpSvg(k):esc((uname(u)[0]||'?').toUpperCase())}</span>`};
 const has=v=>v!==undefined&&v!==null&&v!==false&&v!=='';
 const isMem=(cid,u)=>!!(D.members[cid]&&D.members[cid][u||C.me]);
 const memIds=cid=>Object.keys(D.members[cid]||{}).filter(u=>D.users[u]);
@@ -1205,7 +1234,7 @@ function halls(ids,ppl){
 }
 
 /* ---------- views ---------- */
-const visBadge=c=>(c.official?`<span class="badge boff">☾ ${t('official')}</span>`:'')+`<span class="badge ${c.vis==='private'?'bpriv':'bpub'}">${c.vis==='private'?t('priv'):t('pub')}</span>`;
+const visBadge=c=>(c.official?`<span class="badge boff">☾ ${t('official')}</span>`:'')+`<span class="badge ${c.vis==='private'?'bpriv':c.vis==='friends'?'bfr':'bpub'}">${c.vis==='private'?t('priv'):c.vis==='friends'?'👥 أصدقاء':t('pub')}</span>`;
 const chMeta=c=>c.type==='done'?t('doneRule'):(c.low?t('low'):t('high'));
 function vToday(){
   const k=U.day,td=today(),fut=k>td,all=myCh(false),cs=all.filter(c=>inWin(c,k)),ids=cs.map(c=>c.id);
@@ -1301,7 +1330,7 @@ function vCh(){
   if(r.length)h+=`<div class="sec">${t('arch')}</div><div class="card">${r.map(c=>chRow(c,openB(c))).join('')}</div>`;
   h+=`<div class="sec" id="disc">${t('discover')}</div>`;
   if(!C.db)return h+`<div class="card"><p class="mut" style="margin:0">${t('needServer')}</p></div>`;
-  const pubs=chs().filter(c=>c.vis!=='private'&&!c.arch&&!isMem(c.id));
+  const pubs=chs().filter(c=>visOK(c)&&!c.arch&&!isMem(c.id));
   const fs=new Set(fol());
   const fromF=pubs.filter(c=>fs.has(c.owner)||memIds(c.id).some(u=>fs.has(u)));
   const rest=pubs.filter(c=>!fromF.includes(c));
@@ -1385,12 +1414,12 @@ function chDlg(id){
   <input id="cdays" type="number" inputmode="numeric" min="1" max="365" style="margin-top:8px" value="${c&&c.days?c.days:''}" placeholder="45"><p class="note">${t('habitTip')}</p>
   <label>${t('startLbl')}</label><div class="chips wrap" id="cst">${stOpts.map(([k,l])=>`<button class="chip" data-s="${k}">${esc(l)}</button>`).join('')}</div>
   <label>${t('iconL')}</label><div class="icons" id="cic">${PICK.map(k=>`<button class="ipk" data-i="${k}" aria-label="${k}">${svgI(k)}</button>`).join('')}</div>
-  <label>${t('vis')}</label><div class="seg" id="cvis"><button data-v="public">${t('pub')}</button><button data-v="private">${t('priv')}</button></div><p class="note" id="vtxt"></p>
+  <label>${t('vis')}</label><div class="seg" id="cvis"><button data-v="public">${t('pub')}</button><button data-v="friends">أصدقاء</button><button data-v="private">${t('priv')}</button></div><p class="note" id="vtxt"></p>
   <label>${t('how')}</label><div class="seg" id="ctype"><button data-t="number">${t('tNum')}</button><button data-t="done">${t('tDone')}</button></div>
   <div id="numopts"><label for="cu">${t('unit')}</label><input id="cu" maxlength="14" placeholder="${esc(t('unitPh'))}" value="${esc(c?c.unit||'':'')}"><label>${t('who')}</label><div class="seg" id="clow"><button data-l="0">${t('hiNum')}</button><button data-l="1">${t('loNum')}</button></div></div>
   <p class="err" id="cerr"></p><div class="row"><button class="btn ghost" data-x>${t('cancel')}</button><button class="btn" id="csave">${t('save')}</button></div>`,d=>{
     const sync=()=>{
-      d.querySelectorAll('#cvis button').forEach(b=>b.classList.toggle('on',b.dataset.v===vis));d.querySelector('#vtxt').textContent=vis==='private'?t('privTxt'):t('pubTxt');
+      d.querySelectorAll('#cvis button').forEach(b=>b.classList.toggle('on',b.dataset.v===vis));d.querySelector('#vtxt').textContent=vis==='private'?'مخفي تمامًا. لا يراه إلا من تدعوه أو تعطيه الرمز.':vis==='friends'?'يظهر فقط لأصدقائك (من تتابعهم ومن يتابعك)، ويمكنك دعوة غيرهم بالرمز.':t('pubTxt');
       d.querySelectorAll('#ctype button').forEach(b=>b.classList.toggle('on',b.dataset.t===type));
       d.querySelectorAll('#clow button').forEach(b=>b.classList.toggle('on',(b.dataset.l==='1')===low));d.querySelector('#numopts').hidden=type!=='number';
       d.querySelectorAll('#cdur button').forEach(b=>b.classList.toggle('on',b.dataset.d===String(dur)));d.querySelector('#cdays').hidden=dur!=='custom';
@@ -1421,7 +1450,7 @@ function infoDlg(id){
   let h=`<h3>${esc(cname(c))}</h3><div class="badges" style="margin:6px 0">${visBadge(c)}<span class="badge">${chMeta(c)}</span>${cunit(c)?`<span class="badge">${esc(cunit(c))}</span>`:''}</div><p class="mut" style="margin:4px 0">${mcount(id)}${c.owner?' · '+esc(t('by',{n:uname(c.owner)})):''}</p>${c.rules?`<div class="card rules" style="margin-top:10px"><div class="mut" style="font-weight:700">${t('rulesT')}</div><p>${esc(c.rules)}</p></div>`:''}`;
   if(mem&&c.vis==='private')h+=`<div class="card" style="margin-top:12px;background:var(--soft);border:0"><div class="mut">${t('chCode')}</div><div class="codebox">${esc(c.code)}</div><div class="row" style="margin-top:10px"><button class="btn" id="icopy">${t('copy')}</button><button class="btn ghost" id="ishare">${t('shareCode')}</button></div></div>`;
   h+=`<div class="sec" style="margin-top:14px">${t('membersT')}</div><div>${mem_.map(u=>`<div class="list-row"><div class="l">${av(u)}<span class="name">${esc(uname(u))}${u===C.me?' '+t('you'):''}</span></div>${u===C.me?'':fBtn(u)}</div>`).join('')}</div>`;
-  if(!mem&&c.vis!=='private')h+=`<button class="btn block" style="margin-top:14px" id="ijoin">${t('joinB')}</button>`;
+  if(!mem&&visOK(c))h+=`<button class="btn block" style="margin-top:14px" id="ijoin">${t('joinB')}</button>`;
   if(mem&&own)h+=`<div class="row"><button class="btn ghost" id="iedit">${t('edit')}</button><button class="btn ghost" id="iarch">${c.arch?t('restore'):t('archive')}</button></div><button class="btn ghost block red" style="margin-top:10px" id="idel">${t('del')}</button>`;
   if(mem&&!own)h+=`<button class="btn ghost block red" style="margin-top:14px" id="ileave">${t('leaveCh')}</button>`;
   dialog(h,d=>{
@@ -1568,7 +1597,7 @@ function discoverHTML(){
   let h=`<div class="sec">${t('discover')}</div>`;
   if(!C.db)return h+`<div class="card"><p class="mut" style="margin:0">${t('needServer')}</p></div>`;
   const fs=new Set(fol());
-  const pubs=chs().filter(c=>c.vis!=='private'&&!c.arch&&!c.official&&!isMem(c.id)&&cStatus(c)!=='done').sort((x,y)=>(fs.has(y.owner)?1:0)-(fs.has(x.owner)?1:0));
+  const pubs=chs().filter(c=>visOK(c)&&!c.arch&&!c.official&&!isMem(c.id)&&cStatus(c)!=='done').sort((x,y)=>(fs.has(y.owner)?1:0)-(fs.has(x.owner)?1:0));
   return h+`<div class="card">${pubs.length?pubs.map(c=>chRow(c,`<button class="btn small" data-act="joinpub" data-id="${esc(c.id)}">${t('joinB')}</button>`)).join(''):`<p class="mut" style="margin:0">${t('noPub')}</p>`}</div>`;
 }
 function vCh(){
@@ -1634,11 +1663,11 @@ function chDlg(id){
   ${c?'':`<label for="crc">${t('recsL')}</label><textarea id="crc" class="txt" maxlength="1000" placeholder="${esc(t('recsPh'))}"></textarea>`}
   <label>طريقة التسجيل</label><div class="seg" id="cmode"><button data-m="done">أنجزته أم لا</button><button data-m="qty">بالكمية</button></div><p class="note" id="mtxt"></p>
   <label for="cu">${t('unitL')}</label><input id="cu" maxlength="14" placeholder="${esc(t('unitPh'))}" value="${esc(c?c.unit||'':'')}">
-  <label>${t('vis')}</label><div class="seg" id="cvis"><button data-v="public">${t('pub')}</button><button data-v="private">${t('priv')}</button></div><p class="note" id="vtxt"></p>
+  <label>${t('vis')}</label><div class="seg" id="cvis"><button data-v="public">${t('pub')}</button><button data-v="friends">أصدقاء</button><button data-v="private">${t('priv')}</button></div><p class="note" id="vtxt"></p>
   <p class="err" id="cerr"></p><div class="row"><button class="btn ghost" data-x>${t('cancel')}</button><button class="btn" id="csave">${t('save')}</button></div>`,d=>{
     const sync=()=>{
       d.querySelectorAll('#cmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));d.querySelector('#mtxt').textContent=mode==='qty'?'يسجّل كل مشارك كميته (مثل عدد الصفحات)، وتظهر الكميات لأعضاء التحدي ويُرتَّبون حسب مجموعها.':'يسجّل كل مشارك أنجزته أو لا، ويمكنه إضافة كميته لنفسه فقط، لا يراها غيره.';
-      d.querySelectorAll('#cvis button').forEach(b=>b.classList.toggle('on',b.dataset.v===vis));d.querySelector('#vtxt').textContent=vis==='private'?t('privTxt'):t('pubTxt');
+      d.querySelectorAll('#cvis button').forEach(b=>b.classList.toggle('on',b.dataset.v===vis));d.querySelector('#vtxt').textContent=vis==='private'?'مخفي تمامًا. لا يراه إلا من تدعوه أو تعطيه الرمز.':vis==='friends'?'يظهر فقط لأصدقائك (من تتابعهم ومن يتابعك)، ويمكنك دعوة غيرهم بالرمز.':t('pubTxt');
       d.querySelectorAll('#cdur button').forEach(b=>b.classList.toggle('on',b.dataset.d===String(dur)));d.querySelector('#cdays').hidden=dur!=='custom';
       d.querySelectorAll('#cst button').forEach(b=>b.classList.toggle('on',b.dataset.s===stc));d.querySelectorAll('#cic button').forEach(b=>b.classList.toggle('on',b.dataset.i===icon))};
     d.querySelectorAll('#cvis button').forEach(b=>b.onclick=()=>{vis=b.dataset.v;sync()});
@@ -1728,9 +1757,10 @@ function reactLine(cid,u){
   let h='';
   if(u!==C.me&&logged)h+=['t','m'].map(x=>`<button class="rxb${mine===x?' on':''}" data-act="react" data-u="${esc(u)}" data-r="${x}">${RX[x]}${cnt[x]?' · '+cnt[x]:''}</button>`).join('');
   else if(cnt.t||cnt.m)h+=['t','m'].filter(x=>cnt[x]).map(x=>`<span class="rxb ro">${RX[x]} · ${cnt[x]}</span>`).join('');
-  if(u!==C.me&&lvl(((D.scores[cid]||{})[td]||{})[u])===null&&cStatus(D.challenges[cid])==='on'&&inWin(D.challenges[cid],td)){
+  if(u!==C.me&&D.users[u]&&!isF(u))h+=`<button class="rxb fo" data-act="follow" data-id="${esc(u)}">＋ متابعة</button>`;
+  else if(u!==C.me&&lvl(((D.scores[cid]||{})[td]||{})[u])===null&&cStatus(D.challenges[cid])==='on'&&inWin(D.challenges[cid],td)){
     const sent=!!((D.nudges[u]||{})[cid+'_'+td+'_'+C.me]);
-    h+=`<button class="rxb nd${sent?' on':''}" data-act="nudge" data-u="${esc(u)}" ${sent?'disabled':''}>${sent?'تم التذكير':'ذكّره'}</button>`;
+    h+=`<button class="rbell${sent?' on':''}" data-act="nudge" data-u="${esc(u)}" ${sent?'disabled':''} aria-label="${sent?'تم التذكير':'ذكّره'}" title="${sent?'تم التذكير':'ذكّره'}">${sent?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':BELL}</button>`;
   }
   return h?`<div class="rxl">${h}</div>`:'';
 }
@@ -1880,7 +1910,7 @@ async function get(path,shallow){
   const q=await authQ();const r=await fetch(DBR()+path+'.json'+q+(shallow?(q?'&':'?')+'shallow=true':''));
   if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
 }
-function pubStub(c,id){return {name:c.name,tl:c.tl||null,ul:c.ul||null,unit:c.unit||'',type:c.type,icon:c.icon||null,tpl:c.tpl||null,owner:c.owner||'',start:c.start||null,days:c.days||0,dow:c.dow==null?null:c.dow,vis:'public',official:!!c.official,code:c.code||null,created:c.created||0,share:!!c.share}}
+function pubStub(c,id){return {name:c.name,tl:c.tl||null,ul:c.ul||null,unit:c.unit||'',type:c.type,icon:c.icon||null,tpl:c.tpl||null,owner:c.owner||'',start:c.start||null,days:c.days||0,dow:c.dow==null?null:c.dow,vis:c.vis==='friends'?'friends':'public',official:!!c.official,code:c.code||null,created:c.created||0,share:!!c.share}}
 function q_(p,v){Q[p]=(v===undefined?null:v)}
 function setPath(p,v){
   const m=p.match(/^challenges\/([^/]+)/),existed=m&&!!D.challenges[m[1]];
@@ -2082,7 +2112,7 @@ function notifList(){
   if(!C.me)return [];
   const out=[],td=today(),now=Date.now(),me=C.me;
   // invites
-  myInvites().forEach(n=>out.push({id:'n:'+n.id,at:n.at,kind:'inv',who:n.from,title:`${uname(n.from)} يدعوك`,sub:`إلى تحدي «${n.n||''}»`,btn:`<button class="btn small" data-act="ijoin" data-id="${esc(n.id)}" data-c="${esc(n.cid)}">انضمام</button>`,del:n.id}));
+  myInvites().forEach(n=>out.push({id:'n:'+n.id,at:n.at,kind:'inv',who:n.from,title:`${uname(n.from)} يدعوك`,sub:`إلى تحدي «${n.n||''}»`,btn:`<button class="btn small" data-act="invview" data-id="${esc(n.id)}" data-c="${esc(n.cid)}">عرض</button>`,del:n.id}));
   // reminders from friends
   myNudges().forEach(n=>out.push({id:'n:'+n.id,at:n.at,kind:'nudge',who:n.from,title:`تذكير من ${uname(n.from)}`,sub:`لا تنسَ «${cname(D.challenges[n.cid])}» اليوم`,open:n.cid,del:n.id}));
   // cheers on my logs (today)
@@ -2093,7 +2123,7 @@ function notifList(){
   const fl=Object.keys((D.followers||{})[me]||{});
   if(!flSeen){flSeen={};fl.forEach(u=>flSeen[u]=1);save('cw2_flseen',flSeen)}
   let chg=false;fl.forEach(u=>{if(!flSeen[u]){flSeen[u]=now;chg=true}});if(chg)save('cw2_flseen',flSeen);
-  fl.forEach(u=>{const at=flSeen[u];if(at>1&&now-at<7*864e5&&D.users[u])out.push({id:'fl:'+u,at,kind:'fol',who:u,title:`${uname(u)} بدأ بمتابعتك`,sub:'يمكنك متابعته أيضًا من «الأشخاص»'})});
+  fl.forEach(u=>{const at=flSeen[u];if(at>1&&now-at<7*864e5&&D.users[u])out.push({id:'fl:'+u,at,kind:'fol',who:u,title:`${uname(u)} بدأ بمتابعتك`,sub:isF(u)?'أصبحتما صديقين، تتابعان بعضكما الآن 🤝':'يمكنك متابعته أيضًا',btn:isF(u)?'':`<button class="btn small" data-act="follow" data-id="${esc(u)}">متابعة</button>`})});
   // app reminders
   const act=myCh(false).filter(c=>cStatus(c)==='on'&&inWin(c,td));
   const left=act.filter(c=>lvl(((D.scores[c.id]||{})[td]||{})[me])===null);
@@ -2214,7 +2244,6 @@ vPeople=function(){
   const list=tab==='fw'?fw:fg;
   h+=`<div class="card">${list.length?list.map(personRow).join(''):`<p class="mut" style="margin:0;text-align:center;padding:10px 0">${tab==='fw'?'لا أحد يتابعك بعد. شارك رمزك مع أصدقائك من زر ＋':'لا تتابع أحدًا بعد. أضف صديقًا برمزه من زر ＋'}</p>`}</div>`;
   const sug=[...new Set(myCh(false).flatMap(c=>memIds(c.id)))].filter(u=>u!==C.me&&!isF(u)&&D.users[u]&&!fw.includes(u));
-  if(sug.length)h+=`<div class="sec">${t('suggest')}</div><div class="card">${sug.map(personRow).join('')}</div>`;
   h+=`<div style="height:70px"></div><button class="pfab" data-act="pplus" aria-label="إضافة"><span class="pfi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span>إضافة</span></button>`;
   return h;
 };
@@ -2278,12 +2307,12 @@ function floatBanner(n,more){
   let el=document.getElementById('fban');if(!el){el=document.createElement('div');el.id='fban';document.body.appendChild(el)}
   const inv=n.t==='inv';
   el.className='fban';
-  el.innerHTML=`<div class="fbi" data-fb="open">${av(n.from)}<div class="fbb"><b>${esc(inv?uname(n.from)+' يدعوك':'تذكير من '+uname(n.from))}</b><span>${esc(inv?'إلى تحدي «'+(n.n||'')+'»':'لا تنسَ «'+cname(D.challenges[n.cid])+'» اليوم')}${more?' · +'+more:''}</span></div>${inv?`<button class="btn small" data-fb="join">انضمام</button>`:`<button class="btn small" data-fb="go">افتح</button>`}<button class="fbx" data-fb="x" aria-label="إغلاق">×</button></div>`;
+  el.innerHTML=`<div class="fbi" data-fb="open">${av(n.from)}<div class="fbb"><b>${esc(inv?uname(n.from)+' يدعوك':'تذكير من '+uname(n.from))}</b><span>${esc(inv?'إلى تحدي «'+(n.n||'')+'»':'لا تنسَ «'+cname(D.challenges[n.cid])+'» اليوم')}${more?' · +'+more:''}</span></div>${inv?`<button class="btn small" data-fb="join">عرض</button>`:`<button class="btn small" data-fb="go">افتح</button>`}<button class="fbx" data-fb="x" aria-label="إغلاق">×</button></div>`;
   requestAnimationFrame(()=>el.classList.add('show'));
   const hide=()=>{el.classList.remove('show');clearTimeout(fbT)};
   clearTimeout(fbT);fbT=setTimeout(hide,7000);
   el.onclick=e=>{const a=(e.target.closest('[data-fb]')||{}).dataset;if(!a)return;const k=a.fb;hide();
-    if(k==='join'){if(!D.challenges[n.cid]){toast('هذا التحدي لم يعد موجودًا');return}setPath('members/'+n.cid+'/'+C.me,true);setPath('nudges/'+C.me+'/'+n.id,null);toast(t('joinedCh',{n:cname(D.challenges[n.cid])}));openDash(n.cid)}
+    if(k==='join')invPrevDlg(n.cid,n.id);
     else if(k==='go'){if(D.challenges[n.cid])openDash(n.cid)}
     else if(k==='open'){U.view='notif';render();window.scrollTo(0,0)}};
   let y0=null;el.ontouchstart=e=>{y0=e.touches[0].clientY};el.ontouchmove=e=>{if(y0!=null&&e.touches[0].clientY-y0<-25){hide();y0=null}};
@@ -2300,7 +2329,7 @@ checkNewNudges=function(){
 /* ---------- v42: new public challenges near the top of the home screen ---------- */
 function newPubs(){
   const fs=new Set(fol()),now=Date.now();
-  return chs().filter(c=>c.vis!=='private'&&!c.arch&&!c.official&&!isMem(c.id)&&cStatus(c)!=='done'&&c.owner!==C.me)
+  return chs().filter(c=>visOK(c)&&!c.arch&&!c.official&&!isMem(c.id)&&cStatus(c)!=='done'&&c.owner!==C.me)
     .map(c=>({c,f:fs.has(c.owner)||memIds(c.id).some(u=>fs.has(u)),isNew:now-(c.created||0)<7*864e5}))
     .sort((a,b)=>(b.f-a.f)||((b.c.created||0)-(a.c.created||0))).slice(0,12);
 }
@@ -2322,10 +2351,69 @@ M.addEventListener('click',e=>{const b=e.target.closest('[data-act="todisc"]');i
 const _notifList42=notifList;
 notifList=function(){
   const out=_notifList42();if(!C.me)return out;const fs=new Set(fol()),now=Date.now();
-  chs().forEach(c=>{if(c.vis!=='private'&&!c.arch&&!isMem(c.id)&&c.owner&&c.owner!==C.me&&fs.has(c.owner)&&now-(c.created||0)<3*864e5&&D.users[c.owner])
+  chs().forEach(c=>{if(visOK(c)&&!c.arch&&!isMem(c.id)&&c.owner&&c.owner!==C.me&&fs.has(c.owner)&&now-(c.created||0)<3*864e5&&D.users[c.owner])
     out.push({id:'pc:'+c.id,at:c.created,kind:'newch',who:c.owner,title:`${uname(c.owner)} أنشأ تحديًا جديدًا`,sub:`«${cname(c)}» · انضم إليه`,btn:`<button class="btn small" data-act="joinpub" data-id="${esc(c.id)}">انضمام</button>`})});
   return out.sort((a,b)=>b.at-a.at);
 };
+
+/* ---------- v43: phone back gesture/button goes back inside the app ---------- */
+function goBackInApp(){
+  if(!dlg.hidden){if(!lockDlg)closeDlg();return true}
+  const fb=document.getElementById('fban');if(fb&&fb.classList.contains('show')){fb.classList.remove('show');return true}
+  if(U.view==='dash'||U.view==='cal'){U.view=U.prev&&U.prev!=='dash'&&U.prev!=='cal'?U.prev:'ch';render();window.scrollTo(0,0);return true}
+  if(U.view!=='ch'){U.view='ch';render();window.scrollTo(0,0);return true}
+  return false;
+}
+(function(){try{const C_=window.Capacitor;if(!C_||!C_.isNativePlatform||!C_.isNativePlatform())return;
+  const A=(C_.Plugins&&C_.Plugins.App)||(C_.registerPlugin?C_.registerPlugin('App'):null);if(!A||!A.addListener)return;
+  A.addListener('backButton',()=>{if(!goBackInApp()){try{A.minimizeApp()}catch(e){}}});
+}catch(e){}})();
+
+/* ---------- v46: friends-only challenges, invite preview, profile sheet ---------- */
+function visOK(c){if(!c)return false;if(c.official||!c.vis||c.vis==='public')return true;if(c.vis==='friends')return c.owner===C.me||isF(c.owner)||!!((D.followers||{})[C.me]||{})[c.owner]||isMem(c.id);return false}
+async function invPrevDlg(cid,nid){
+  let c=D.challenges[cid];
+  if(!c&&C.db){try{c=await get('challenges/'+cid);if(c){D.challenges[cid]=c;const m=await get('members/'+cid).catch(()=>null);if(m)D.members[cid]=m}}catch(e){}}
+  if(!c){toast('هذا التحدي لم يعد موجودًا');if(nid)setPath('nudges/'+C.me+'/'+nid,null);return}
+  const cc=Object.assign({},c,{id:cid}),n=((D.nudges[C.me]||{})[nid])||{},mem=memIds(cid);
+  const desc=c.desc||c.rules||'';
+  dialog(`<div class="ipv-head">${ci(cc)}<div><h3 style="margin:0">${esc(cname(cc))}</h3><div class="mut" style="font-size:13px">${n.from?esc(uname(n.from))+' يدعوك':''}${c.owner&&c.owner!==n.from?' · '+esc(t('by',{n:uname(c.owner)})):''}</div></div></div>
+  <div class="badges" style="margin:10px 0">${visBadge(cc)}<span class="badge">${chMeta(cc)}</span>${c.share?'<span class="badge">بالكمية</span>':''}${cunit(cc)?`<span class="badge">${esc(cunit(cc))}</span>`:''}</div>
+  ${desc?`<p class="mut" style="white-space:pre-wrap;margin:0 0 10px">${esc(desc)}</p>`:''}
+  <div class="sec" style="margin-top:6px">المشاركون (${mem.length})</div><div class="ipv-mem">${mem.slice(0,12).map(u=>`<div class="ipv-u">${av(u)}<span>${esc(uname(u))}</span></div>`).join('')||'<span class="mut">لا أحد بعد</span>'}</div>
+  ${isMem(cid)?`<p class="note">أنت عضو في هذا التحدي بالفعل.</p><button class="btn block" id="iopen">افتح التحدي</button>`:`<div class="row" style="margin-top:16px"><button class="btn ghost" id="idecl">رفض</button><button class="btn" id="iacc">قبول والانضمام</button></div>`}
+  <button class="btn ghost block" data-x style="margin-top:8px">${t('cancel')}</button>`,d=>{
+    const o=d.querySelector('#iopen');if(o)o.onclick=()=>{closeDlg();if(nid)setPath('nudges/'+C.me+'/'+nid,null);openDash(cid)};
+    const a=d.querySelector('#iacc');if(a)a.onclick=()=>{setPath('members/'+cid+'/'+C.me,true);if(nid)setPath('nudges/'+C.me+'/'+nid,null);closeDlg();toast(t('joinedCh',{n:cname(cc)}));openDash(cid)};
+    const r=d.querySelector('#idecl');if(r)r.onclick=()=>{if(nid)setPath('nudges/'+C.me+'/'+nid,null);closeDlg();render();toast('تم رفض الدعوة')};
+  },true);
+}
+function profDlg(u){
+  if(!D.users[u])return;const me=u===C.me,shared=myCh(false).filter(c=>memIds(c.id).includes(u));
+  let best=0,days=0;shared.forEach(c=>{const s_=ustats(c,u);best=Math.max(best,s_.streak||0);days+=s_.done||0});
+  const flw=!!((D.followers||{})[C.me]||{})[u];
+  const mine=myCh(false).filter(c=>!memIds(c.id).includes(u)&&cStatus(c)!=='done');
+  dialog(`<div class="prof">${av(u)}<h3>${esc(uname(u))}${me?' '+t('you'):''}</h3><div class="mut" style="font-size:13px">${flw&&!me?'يتابعك':''}${flw&&isF(u)?' · صديق':''}</div></div>
+  <div class="pstats"><div><b>${best}</b><span>أفضل سلسلة حالية</span></div><div><b>${days}</b><span>أيام منجزة${me?'':' معك'}</span></div><div><b>${shared.length}</b><span>${me?'تحدياتك':'تحديات مشتركة'}</span></div></div>
+  ${shared.length&&!me?`<div class="sec">في تحدياتكما</div>`+shared.slice(0,6).map(c=>{const s_=ustats(c,u);return `<div class="list-row"><div class="l">${ci(c)}<span class="name">${esc(cname(c))}</span></div><span class="mut">🔥 ${s_.streak} · ${dN(s_.done)}</span></div>`}).join(''):''}
+  ${me?'':`<div class="row" style="margin-top:16px">${isF(u)?`<button class="btn ghost" id="pfu">إلغاء المتابعة</button>`:`<button class="btn" id="pff">＋ متابعة</button>`}${mine.length?`<button class="btn ghost" id="pinv">دعوة إلى تحدٍّ</button>`:''}</div>`}
+  <button class="btn ghost block" data-x style="margin-top:8px">${t('close')||'إغلاق'}</button>`,d=>{
+    const f=d.querySelector('#pff');if(f)f.onclick=()=>{doFollow(u,true);closeDlg();setTimeout(()=>profDlg(u),50)};
+    const uf=d.querySelector('#pfu');if(uf)uf.onclick=()=>{doFollow(u,false);closeDlg();setTimeout(()=>profDlg(u),50)};
+    const iv=d.querySelector('#pinv');if(iv)iv.onclick=()=>{closeDlg();setTimeout(()=>pickInvDlg(u,mine),50)};
+  },true);
+}
+function pickInvDlg(u,list){
+  const sent=cid=>!!((D.nudges[u]||{})['inv_'+cid+'_'+C.me]);
+  dialog(`<h3>ادعُ ${esc(uname(u))} إلى</h3>${list.map(c=>`<div class="list-row"><div class="l">${ci(c)}<span class="name">${esc(cname(c))}</span></div><button class="btn small${sent(c.id)?' ghost':''}" data-pc="${esc(c.id)}" ${sent(c.id)?'disabled':''}>${sent(c.id)?'تمت الدعوة':'دعوة'}</button></div>`).join('')}<button class="btn ghost block" data-x style="margin-top:12px">${t('cancel')}</button>`,d=>{
+    d.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{const c=D.challenges[b.dataset.pc];setPath('nudges/'+u+'/inv_'+b.dataset.pc+'_'+C.me,{t:'inv',from:C.me,fn:uname(C.me),cid:b.dataset.pc,n:cname(c),at:Date.now()});b.textContent='تمت الدعوة';b.disabled=true;b.classList.add('ghost');toast('أُرسلت الدعوة إلى '+uname(u))})},true);
+}
+M.addEventListener('click',e=>{
+  const iv=e.target.closest('[data-act="invview"]');if(iv){e.stopPropagation();invPrevDlg(iv.dataset.c,iv.dataset.id);return}
+  if(e.target.closest('button,input,a,label,textarea,select'))return;
+  const row=e.target.closest('.lb-row,.pd,.list-row,.ipv-u');if(!row)return;
+  const a=row.querySelector('.av[data-u]');if(a&&D.users[a.dataset.u])profDlg(a.dataset.u);
+},true);
 
 render();
 if(U.rem&&U.rem.on)schedRem();
