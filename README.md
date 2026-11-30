@@ -15,8 +15,3 @@ Islamic challenges between friends (Android app, Capacitor 7).
 
 ## Update the app
 Replace only `www/index.html` on GitHub. The build starts automatically.
-
-## Backend
-Firebase project `fastabiqu1` (free Spark plan, no card).
-- Authentication: Anonymous sign-in enabled.
-- Realtime Database (europe-west1): rules = `database.rules.json`.
