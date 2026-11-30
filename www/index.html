@@ -532,7 +532,7 @@ body.welcome main{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .nudge.inv{background:linear-gradient(135deg,var(--accsoft),var(--card) 80%)}
 
 /* v33: settings tab, profile pictures, more stars */
-nav.tabs{grid-template-columns:repeat(4,1fr)!important}
+nav.tabs{grid-template-columns:repeat(5,1fr)!important}
 .av svg.pfp{width:62%;height:62%}
 .pfps{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
 .pf{aspect-ratio:1;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;padding:0;color:#fff}
@@ -623,6 +623,23 @@ header.top .hdate{margin-inline-start:auto}
 .fbi{display:flex;align-items:center;gap:10px;padding:12px;border-radius:20px;background:color-mix(in srgb,var(--card) 92%,#000);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .fbb{flex:1;min-width:0}.fbb b{display:block;font-size:15px;font-weight:600}.fbb span{display:block;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fbx{width:28px;height:28px;border-radius:50%;border:0;background:var(--soft);color:var(--mut);font-size:16px;flex:none}
+
+/* v41: alerts tab */
+nav.tabs .nbw{position:relative;display:inline-flex}
+nav.tabs .nbw .nbadge{top:-2px;inset-inline-end:6px}
+nav.tabs button svg{padding-inline:12px}
+
+/* v42: new public challenges row */
+.npsec{display:flex;align-items:center;justify-content:space-between}
+.linkb{border:0;background:none;color:var(--acc);font-weight:600;font-size:13px;padding:4px}
+.nprow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
+.nprow::-webkit-scrollbar{display:none}
+.npc{flex:0 0 172px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.npt{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px}
+.npnew{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#f0596a;color:#fff}
+.npn{font-size:15px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.npm{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npc .btn{margin-top:6px}
 </style>
 </head>
 <body>
@@ -635,6 +652,7 @@ header.top .hdate{margin-inline-start:auto}
   <button data-v="ch"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2" fill="currentColor" fill-opacity=".15"/><path d="M3.5 9.6h17M8 3v4M16 3v4"/><path d="M13.6 11.7a3.5 3.5 0 1 0 3 5.1 2.8 2.8 0 0 1-3-5.1z" fill="currentColor" stroke="none"/><path d="m8.7 12.4.55 1.25 1.25.55-1.25.55-.55 1.25-.55-1.25-1.25-.55 1.25-.55z" fill="currentColor" stroke="none"/></svg><span></span></button>
   <button data-v="rank"><svg viewBox="0 0 256 256" class="ph" fill="currentColor" style="stroke:none"><path d="M200,48v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112V48Z" opacity="0.2"/><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/></svg><span></span></button>
   <button data-v="group"><svg viewBox="0 0 256 256" class="ph" fill="currentColor" style="stroke:none"><path d="M136,108A52,52,0,1,1,84,56,52,52,0,0,1,136,108Z" opacity="0.2"/><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg><span></span></button>
+<button data-v="notif"><span class="nbw"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" fill="currentColor" fill-opacity=".15"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><i class="nbadge" hidden></i></span><span></span></button>
 <button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg><span></span></button>
 </nav>
 <div id="dlg" hidden></div>
@@ -920,8 +938,8 @@ function applyPrefs(){
   if(U.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',U.theme);
   let dark=U.theme==='dark';try{if(U.theme==='auto')dark=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
   document.getElementById('tc').setAttribute('content',dark?'#060d20':'#d6e5fb');
-  const lb={today:'today',rank:'rank',ch:'myCh',group:'people',set:'settings'};
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.querySelector('span').textContent=t(lb[b.dataset.v]));
+  const lb={today:'today',rank:'rank',ch:'myCh',group:'people',set:'settings',notif:'notifT'};L.ar.notifT='الإشعارات';L.en.notifT='Alerts';if(L.fr)L.fr.notifT='Alertes';
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.querySelector(':scope>span:last-child').textContent=t(lb[b.dataset.v]));
   fab.setAttribute('aria-label',t('newC'));
 }
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyPrefs)}catch(e){}
@@ -1194,7 +1212,7 @@ function vToday(){
   const rel=k===td?t('today'):k===addDays(td,-1)?t('yest'):k===addDays(td,1)?t('tom'):'';
   const ws=weekStart(k),wk=range(ws,addDays(ws,6)),wdS=x=>{try{return parse(x).toLocaleDateString(LOC[U.lang],{weekday:U.lang==='ar'?'narrow':'short'})}catch(e){return ''}};
   const lgd=x=>all.some(c=>has(((D.scores[c.id]||{})[x]||{})[C.me]));
-  let h=`<div class="wkhead"><div><b>${esc(HF?fmtHM(k):fmtMonth(k))}</b><span class="mut">${esc(rel||fmtDay(k))}</span></div><div class="wknav">${k!==td?`<button class="chip" data-act="gotoday">${t('today')}</button>`:''}<button class="icon sm" data-act="day" data-n="-7" aria-label="‹">‹</button><button class="icon sm" data-act="day" data-n="7" aria-label="›">›</button></div></div>
+  let h=`<div class="wkhead"><div><b>${esc(HF?fmtHM(k):fmtMonth(k))}</b><span class="mut">${esc(rel||fmtDay(k))}</span></div><div class="wknav">${k!==td?`<button class="chip" data-act="gotoday">${t('today')}</button>`:''}<button class="icon sm" data-act="day" data-n="7" aria-label="التالي">‹</button><button class="icon sm" data-act="day" data-n="-7" aria-label="السابق">›</button></div></div>
   <div class="strip">${wk.map(x=>{const hh=HF&&hij(x);return `<button class="dpill${x===k?' on':''}${x===td?' td':''}" data-act="pick" data-k="${x}"><span>${esc(wdS(x))}</span><b>${hh?hh.d:parse(x).getDate()}</b><i class="${lgd(x)?'y':''}"></i></button>`}).join('')}</div>`;
   const tot=dayTotals(ids,k,people(ids,'all')),st=Object.entries(tot).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
   if(st.length){
@@ -1217,14 +1235,14 @@ function chCard(c,k,fut,bare){
   const ord=memIds(c.id).filter(u=>has(e[u])).sort((a,b)=>(b===C.me)-(a===C.me)||isF(b)-isF(a));
   const others=ord.map(u=>{const b=num&&best.includes(u);return `<span class="pv ${b?'best':''}"><i style="background:${esc(ucol(u))}"></i>${esc(uname(u))}${u===C.me?' '+t('you'):''} ${num?'· <span class="ltr">'+esc(e[u])+'</span>':'✓'}${b?' · '+t('best'):''}</span>`}).join('');
   if(bare)return `<div class="card"><div class="mut" style="font-weight:700">${t('today')}</div>${inp}${others?`<div class="others">${others}</div>`:''}</div>`;
-  return `<div class="card"><div class="ch-head"><button class="linkh" data-act="dash" data-id="${cid}">${ci(c)}<h3>${esc(cname(c))}</h3><span class="arr">›</span></button><span class="badges"><span class="badge">${chMeta(c)}</span></span></div>${pl}${inp}${others?`<div class="others">${others}</div>`:''}</div>`;
+  return `<div class="card"><div class="ch-head"><button class="linkh" data-act="dash" data-id="${cid}">${ci(c)}<h3>${esc(cname(c))}</h3><span class="arr">‹</span></button><span class="badges"><span class="badge">${chMeta(c)}</span></span></div>${pl}${inp}${others?`<div class="others">${others}</div>`:''}</div>`;
 }
 const ring=(pct,a,b)=>{const C2=2*Math.PI*42;return `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="rt"/><circle cx="50" cy="50" r="42" class="rp" stroke-dasharray="${C2.toFixed(1)}" stroke-dashoffset="${(C2*(1-pct/100)).toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="47" class="r1">${a}</text><text x="50" y="68" class="r2">${b}</text></svg>`};
 function vDash(){
   const id=U.dash,c=D.challenges[id];if(!c||!isMem(id)){U.view='ch';return vCh()}
   c.id=id;const td=today(),p=prog(c),mem=memIds(id),{s,e}=cSpan(c);
   const st=period([id],mem.length?mem:[C.me],s,e),tp=tops(st),own=c.owner===C.me,num=c.type!=='done';
-  let h=`<div class="dtop"><button class="icon" data-act="back" aria-label="${esc(t('back'))}">‹</button><span class="badges">${visBadge(c)}<span class="badge">${chMeta(c)}</span>${cunit(c)?`<span class="badge">${esc(cunit(c))}</span>`:''}</span></div>`;
+  let h=`<div class="dtop"><button class="icon" data-act="back" aria-label="${esc(t('back'))}">›</button><span class="badges">${visBadge(c)}<span class="badge">${chMeta(c)}</span>${cunit(c)?`<span class="badge">${esc(cunit(c))}</span>`:''}</span></div>`;
   h+=`<div class="dtitle">${ci(c)}<h2 style="margin:0">${esc(cname(c))}</h2></div><p class="mut" style="margin:0 4px 14px">${mcount(id)}${C.db?` · <b class="okc">● ${t('onlineDash',{k:mem.filter(isOn).length})}</b>`:''}</p>`;
   const pct=p?(p.pct===null?100:p.pct):100,ra=p?(p.st==='soon'?'–':String(p.d)):'∞',rb=p&&p.days!==0&&c.days?'/ '+c.days:'';
   const lw=tp.length?st.find(x=>x.id===tp[0]):null;
@@ -1260,7 +1278,7 @@ function vRank(){
   let h=`<h2>${t('rank')}</h2><div class="seg">${['day','week','month'].map(x=>`<button class="${x===m?'on':''}" data-act="rm" data-m="${x}">${t(x)}</button>`).join('')}</div>`;
   h+=`<div class="chips" style="margin-top:12px"><button class="chip nav ${U.scope==='all'?'on':''}" data-act="scope" data-id="all">${t('all')}</button>${myCh(false).map(c=>`<button class="chip nav ${U.scope===c.id?'on':''}" data-act="scope" data-id="${esc(c.id)}">${esc(cname(c))}</button>`).join('')}</div>`;
   h+=`<div class="seg" style="margin-top:10px"><button class="${U.who==='all'?'on':''}" data-act="who" data-w="all">${t('everyone')}</button><button class="${U.who==='f'?'on':''}" data-act="who" data-w="f">${t('following')}</button></div>`;
-  h+=`<div class="datebar" style="margin-top:12px"><button class="icon" data-act="rnav" data-n="-1" aria-label="‹">‹</button><div class="lbl"><b>${esc(label)}</b><span class="mut">${over?t('fin'):s>td?t('notStart'):t('inProg')}</span></div><button class="icon" data-act="rnav" data-n="1" aria-label="›">›</button></div>`;
+  h+=`<div class="datebar" style="margin-top:12px"><button class="icon" data-act="rnav" data-n="1" aria-label="التالي">‹</button><div class="lbl"><b>${esc(label)}</b><span class="mut">${over?t('fin'):s>td?t('notStart'):t('inProg')}</span></div><button class="icon" data-act="rnav" data-n="-1" aria-label="السابق">‹</button></div>`;
   const w0=st.find(x=>x.id===tp[0]);
   h+=`<div class="card wcard"><div class="winner">${TROPHY}<div><div class="mut">${title}</div><div class="big">${tp.length?names(tp):t('noRes')}</div>${w0?`<div class="mut">${t('pts',{n:w0.pts})}${m!=='day'?' · '+wins(w0.wins):''}</div>`:''}</div></div></div>`;
   h+=`<div class="card">${st.map((x,i)=>`<div class="lb-row${x.id===C.me?' me':''}"><span class="rank">${i+1}</span>${av(x.id)}<div><div class="name">${esc(uname(x.id))}${x.id===C.me?' '+t('you'):''}</div><div class="bar"><span style="width:${Math.round(x.pts/max*100)}%;background:${x.id===C.me?'var(--mebar)':esc(ucol(x.id))}"></span></div></div><div class="pts">${x.pts}<small>${m==='day'?t('ptsW'):wins(x.wins)}</small></div></div>`).join('')}</div>`;
@@ -1801,7 +1819,7 @@ function vCal(){
   const wds=['س','ح','ن','ث','ر','خ','ج'];
   const cell=k=>{const act=cs.filter(c=>inWin(c,k));if(!act.length)return {n:0,d:0,dots:''};let d=0;act.forEach(c=>{if(lvl(((D.scores[c.id]||{})[k]||{})[C.me])>=1)d++});const f=k>td?-1:Math.round(d/act.length*3);const dots=[0,1,2].map(i=>`<i class="${f<0?'w':i<f?'g':k<=td?'m':'w'}"></i>`).join('');return {n:act.length,d,dots}};
   let h=`<div class="dhead"><button class="icon sm" data-act="back" aria-label="رجوع">‹</button><span class="ci" style="--ic:#4a5bd4">${svgI('calmoon')}</span><div style="flex:1"><h2 class="dname">تقويمي</h2><div class="mut" style="font-size:13px">كل تحدياتك في تقويم هجري</div></div></div>
-  <div class="wkhead"><div><b>${esc(mFmt(base))}</b></div><div class="wknav">${s!==mS(td)?'<button class="chip" data-act="calt">اليوم</button>':''}<button class="icon sm" data-act="calm" data-n="1" aria-label="›">‹</button><button class="icon sm" data-act="calm" data-n="-1" aria-label="‹">›</button></div></div>
+  <div class="wkhead"><div><b>${esc(mFmt(base))}</b></div><div class="wknav">${s!==mS(td)?'<button class="chip" data-act="calt">اليوم</button>':''}<button class="icon sm" data-act="calm" data-n="1" aria-label="الشهر التالي">›</button><button class="icon sm" data-act="calm" data-n="-1" aria-label="الشهر السابق">‹</button></div></div>
   <div class="card"><div class="calg">${wds.map(w=>`<span class="cw">${w}</span>`).join('')}${'<span></span>'.repeat(off)}${days.map(k=>{const x=cell(k),h_=HF?hij(k).d:parse(k).getDate(),pc=x.n?x.d/x.n:0;return `<button class="cd${k===td?' td':''}${k>td?' fu':''}" data-act="calday" data-k="${k}" style="--pc:${pc}"><b>${h_}</b><span class="dots">${x.dots}</span></button>`}).join('')}</div>
   <p class="note" style="margin-top:10px">النقاط الثلاث تُظهر نسبة ما أنجزته من تحديات اليوم: ثلاث نقاط ممتلئة تعني أنك أنجزت كل شيء.</p></div>`;
   const ms=days.filter(k=>k<=td);let tot=0,dn=0;ms.forEach(k=>{const x=cell(k);tot+=x.n;dn+=x.d});
@@ -2093,7 +2111,7 @@ const NK={inv:['users','#3d5bd0'],nudge:['bell','#c97a16'],cheer:['heart','#d448
 function nIcon(n){if(n.who)return av(n.who);const k=NK[n.kind]||['bell','#6b6480'];return `<span class="ci" style="--ic:${k[1]}">${k[0]==='bell'?BELL:svgI(k[0])}</span>`}
 function vNotif(){
   const L_=notifList();
-  let h=`<div class="dhead"><button class="icon sm" data-act="back" aria-label="رجوع">‹</button><span class="ci" style="--ic:#b98a1c">${BELL}</span><div style="flex:1"><h2 class="dname">الإشعارات</h2><div class="mut" style="font-size:13px">الدعوات والتذكيرات والتفاعلات</div></div></div>`;
+  let h=`<h2>الإشعارات</h2><div class="mut" style="margin:-8px 2px 10px;font-size:13px">الدعوات والتذكيرات والتفاعلات</div>`;
   if(!L_.length)return h+`<div class="card empty nempty"><span class="ci" style="--ic:#4a5bd4">${BELL}</span><b>لا توجد إشعارات</b><div class="mut">ستظهر هنا الدعوات وتذكيرات أصدقائك وتشجيعهم.</div></div>`;
   const grp={'اليوم':[],'سابقًا':[]};const st=new Date().setHours(0,0,0,0);
   L_.forEach(n=>grp[n.at>=st?'اليوم':'سابقًا'].push(n));
@@ -2107,13 +2125,14 @@ function markNRead(){let ch=false;notifList().forEach(n=>{if(!nRead[n.id]){nRead
 const _hdr36=headerHTML;
 headerHTML=function(){
   const base=_hdr36();if(!C.me)return base;const n=nUnread();
-  return base+`<button class="hbell${U.view==='notif'?' on':''}" id="bellBtn" aria-label="الإشعارات">${BELL}${n?`<i class="nbadge">${n>9?'9+':n}</i>`:''}</button>`;
+  const nb=document.querySelector('nav.tabs [data-v=notif] .nbadge');if(nb){nb.textContent=n>9?'9+':String(n);nb.hidden=!n}
+  return base;
 };
 const _render36=render;
 render=function(){
   if(U.view==='notif'&&C.me&&D.users[C.me]){
     applyPrefs();document.body.classList.remove('welcome');
-    document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',false));
+    document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==='notif'));
     M.innerHTML=vNotif();fab.hidden=true;markNRead();
     document.getElementById('hdr').innerHTML=headerHTML();const pb=document.getElementById('presBtn');if(pb)pb.onclick=()=>presDlg();
     bindBell();renderSync();pushWidget();return;
@@ -2125,7 +2144,7 @@ M.addEventListener('click',e=>{
   if(e.target.closest('button'))return;
   const b=e.target.closest('[data-act="nfopen"]');if(!b)return;
   const cid=b.dataset.c,tab=b.dataset.t;if(!D.challenges[cid])return;
-  const back=U.prev;openDash(cid);U.prev=back||'ch';if(tab){U.dt=tab;render()}
+  openDash(cid);U.prev='notif';if(tab){U.dt=tab;render()}
 });
 
 /* ---------- v37: one account per phone, owner can remove members ---------- */
@@ -2220,7 +2239,7 @@ vRank=function(){
   const fl=(U.scope==='all'?'كل التحديات':cname(D.challenges[U.scope]))+' · '+(U.who==='f'?'من أتابعهم':'الجميع');
   let h=`<h2>${t('rank')}</h2>`;
   h+=`<div class="seg rseg">${[['day','اليوم'],['week','الأسبوع'],['month','الشهر']].map(([x,l])=>`<button class="${x===m?'on':''}" data-act="rm" data-m="${x}">${l}</button>`).join('')}</div>`;
-  h+=`<div class="rbar"><button class="icon sm" data-act="rnav" data-n="-1" aria-label="السابق">‹</button><div class="rlbl"><b>${esc(label)}</b><span>${over?'انتهى':isNow?'جارٍ الآن':'لم يبدأ'}</span></div><button class="icon sm" data-act="rnav" data-n="1" aria-label="التالي" ${isNow?'disabled style="opacity:.35"':''}>›</button></div>`;
+  h+=`<div class="rbar"><button class="icon sm" data-act="rnav" data-n="1" aria-label="التالي" ${isNow?'disabled style="opacity:.35"':''}>›</button><div class="rlbl"><b>${esc(label)}</b><span>${over?'انتهى':isNow?'جارٍ الآن':'لم يبدأ'}</span></div><button class="icon sm" data-act="rnav" data-n="-1" aria-label="السابق">‹</button></div>`;
   h+=`<button class="rfilter" data-act="rfilt"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>${esc(fl)}</span><i>تغيير</i></button>`;
   const any=st.some(x=>x.pts>0);
   if(!any){h+=`<div class="card nempty"><span class="ci" style="--ic:#b98a1c">${TROPHY}</span><b>لا نتائج بعد</b><div class="mut">${isNow?'سجّل يومك في تحدياتك لتظهر هنا.':'لم يسجّل أحد في هذه الفترة.'}</div></div>`}
@@ -2228,7 +2247,7 @@ vRank=function(){
     const top=st.slice(0,3),order=[top[1],top[0],top[2]];
     h+=`<div class="podium">${order.map((x,i)=>{if(!x)return '<div class="pd empty"></div>';const r=st.indexOf(x)+1;return `<div class="pd p${r}${x.id===C.me?' me':''}"><div class="pav">${av(x.id)}${r===1?'<span class="crown">👑</span>':''}</div><div class="pn">${esc(uname(x.id))}${x.id===C.me?' (أنت)':''}</div><div class="pp">${x.pts} <small>نقطة</small></div><div class="pblock"><b>${r}</b></div></div>`}).join('')}</div>`;
     const rest=st.slice(3),max=Math.max(1,...st.map(x=>x.pts));
-    if(rest.length)h+=`<div class="card">${rest.map((x,i)=>`<div class="lb-row${x.id===C.me?' me':''}"><span class="rank">${i+4}</span>${av(x.id)}<div><div class="name">${esc(uname(x.id))}${x.id===C.me?' '+t('you'):''}</div><div class="bar"><span style="width:${Math.round(x.pts/max*100)}%;background:${x.id===C.me?'var(--mebar)':esc(ucol(x.id))}"></span></div></div><div class="pts">${x.pts}<small>نقطة</small></div></div>`).join('')}</div>`;
+    if(rest.length)h+=`<div class="sec">باقي المشاركين</div><div class="card">${rest.map((x,i)=>`<div class="lb-row${x.id===C.me?' me':''}"><span class="rank">${i+4}</span>${av(x.id)}<div><div class="name">${esc(uname(x.id))}${x.id===C.me?' '+t('you'):''}</div><div class="bar"><span style="width:${Math.round(x.pts/max*100)}%;background:${x.id===C.me?'var(--mebar)':esc(ucol(x.id))}"></span></div></div><div class="pts">${x.pts}<small>نقطة</small></div></div>`).join('')}</div>`;
     const mi=st.findIndex(x=>x.id===C.me);
     if(mi>=0)h+=`<div class="rme">ترتيبك <b>${mi+1}</b> من ${st.length}${mi>0&&st[mi-1].pts>st[mi].pts?` · ينقصك <b>${st[mi-1].pts-st[mi].pts}</b> نقطة لتتقدّم`:mi===0?' · أنت في الصدارة، ما شاء الله!':''}</div>`;
   }
@@ -2266,7 +2285,7 @@ function floatBanner(n,more){
   el.onclick=e=>{const a=(e.target.closest('[data-fb]')||{}).dataset;if(!a)return;const k=a.fb;hide();
     if(k==='join'){if(!D.challenges[n.cid]){toast('هذا التحدي لم يعد موجودًا');return}setPath('members/'+n.cid+'/'+C.me,true);setPath('nudges/'+C.me+'/'+n.id,null);toast(t('joinedCh',{n:cname(D.challenges[n.cid])}));openDash(n.cid)}
     else if(k==='go'){if(D.challenges[n.cid])openDash(n.cid)}
-    else if(k==='open'){if(U.view!=='dash'&&U.view!=='cal'&&U.view!=='notif')U.prev=U.view;U.view='notif';render();window.scrollTo(0,0)}};
+    else if(k==='open'){U.view='notif';render();window.scrollTo(0,0)}};
   let y0=null;el.ontouchstart=e=>{y0=e.touches[0].clientY};el.ontouchmove=e=>{if(y0!=null&&e.touches[0].clientY-y0<-25){hide();y0=null}};
 }
 checkNewNudges=function(){
@@ -2276,6 +2295,36 @@ checkNewNudges=function(){
   if(!fresh.length)return;save('cw2_seenN',seenN);
   if(!document.hidden){fresh.sort((a,b)=>b.at-a.at);floatBanner(fresh[0],fresh.length-1);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
   else fresh.forEach(n=>n.t==='inv'?notifyNow(uname(n.from)+' يدعوك','إلى تحدي «'+(n.n||'')+'» في فاستبقوا الخيرات'):notifyNow('تذكير من '+uname(n.from),'لا تنسَ «'+cname(D.challenges[n.cid])+'» اليوم'));
+};
+
+/* ---------- v42: new public challenges near the top of the home screen ---------- */
+function newPubs(){
+  const fs=new Set(fol()),now=Date.now();
+  return chs().filter(c=>c.vis!=='private'&&!c.arch&&!c.official&&!isMem(c.id)&&cStatus(c)!=='done'&&c.owner!==C.me)
+    .map(c=>({c,f:fs.has(c.owner)||memIds(c.id).some(u=>fs.has(u)),isNew:now-(c.created||0)<7*864e5}))
+    .sort((a,b)=>(b.f-a.f)||((b.c.created||0)-(a.c.created||0))).slice(0,12);
+}
+function newPubHTML(){
+  const L_=newPubs();if(!L_.length)return '';
+  return `<div class="sec npsec"><span>تحديات جديدة للانضمام</span><button class="linkb" data-act="todisc">عرض الكل</button></div><div class="nprow">${L_.map(({c,f,isNew})=>`<div class="npc">
+    <div class="npt">${ci(c)}${isNew?'<span class="npnew">جديد</span>':''}</div>
+    <b class="npn">${esc(cname(c))}</b>
+    <span class="mut npm">${c.owner&&D.users[c.owner]?esc(t('by',{n:uname(c.owner)})):''}</span>
+    <span class="mut npm">${f?'👥 من أصدقائك · ':''}${mcount(c.id)}${c.share?' · بالكمية':''}</span>
+    <button class="btn small block" data-act="joinpub" data-id="${esc(c.id)}">انضمام</button></div>`).join('')}</div>`;
+}
+const _vCh42=vCh;
+vCh=function(){
+  const h=_vCh42();const i=h.indexOf('data-act="joincode"');if(i<0)return h;const j=h.indexOf('</div>',i);if(j<0)return h;
+  return h.slice(0,j+6)+newPubHTML()+h.slice(j+6);
+};
+M.addEventListener('click',e=>{const b=e.target.closest('[data-act="todisc"]');if(!b)return;const d=document.getElementById('disc');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})});
+const _notifList42=notifList;
+notifList=function(){
+  const out=_notifList42();if(!C.me)return out;const fs=new Set(fol()),now=Date.now();
+  chs().forEach(c=>{if(c.vis!=='private'&&!c.arch&&!isMem(c.id)&&c.owner&&c.owner!==C.me&&fs.has(c.owner)&&now-(c.created||0)<3*864e5&&D.users[c.owner])
+    out.push({id:'pc:'+c.id,at:c.created,kind:'newch',who:c.owner,title:`${uname(c.owner)} أنشأ تحديًا جديدًا`,sub:`«${cname(c)}» · انضم إليه`,btn:`<button class="btn small" data-act="joinpub" data-id="${esc(c.id)}">انضمام</button>`})});
+  return out.sort((a,b)=>b.at-a.at);
 };
 
 render();
