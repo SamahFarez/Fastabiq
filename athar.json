@@ -1,0 +1,25 @@
+{
+  "id": "fastabiqu-alkhayrat",
+  "name": "Fastabiqu Al-Khayrat",
+  "nameAr": "فاستبقوا الخيرات",
+  "cat": "quran",
+  "icon": "athar-icon.png",
+  "c1": "#F3D27A",
+  "c2": "#0A1633",
+  "version": "1.0",
+  "tagline": {
+    "en": "Race to good deeds with your friends",
+    "fr": "Rivalisez de bonnes actions entre amis",
+    "ar": "تسابقوا في الخيرات مع أصدقائكم"
+  },
+  "desc": {
+    "en": "Create or join Islamic challenges with friends: Quran, prayer, fasting, dhikr and more. Log your day, cheer each other on and climb the weekly and monthly rankings, with Hijri dates and home-screen widgets.",
+    "fr": "Créez ou rejoignez des défis islamiques entre amis : Coran, prière, jeûne, dhikr et plus encore. Notez votre journée, encouragez-vous et grimpez dans les classements de la semaine et du mois, avec les dates hégiriennes et des widgets.",
+    "ar": "أنشئ تحديات إسلامية مع أصدقائك أو انضم إليها: القرآن والصلاة والصيام والذكر وغيرها. سجّل يومك وشجّعوا بعضكم وتقدّموا في ترتيب الأسبوع والشهر، مع التاريخ الهجري وأدوات الشاشة الرئيسية."
+  },
+  "changes": {
+    "en": ["Notifications tab with in-app invites you can accept or decline", "Friends-only challenges and quantity challenges", "Living night sky with shooting stars"],
+    "fr": ["Onglet notifications avec invitations à accepter ou refuser", "Défis réservés aux amis et défis par quantité", "Ciel nocturne animé avec étoiles filantes"],
+    "ar": ["تبويب الإشعارات مع دعوات يمكنك قبولها أو رفضها", "تحديات للأصدقاء فقط وتحديات بالكمية", "سماء ليلية حيّة مع شهب"]
+  }
+}
