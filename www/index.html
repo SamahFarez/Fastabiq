@@ -981,6 +981,15 @@ nav.tabs button svg{padding-inline:12px}
 body{font-weight:400;letter-spacing:0}
 h2,h3,.name,b,strong{font-weight:600}
 .btn,.seg button,nav.tabs button span{font-weight:500}
+
+/* v70: sacred months */
+.bharam{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 4px;padding:10px 12px;border-radius:16px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--ink);text-align:start;position:relative}
+.bharam svg{width:34px;height:34px;flex:none}.bharam span{flex:1;font-size:12.5px;color:var(--mut);line-height:1.5}.bharam b{display:block;color:var(--acc);font-size:14px}.bharam i{font-style:normal;opacity:.6}
+.bprep{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.6;position:relative}
+.bprep .btn{flex:none}
+.hchip{display:block;width:100%;margin:0 0 8px;padding:7px 10px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--acc) 50%,transparent);background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc);font:inherit;font-size:12.5px;font-weight:600}
+.hr-aya{font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",serif;font-size:18px;line-height:2;color:var(--ink);margin:6px 0 10px}.hr-aya span{display:block;font-family:inherit;font-size:12px;color:var(--mut);line-height:1.4}
+.hr-m{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}.hr-m span{padding:5px 12px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:600}.hr-m span.on{background:var(--acc);color:#1a1405}
 </style>
 </head>
 <body>
@@ -3243,6 +3252,39 @@ pushWidget=function(){
   }catch(e){}},600);
 };
 pushWidget();
+
+/* ---------- v70: soon banner shows only month-specific challenges + sacred months ---------- */
+const HARAM=[11,12,1,7];
+EVT.push([7,1,'شهر رجب','من الأشهر الحرم'],[11,1,'شهر ذي القعدة','من الأشهر الحرم']);evtCache=null;
+function haramDlg(){
+  dialog(`<div class="niyya"><div class="niyya-ic">${TI.moon}</div><h3>الأشهر الحرم</h3><div class="hr-aya" data-notr>﴿إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ ۚ فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾<span>التوبة · ٣٦</span></div>
+  <div class="hr-m">${[11,12,1,7].map(m=>`<span class="${hij(today()).m===m?'on':''}">${esc(hName(m))}</span>`).join('')}</div>
+  <p class="mut">ثلاثة متتالية: ذو القعدة وذو الحجة والمحرّم، ورجب وحده. يعظُم فيها الذنب كما يعظُم فيها الأجر، فاجتهد فيها بالطاعات واحذر الظلم والمعاصي.</p><button class="btn block" data-x>فهمت</button></div>`,null,true);
+}
+monthBanner=function(v){
+  if(!HF)return '';
+  const E=editions(),td=today();let list,title,sub,mon;
+  if(E.next.length){const nb=E.next[0].base,left=dd(td,nb);mon=hij(nb).m;list=E.next;title=t('bnNext',{m:hName(mon)});sub=left===1?t('bnTom'):'يبدأ بعد '+dN(left)}
+  else if(hij(td).d<=5){mon=hij(td).m;list=E.cur;title=t('bnNew',{m:hName(mon)});sub=''}
+  else return '';
+  list=list.filter(e=>e.tp.m);BN=list;
+  const haram=HARAM.includes(mon);
+  const todo=list.filter(e=>!isMem(e.id)).length;
+  let body;
+  if(list.length)body=`<div class="blist">${list.map(e=>{const cc={name:e.tp.t[0],tl:e.tp.t,tpl:e.tp.k},m=isMem(e.id);return `<div class="brow"><span class="gi" style="--ic:${icol(cc)}">${svgI(icoK(cc))}</span><div class="bi"><b>${esc(cname(cc))}</b><span class="bd">${dN(e.days)}</span></div>${m?`<button class="bj on" data-act="dash" data-id="${esc(e.id)}">✓ ${t('joinedT')}</button>`:`<button class="bj" data-act="jtpl" data-id="${esc(e.id)}">${t('joinB')}</button>`}</div>`}).join('')}</div>${todo>1?`<button class="btn block ball" data-act="jall">${t('joinAll')} (${todo})</button>`:''}`;
+  else body=`<div class="bprep">شهر جديد قريبًا، استعدّ له وانضم إلى التحديات الجديدة!<button class="btn small" data-act="toislm">التحديات الجاهزة</button></div>`;
+  return `<div class="card banner bn${v||'A'}"><div class="bhead"><span class="bico">${svgI('calmoon')}</span><div style="flex:1;min-width:0"><div class="big" style="font-size:22px">${esc(title)}</div>${sub?`<div class="mut">${esc(sub)}</div>`:''}</div></div>
+  ${haram?`<button class="bharam" data-act="haram">${TI.moon}<span><b>${esc(hName(mon))} من الأشهر الحرم</b>يعظُم فيه الأجر والذنب، فاستعدّ له بالطاعات</span><i>‹</i></button>`:''}${body}</div>`;
+};
+/* sacred-month chip in the moon card when we are in one */
+moonStrip=(function(prev){return function(){const h=prev();const m=hij(today()).m;if(!HARAM.includes(m))return h;return h.replace('<div class="mstrip"',`<button class="hchip" data-act="haram">${esc(hName(m))} من الأشهر الحرم · اعرف المزيد</button><div class="mstrip"`)}})(moonStrip);
+M.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='haram'){e.stopPropagation();haramDlg()}
+  else if(a==='toislm'){e.stopPropagation();const x=document.querySelector('.islm');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})}},true);
+Object.assign(TRD,{'الأشهر الحرم':['Les mois sacrés','The sacred months'],'من الأشهر الحرم':['un des mois sacrés','one of the sacred months'],'فهمت':['Compris','Got it'],'التحديات الجاهزة':['Défis prêts','Ready-made challenges'],'شهر جديد قريبًا، استعدّ له وانضم إلى التحديات الجديدة!':['Un nouveau mois arrive : préparez-vous et rejoignez les nouveaux défis !','A new month is coming: get ready and join the new challenges!'],
+ 'ثلاثة متتالية: ذو القعدة وذو الحجة والمحرّم، ورجب وحده. يعظُم فيها الذنب كما يعظُم فيها الأجر، فاجتهد فيها بالطاعات واحذر الظلم والمعاصي.':['Trois consécutifs : Dhul-Qa\'da, Dhul-Hijja et Mouharram, plus Rajab seul. Les péchés y sont plus graves et les bonnes actions plus récompensées : multipliez les actes d\'adoration et évitez l\'injustice.','Three in a row: Dhul-Qa\'dah, Dhul-Hijjah and Muharram, plus Rajab on its own. Sins weigh more in them and so do good deeds: increase your worship and avoid wrongdoing.'],
+ 'يعظُم فيه الأجر والذنب، فاستعدّ له بالطاعات':['Récompenses et péchés y pèsent plus : préparez-vous','Rewards and sins weigh more in it: get ready'],'شهر رجب':['Mois de Rajab','Month of Rajab'],'شهر ذي القعدة':['Mois de Dhul-Qa\'da','Month of Dhul-Qa\'dah']});
+TRP.push([/^(.+) من الأشهر الحرم$/,['$1, un des mois sacrés','$1 is one of the sacred months']],[/^(.+) من الأشهر الحرم · اعرف المزيد$/,['$1, mois sacré · en savoir plus','$1, a sacred month · learn more']],[/^يبدأ بعد (.+)$/,['Commence dans $1','Starts in $1']]);
 
 render();
 if(U.rem&&U.rem.on)schedRem();
