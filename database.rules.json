@@ -88,14 +88,26 @@
       "follows": {
         "$uid": {
           ".read": "auth != null",
-          ".write": "auth != null && auth.uid === $uid"
+          ".write": "auth != null && auth.uid === $uid && !newData.exists()",
+          "$t": {
+            ".write": "auth != null && ((auth.uid === $uid && (!newData.exists() || data.exists())) || (auth.uid === $t && newData.val() === true && root.child('cw').child('freq').child($t).child($uid).exists()))"
+          }
         }
       },
       "followers": {
         "$uid": {
           ".read": "auth != null",
           "$f": {
-            ".write": "auth != null && auth.uid === $f"
+            ".write": "auth != null && ((auth.uid === $f && (!newData.exists() || data.exists())) || (auth.uid === $uid && !newData.exists()) || (auth.uid === $uid && newData.val() === true && root.child('cw').child('freq').child($uid).child($f).exists()))"
+          }
+        }
+      },
+      "freq": {
+        "$t": {
+          ".read": "auth != null && auth.uid === $t",
+          "$r": {
+            ".read": "auth != null && auth.uid === $r",
+            ".write": "auth != null && ((auth.uid === $r && (!newData.exists() || newData.child('at').isNumber())) || (auth.uid === $t && !newData.exists()))"
           }
         }
       }
