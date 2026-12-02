@@ -23,7 +23,7 @@ copyDir(path.join(root, 'native', 'android', 'res'), path.join(main, 'res'));
 
 const manifestPath = path.join(main, 'AndroidManifest.xml');
 let m = fs.readFileSync(manifestPath, 'utf8');
-const widgets = [['TodayWidget', 'يومي', 'widget_today_info'], ['SmallWidget', 'تقدّمي', 'widget_small_info'], ['RankWidget', 'ترتيبي', 'widget_rank_info']];
+const widgets = [['TodayWidget', 'يومي', 'widget_today_info'], ['SmallWidget', 'تقدّمي', 'widget_small_info'], ['RankWidget', 'ترتيبي', 'widget_rank_info'], ['OccasionWidget', 'المناسبة القادمة', 'widget_occasion_info'], ['MoonWidget', 'القمر الليلة', 'widget_moon_info']];
 let add = '';
 for (const [cls, label, info] of widgets) {
   if (m.includes('com.fastabiqu.app.' + cls + '"')) continue;

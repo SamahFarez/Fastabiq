@@ -2,8 +2,8 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_sky" android:layoutDirection="rtl">
     <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/w_stars_sq" android:scaleType="centerCrop"/>
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp" android:gravity="center">
-        <TextView android:id="@+id/w_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#F3DC9C" android:textSize="13sp" android:textStyle="bold" android:singleLine="true"/>
+        <TextView android:fontFamily="@font/plex" android:id="@+id/w_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#F3DC9C" android:textSize="13sp" android:textStyle="bold" android:singleLine="true"/>
         <ImageView android:id="@+id/w_ring" android:layout_width="84dp" android:layout_height="84dp" android:layout_marginTop="4dp"/>
-        <TextView android:id="@+id/w_streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#C9D6FF" android:textSize="12sp" android:singleLine="true"/>
+        <TextView android:fontFamily="@font/plex" android:id="@+id/w_streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#C9D6FF" android:textSize="12sp" android:singleLine="true"/>
     </LinearLayout>
 </FrameLayout>
