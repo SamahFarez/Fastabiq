@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#060d20" id="tc">
 <title>فاستبقوا الخيرات</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="فاستبقوا">
 <style>
 /*
 VOICE: calm, minimal, a little luxurious — a habit journal that happens to keep score
@@ -1009,6 +1015,34 @@ h2,h3,.name,b,strong{font-weight:600}
 [dir=ltr] .wstats span,[dir=ltr] .pstats span{line-height:1.25}
 [dir=ltr] .seg button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline:6px}
 [dir=ltr] .frb{flex-wrap:nowrap}
+
+/* v72: web install guide */
+#instx{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;overflow:auto;padding:calc(env(safe-area-inset-top) + 16px) 22px calc(env(safe-area-inset-bottom) + 20px);background:radial-gradient(120% 70% at 50% 15%,#1d3a8a 0%,#0c1a45 45%,#060d20 100%);color:#fff}
+#instx.show{display:flex;animation:txin .35s ease-out}
+#instx .ix-top{display:flex;justify-content:space-between;align-items:center}
+#instx .ix-lang{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+#instx .ix-lang button{background:none;border:0;color:#c9d3ff;font:inherit;font-size:13px;padding:6px 11px;border-radius:999px}
+#instx .ix-lang button.on{background:#e9c46a;color:#1a1530;font-weight:700}
+#instx.arr .ix-foot{padding-bottom:34px}
+#instx.show.arr{display:flex}
+#instx .ix-top button{background:none;border:0;color:#c9d3ff;font:inherit;font-size:15px;padding:8px}
+#instx .ix-icon{width:92px;height:92px;border-radius:22px;margin:6px auto 12px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12);display:block}
+#instx h2{text-align:center;margin:0 0 6px;font-size:23px}
+#instx .ix-sub{text-align:center;color:#c9d3ff;margin:0 0 18px;line-height:1.6;font-size:15px}
+#instx .ix-steps{display:flex;flex-direction:column;gap:10px}
+#instx .ix-st{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 14px}
+#instx .ix-n{flex:none;width:28px;height:28px;border-radius:50%;background:#e9c46a;color:#1a1530;font-weight:700;display:grid;place-items:center;font-size:14px}
+#instx .ix-st p{margin:0;flex:1;line-height:1.5;font-size:15px}
+#instx .ix-st p small{display:block;color:#aeb8e6;font-size:12.5px}
+#instx .ix-g{flex:none;width:38px;height:38px;border-radius:10px;background:#fff;color:#0a64ff;display:grid;place-items:center}
+#instx .ix-g svg{width:22px;height:22px}
+#instx .ix-feat{display:flex;justify-content:center;gap:14px;margin:16px 0 4px;color:#c9d3ff;font-size:12.5px;flex-wrap:wrap}
+#instx .ix-feat span{display:flex;align-items:center;gap:5px}
+#instx .ix-foot{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:8px}
+#instx .ix-foot .btn{width:100%}
+#instx .ix-arrow{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 4px);transform:translateX(-50%);color:#e9c46a;animation:ixb 1.2s ease-in-out infinite;pointer-events:none}
+@keyframes ixb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+#instx .ix-warn{background:rgba(233,196,106,.14);border:1px solid rgba(233,196,106,.35);color:#f3dc9c;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -3318,6 +3352,56 @@ TRP.splice(TRP.findIndex(x=>x[1]===null),1);
 
 Object.assign(TRD,{'نتسابق لنُعين بعضنا على طاعة الله، لا لمجرد المنافسة. والترتيب وسيلة للتحفيز فقط.':['Nous rivalisons pour nous entraider dans l\'obéissance à Allah, pas seulement pour gagner. Le classement n\'est qu\'une motivation.','We compete to help each other obey Allah, not just to win. The ranking is only a motivation.'],'نتسابق لنُعين بعضنا على طاعة الله، لا لمجرد المنافسة. اجعل عملك خالصًا لوجهه الكريم.':['Nous rivalisons pour nous entraider dans l\'obéissance à Allah, pas seulement pour gagner. Faites-le sincèrement pour Lui.','We compete to help each other obey Allah, not just to win. Do it purely for Him.'],'نتسابق ابتغاء وجه الله، والمنافسة وسيلة لا غاية.':['Nous rivalisons pour Allah ; la compétition est un moyen, pas un but.','We compete for Allah\'s sake; competition is a means, not a goal.']});
 (function(){const i=TRP.findIndex(x=>String(x[0]).indexOf('انضممت')>=0);if(i>=0)TRP[i]=[/^انضممت إلى «(.+)»\. (.+)$/,null,(m)=>{const k=U.lang==='fr'?0:1,r=TRD[m[2]];return (k?'You joined “':'Vous avez rejoint « ')+m[1]+(k?'”. ':' ». ')+(r?r[k]:m[2])}]})();
+
+/* ---------- v72: web version (iPhone / browser) install guide ---------- */
+const WEB=(function(){const C_=window.Capacitor;const nat=!!(C_&&C_.isNativePlatform&&C_.isNativePlatform());const ua=navigator.userAgent||'';
+ const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);const android=/Android/.test(ua);
+ let st=false;try{st=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches}catch(e){}
+ let fr=false;try{fr=window.top!==window.self}catch(e){fr=true}
+ return {nat,ios,android,st,fr,safari:ios&&!/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|Line\/|GSA|Snapchat|TikTok/.test(ua),prompt:null}})();
+if(!WEB.nat&&!WEB.fr&&'serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();WEB.prompt=e;if(!WEB.st&&!load('cw2_inst_never',0)&&!instShown)setTimeout(()=>instDlg(),900)});
+window.addEventListener('appinstalled',()=>{WEB.st=true;instClose()});
+const IXT={
+ ar:{t:'ثبّته على شاشتك الرئيسية',s:'أضف «فاستبقوا الخيرات» إلى الشاشة الرئيسية ليفتح بملء الشاشة مثل أي تطبيق.',s1:'اضغط زر المشاركة',s1s:'في شريط Safari بالأسفل. في iOS 26 اضغط ••• أولًا ثم «مشاركة».',s2:'اختر «إضافة إلى الشاشة الرئيسية»',s2s:'مرّر القائمة للأسفل إن لم تجده، أو اضغط «عرض المزيد».',s3:'اضغط «إضافة»',s3s:'ثم افتح التطبيق من أيقونته على الشاشة الرئيسية.',warn:'افتح هذه الصفحة في Safari أولًا لتتمكن من إضافتها.',a1:'اضغط قائمة ⋮ في المتصفح',a2:'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»',inst:'تثبيت التطبيق',ok:'فهمت',never:'لا تُظهر هذا مجددًا',later:'لاحقًا',f1:'ملء الشاشة',f2:'يعمل بدون إنترنت',f3:'وصول سريع',set:'أضِفه إلى الشاشة الرئيسية',done:'التطبيق مثبّت بالفعل على هذا الجهاز ✓'},
+ fr:{t:'Ajoutez-le à l\'écran d\'accueil',s:'Ajoutez « Fastabiqu » à votre écran d\'accueil pour l\'ouvrir en plein écran, comme une vraie application.',s1:'Touchez le bouton Partager',s1s:'Dans la barre de Safari en bas. Sur iOS 26, touchez d\'abord ••• puis « Partager ».',s2:'Choisissez « Sur l\'écran d\'accueil »',s2s:'Faites défiler la liste si besoin, ou touchez « Afficher plus ».',s3:'Touchez « Ajouter »',s3s:'Puis ouvrez l\'app depuis son icône sur l\'écran d\'accueil.',warn:'Ouvrez d\'abord cette page dans Safari pour pouvoir l\'ajouter.',a1:'Touchez le menu ⋮ du navigateur',a2:'Choisissez « Installer l\'application » ou « Ajouter à l\'écran d\'accueil »',inst:'Installer l\'application',ok:'J\'ai compris',never:'Ne plus afficher',later:'Plus tard',f1:'Plein écran',f2:'Fonctionne hors ligne',f3:'Accès rapide',set:'Ajouter à l\'écran d\'accueil',done:'L\'application est déjà installée sur cet appareil ✓'},
+ en:{t:'Add it to your Home Screen',s:'Add “Fastabiqu” to your Home Screen so it opens full screen, just like an app.',s1:'Tap the Share button',s1s:'In Safari\'s bar at the bottom. On iOS 26, tap ••• first, then “Share”.',s2:'Choose “Add to Home Screen”',s2s:'Scroll down the list if needed, or tap “View More”.',s3:'Tap “Add”',s3s:'Then open the app from its icon on your Home Screen.',warn:'Open this page in Safari first to be able to add it.',a1:'Tap the browser\'s ⋮ menu',a2:'Choose “Install app” or “Add to Home screen”',inst:'Install the app',ok:'Got it',never:'Don\'t show again',later:'Later',f1:'Full screen',f2:'Works offline',f3:'Quick access',set:'Add to Home Screen',done:'The app is already installed on this device ✓'}};
+const IXI={share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>',add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',down:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg>'};
+let instShown=false;
+function instClose(){const el=document.getElementById('instx');if(!el)return;el.className='';document.body.style.overflow='';setTimeout(()=>{if(!el.className)el.innerHTML=''},300)}
+function instDlg(manual){
+ instShown=true;const T=IXT[U.lang]||IXT.ar;const dir=U.lang==='ar'?'rtl':'ltr';
+ let el=document.getElementById('instx');if(!el){el=document.createElement('div');el.id='instx';el.setAttribute('data-notr','');document.body.appendChild(el)}
+ const icon=(document.querySelector('link[rel=apple-touch-icon]')||{}).href;
+ const st=(n,g,a,b)=>`<div class="ix-st"><div class="ix-n">${n}</div><p>${a}${b?`<small>${b}</small>`:''}</p><div class="ix-g">${g}</div></div>`;
+ let body;
+ if(WEB.st)body=`<div class="ix-st"><div class="ix-g" style="color:#2a9d5c">${IXI.ok}</div><p>${T.done}</p></div>`;
+ else if(WEB.prompt)body=`<button class="btn" id="ixi" style="width:100%;font-size:17px;padding:16px">${T.inst}</button>`;
+ else if(WEB.android)body=st(1,IXI.dots,T.a1)+st(2,IXI.add,T.a2);
+ else body=(WEB.ios&&!WEB.safari?`<div class="ix-warn">${T.warn}</div>`:'')+st(1,IXI.share,T.s1,T.s1s)+st(2,IXI.add,T.s2,T.s2s)+st(3,IXI.ok,T.s3,T.s3s);
+ el.dir=dir;
+ el.innerHTML=`<div class="ix-top"><div class="ix-lang">${[['ar','عربي'],['fr','FR'],['en','EN']].map(([k,l])=>`<button class="${U.lang===k?'on':''}" data-ixl="${k}">${l}</button>`).join('')}</div><button id="ixl">${T.later}</button></div>
+ <img class="ix-icon" src="${icon||'apple-touch-icon.png'}" alt="" onerror="this.style.display='none'">
+ <h2>${T.t}</h2><p class="ix-sub">${T.s}</p>
+ <div class="ix-steps">${body}</div>
+ <div class="ix-feat"><span>⛶ ${T.f1}</span><span>☁︎ ${T.f2}</span><span>⚡ ${T.f3}</span></div>
+ <div class="ix-foot"><button class="btn" id="ixo">${T.ok}</button>${manual?'':`<button class="btn ghost" id="ixn">${T.never}</button>`}</div>
+ ${WEB.ios&&WEB.safari&&!WEB.st?`<div class="ix-arrow">${IXI.down}</div>`:''}`;
+ el.className='show'+(WEB.ios&&WEB.safari&&!WEB.st?' arr':'');document.body.style.overflow='hidden';
+ el.querySelectorAll('[data-ixl]').forEach(b=>b.onclick=()=>{U.lang=b.dataset.ixl;U.langSet=1;try{evtCache=null}catch(e){}render();instDlg(manual)});
+ el.querySelector('#ixl').onclick=instClose;el.querySelector('#ixo').onclick=instClose;
+ const n=el.querySelector('#ixn');if(n)n.onclick=()=>{save('cw2_inst_never',1);instClose()};
+ const i=el.querySelector('#ixi');if(i)i.onclick=async()=>{try{WEB.prompt.prompt();const r=await WEB.prompt.userChoice;WEB.prompt=null;if(r&&r.outcome==='accepted')instClose();else instDlg(manual)}catch(e){instClose()}};
+}
+/* show at the very beginning on iPhone/iPad browsers (not inside the installed app or the APK) */
+if(!WEB.nat&&!WEB.fr&&!WEB.st&&WEB.ios&&!load('cw2_inst_never',0))setTimeout(()=>instDlg(),350);
+/* tour + niyya wait until the guide is closed */
+tourDlg=(function(prev){const f=function(i){const ix=document.getElementById('instx');if(ix&&ix.className==='show'){setTimeout(()=>f(i),700);return}prev(i)};return f})(tourDlg);
+niyyaDlg=(function(prev){const f=function(...a){const ix=document.getElementById("instx");if(ix&&ix.className==="show"){setTimeout(()=>f(...a),700);return}return prev(...a)};return f})(niyyaDlg);
+goBackInApp=(function(prev){return function(){const ix=document.getElementById('instx');if(ix&&ix.className==='show'){instClose();return true}return prev()}})(goBackInApp);
+/* settings entry for the web version */
+vSettings=(function(prev){return function(){const h=prev();if(WEB.nat)return h;const T=IXT[U.lang]||IXT.ar;return h+`<div class="card" style="margin-top:12px"><button class="btn ghost" data-act="instguide" style="width:100%" data-notr>📲 ${T.set}</button></div>`}})(vSettings);
+document.addEventListener('click',e=>{if(e.target.closest('[data-act="instguide"]')){e.stopPropagation();instDlg(true)}},true);
 
 render();
 if(U.rem&&U.rem.on)schedRem();
