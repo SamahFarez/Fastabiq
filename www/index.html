@@ -1078,6 +1078,31 @@ h2,h3,.name,b,strong{font-weight:600}
 .palb i::before,.palb i::after{content:"";position:absolute;left:0;right:0;height:50%}
 .palb i::before{top:0;background:var(--pl)}.palb i::after{bottom:0;background:var(--pd)}
 .palb.on{color:var(--ink);font-weight:700}.palb.on i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)}
+
+/* v74: month day picker */
+.mpk-sel{margin-inline-start:auto;font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--accsoft);color:var(--ink)}
+.mpk-sel.past{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold);font-weight:700}
+.qrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mpk{margin-top:12px}
+.mpk-h{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.mpk-h span{font-size:12.5px;color:var(--mut)}
+.mpk-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.mpk-w{text-align:center;font-size:11px;color:var(--mut);padding-bottom:2px}
+.mpk-d{aspect-ratio:1/1.05;border:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:inherit;background:var(--soft);color:var(--ink);padding:0;position:relative;min-height:40px}
+.mpk-d b{font-size:15px;line-height:1.1}
+.mpk-d small{font-size:9.5px;opacity:.6;line-height:1}
+.mpk-d.win{background:var(--c-done,var(--acc));color:var(--onacc,#1a1530)}
+.mpk-d.log{background:color-mix(in srgb,var(--c-part,var(--acc3)) 55%,var(--soft))}
+.mpk-d.exc{background:color-mix(in srgb,var(--c-exc,var(--exc)) 60%,var(--soft))}
+.mpk-d.no{background:color-mix(in srgb,var(--c-no,var(--mut)) 30%,var(--soft))}
+.mpk-d.miss{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.mpk-d.tdy{background:transparent;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.mpk-d.fut,.mpk-d.out{background:transparent;opacity:.35}
+.mpk-d.out b{font-weight:400}
+.mpk-d.now::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:currentColor}
+.mpk-d.sel{outline:2.5px solid var(--gold);outline-offset:2px;transform:scale(1.04)}
+.mpk-d:disabled{cursor:default}
+.mpk-d:not(:disabled):active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -2026,18 +2051,29 @@ function vDash(){
   h+=`<div class="seg dtabs">${[['me','tabMe'],['rank','tabRank'],['about','tabAbout']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="dt" data-t="${k}">${t(l)}</button>`).join('')}</div>`;
   return h+(tab==='me'?dMe(cc,p):tab==='rank'?dRank(cc):dAbout(cc));
 }
+/* v74: edit any day of the current month */
+const MPT=()=>({ar:{t:'هذا الشهر',s:'اضغط على أي يوم مضى لتعديل تسجيله',q:'كيف كان ذلك اليوم؟'},fr:{t:'Ce mois-ci',s:'Touchez un jour passé pour modifier votre saisie',q:'Comment s\'est passé ce jour ?'},en:{t:'This month',s:'Tap any past day to change what you logged',q:'How was that day?'}})[U.lang]||{t:'هذا الشهر',s:'',q:''};
+function dkOk(c,k,td){return !!k&&k<=td&&inWin(c,k)&&(k>=mS(td)||k===addDays(td,-1))}
+function dkSel(c,td,y,canY){const v=U.dk;if(v==='y')return canY?y:td;if(v&&v!=='t'&&dkOk(c,v,td))return v;return td}
+function monthPick(c,k,td){
+  const s=mS(td),e=mE(td),days=range(s,e),sc=D.scores[c.id]||{},off=(parse(s).getDay()+1)%7,T=MPT();
+  const wds=U.lang==='fr'?['S','D','L','M','M','J','V']:U.lang==='en'?['S','S','M','T','W','T','F']:['س','ح','ن','ث','ر','خ','ج'];
+  const st=x=>{if(!inWin(c,x))return 'out';if(x>td)return 'fut';const rv=(sc[x]||{})[C.me];if(rv==='e')return 'exc';const l=lvl(rv);return l===2?'win':l===1?'log':rv==='n'?'no':x===td?'tdy':'miss'};
+  return `<div class="card mpk"><div class="mpk-h"><b>${esc(T.t)} · ${esc(mFmt(td))}</b><span>${esc(T.s)}</span></div><div class="mpk-g">${wds.map(w=>`<span class="mpk-w">${w}</span>`).join('')}${'<span></span>'.repeat(off)}${days.map(x=>{const cl=st(x),ok=dkOk(c,x,td),n=HF?hij(x).d:parse(x).getDate();return `<button class="mpk-d ${cl}${x===k?' sel':''}${x===td?' now':''}"${ok?` data-act="dk" data-k="${x}"`:' disabled'} aria-label="${esc(fmtDay(x))}"><b>${n}</b><small>${parse(x).getDate()}</small></button>`}).join('')}</div></div>`;
+}
 function dMe(c,p){
-  const td=today(),id=c.id,us=ustats(c,C.me),y=addDays(td,-1),canY=inWin(c,y),k=U.dk==='y'&&canY?y:td;
+  const td=today(),id=c.id,us=ustats(c,C.me),y=addDays(td,-1),canY=inWin(c,y),k=dkSel(c,td,y,canY);
   const pct=us.elapsed?Math.round(us.done/us.elapsed*100):0;
   let h=`<div class="card hero"><div class="dhero">${ring(c.days?Math.round(us.done/c.days*100):pct,String(us.done),c.days?'/ '+c.days:'')}<div><div class="big">${us.done===0?t('doneDays0'):us.done===1?t('doneDays1'):us.done===2?'أنجزت يومين':t('doneDays',{n:us.done})}</div><div class="mut">${t('ofDays',{n:us.elapsed})} · ${pct}%</div></div></div></div>`;
   const ch_=myCheers(id);if(ch_.t.length||ch_.m.length)h+=`<div class="card cheer">${['t','m'].filter(x=>ch_[x].length).map(x=>`<div><b>${RX[x]}</b> <span class="mut">من ${names(ch_[x])}</span></div>`).join('')}</div>`;
   if((!p||p.st==='on')&&!inWin(c,k))h+=`<div class="card"><p class="mut" style="margin:0">${t('friOnly')}</p></div>`;
   else if(!p||p.st==='on'){
     const rv=((D.scores[id]||{})[k]||{})[C.me],cur=rv==='e'?'e':rv==='p'?'p':rv==='n'?'n':lvl(rv)===2?'g':null;
-    h+=`<div class="card"><div class="qrow"><b>${t('todayQ')}</b>${canY?`<div class="seg mini2"><button class="${k===td?'on':''}" data-act="dk" data-k="t">${t('today')}</button><button class="${k===y?'on':''}" data-act="dk" data-k="y">${t('yest')}</button></div>`:''}</div>
+    h+=`<div class="card"><div class="qrow"><b>${k===td?t('todayQ'):MPT().q}</b>${k===td?`<span class="mpk-sel">${esc(t('today'))}</span>`:`<span class="mpk-sel past">${esc(k===y?t('yest'):fmtDay(k))}</span><button class="chip" data-act="dk" data-k="t">${esc(t('today'))}</button>`}</div>
     <div class="lv3 lv4">${[[2,'g','lvG','lvGs','ok'],[1,'p','lvP','lvPs','pt'],[0,'n','lvN','lvNs','no'],[2,'e','lvE','lvEs','ex']].map(([l,v,a,b,cls])=>`<button class="lv ${cls}${cur===v?' on':''}" data-act="lvl" data-v="${v}" data-k="${k}">${LVI[cls]}<b>${t(a)}</b><span>${t(b)}</span></button>`).join('')}</div>`;
     {const a=myQty(c,k);h+=`<label for="amt">${c.share?'كميتك (يراها أعضاء التحدي)':t('amtL')}</label><div class="entry" style="margin-top:0"><input id="amt" class="amtin" type="number" inputmode="decimal" step="any" min="0" data-k="${k}" value="${a!=null?esc(a):''}" placeholder="${c.share?'مثال: 10':'اختياري'}">${cunit(c)?`<span class="unit">${esc(cunit(c))}</span>`:''}</div>`}
     h+=`</div>`;
+    h+=monthPick(c,k,td);
   }
   const tiles=[[us.streak,t('streak')],[us.bestRun,t('bestStreak')],[us.good,t('lvG')]];
   {const tot=c.share?qtyTot(c,C.me):Object.keys(AMT).filter(x=>x.startsWith(id+'|')).reduce((s,x)=>s+(+AMT[x]||0),0);if(tot||c.share||cunit(c))tiles.push([(Math.round(tot*100)/100)+' <small style="font-size:12px">'+esc(cunit(c))+'</small>',t('amtTotal')])}
@@ -2099,7 +2135,7 @@ function chDlg(id){
 M.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='dt'){U.dt=b.dataset.t;render()}
-  else if(a==='dk'){U.dk=b.dataset.k;render()}
+  else if(a==='dk'){U.dk=b.dataset.k;render();if(b.closest&&b.classList.contains('mpk-d')){const q=document.querySelector('.qrow');if(q)q.scrollIntoView({behavior:'smooth',block:'center'})}}
   else if(a==='lvl'){const p=`scores/${U.dash}/${b.dataset.k}/${C.me}`,cur=getP(D,p);const sh=(D.challenges[U.dash]||{}).share;if(sh&&typeof cur==='number'&&b.dataset.v==='g'){toast('سجّلت كميتك لهذا اليوم');return}setPath(p,cur===b.dataset.v?null:b.dataset.v);render();toast(t('savedLv'))}
 });
 M.addEventListener('change',e=>{
