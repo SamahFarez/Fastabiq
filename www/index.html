@@ -1234,6 +1234,19 @@ h2,h3,.name,b,strong{font-weight:600}
 .cx-s{appearance:none;border:0;width:46px;height:46px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;flex:none}
 [dir=rtl] .cx-s svg{transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.fl{animation:none}}
+
+/* v79 account */
+.wtabs{width:100%;max-width:420px;margin:0 auto 10px}
+.wel-acc{text-align:start}
+.wel-gc{display:flex;justify-content:center;width:100%;margin:2px 0 0}
+.wel-gc .gbtn{width:100%;max-width:340px;margin:0 auto;justify-content:center}
+.wel-or2{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:14px 0 2px}.wel-or2::before,.wel-or2::after{content:"";flex:1;height:1px;background:var(--line)}
+.pwrow{position:relative}.pwrow input{padding-right:46px!important;padding-left:14px}
+.pweye{position:absolute;top:50%;transform:translateY(-50%);right:6px;border:0;background:none;font-size:18px;width:38px;height:38px;opacity:.7}
+[dir=ltr] .pwrow input,.pwrow input{text-align:left}
+.linkb[hidden]{display:none!important}.linkb{display:block;margin:12px auto 0;border:0;background:none;color:var(--acc);font:inherit;font-size:14px;text-decoration:underline}
+.macc label{margin-top:10px}
+.gem{font-size:24px}
 </style>
 </head>
 <body>
@@ -4023,6 +4036,139 @@ M.addEventListener('click',e=>{const b=e.target.closest('[data-act="chat"]');if(
 {const _gb78=goBackInApp;goBackInApp=function(){if(chatId){closeChat();return true}return _gb78()}}
 /* refresh unread counts for streak chats every few minutes */
 pull=(function(prev){return async function(f){await prev(f);Object.keys(D.challenges).filter(id=>isStreak(D.challenges[id])&&isMem(id)).forEach(id=>{if(Date.now()-(CHT[id]||0)>180000)chatPeek(id)})}})(pull);
+
+/* ===== v79: account required (Google or email + password) ===== */
+const AT={
+ ar:{newT:'حساب جديد',inT:'تسجيل الدخول',name:'الاسم',namePh:'اكتب اسمك',email:'البريد الإلكتروني',pass:'كلمة المرور',passPh:'6 أحرف على الأقل',create:'إنشاء الحساب',signin:'دخول',forgot:'نسيت كلمة المرور؟',
+  needName:'اكتب اسمك',needEmail:'اكتب بريدًا إلكترونيًا صحيحًا',needPass:'كلمة المرور 6 أحرف على الأقل',
+  exists:'هذا البريد مسجّل من قبل. سجّل الدخول بدلًا من ذلك.',wrong:'البريد أو كلمة المرور غير صحيحة.',many:'محاولات كثيرة، انتظر قليلًا ثم حاول.',
+  resetSent:'أرسلنا رابط تغيير كلمة المرور إلى بريدك.',resetNeed:'اكتب بريدك أولًا ثم اضغط «نسيت كلمة المرور؟»',
+  nameT:'خطوة أخيرة',nameS:'حسابك جاهز، اكتب اسمك لتبدأ.',start:'ابدأ',
+  mT:'أمّن حسابك',mS:'ربط الحساب صار إلزاميًا حتى لا تضيع تحدياتك ونقاطك. اختر Google أو بريدًا وكلمة مرور.',save:'حفظ',
+  used:'هذا البريد مستخدم لحساب آخر.',goOther:'الانتقال إلى ذلك الحساب',saved:'تم، حسابك محفوظ ✓',acc2:'مرتبط بالبريد الإلكتروني',or:'أو'},
+ fr:{newT:'Nouveau compte',inT:'Se connecter',name:'Prénom',namePh:'Votre prénom',email:'E-mail',pass:'Mot de passe',passPh:'6 caractères minimum',create:'Créer le compte',signin:'Connexion',forgot:'Mot de passe oublié ?',
+  needName:'Écrivez votre prénom',needEmail:'Écrivez un e-mail valide',needPass:'Le mot de passe doit faire au moins 6 caractères',
+  exists:'Cet e-mail a déjà un compte. Connectez-vous plutôt.',wrong:'E-mail ou mot de passe incorrect.',many:'Trop de tentatives, réessayez dans un moment.',
+  resetSent:'Lien de réinitialisation envoyé à votre e-mail.',resetNeed:'Écrivez d\'abord votre e-mail, puis touchez « Mot de passe oublié ? »',
+  nameT:'Dernière étape',nameS:'Votre compte est prêt : écrivez votre prénom pour commencer.',start:'Commencer',
+  mT:'Sécurisez votre compte',mS:'Lier votre compte est maintenant obligatoire pour ne pas perdre vos défis et vos points. Choisissez Google ou un e-mail et un mot de passe.',save:'Enregistrer',
+  used:'Cet e-mail est utilisé par un autre compte.',goOther:'Passer à ce compte',saved:'C\'est fait, votre compte est sécurisé ✓',acc2:'Lié à l\'e-mail',or:'ou'},
+ en:{newT:'New account',inT:'Sign in',name:'Name',namePh:'Your name',email:'Email',pass:'Password',passPh:'At least 6 characters',create:'Create account',signin:'Sign in',forgot:'Forgot password?',
+  needName:'Type your name',needEmail:'Type a valid email',needPass:'Password must be at least 6 characters',
+  exists:'This email already has an account. Sign in instead.',wrong:'Wrong email or password.',many:'Too many attempts, try again in a moment.',
+  resetSent:'We sent a password reset link to your email.',resetNeed:'Type your email first, then tap “Forgot password?”',
+  nameT:'Last step',nameS:'Your account is ready: type your name to start.',start:'Start',
+  mT:'Secure your account',mS:'Linking your account is now required so you don\'t lose your challenges and points. Choose Google or an email and password.',save:'Save',
+  used:'This email is used by another account.',goOther:'Switch to that account',saved:'Done, your account is secured ✓',acc2:'Linked to email',or:'or'}};
+const at=k=>(AT[U.lang]||AT.ar)[k];
+const IDT='https://identitytoolkit.googleapis.com/v1/accounts:';
+async function idt(ep,body){
+  const r=await fetch(IDT+ep+'?key='+BUILT_IN_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(j.error)throw new Error(j.error.message||'fail');return j;
+}
+function authErr(e){const m=(e&&e.message)||'';
+  return /EMAIL_EXISTS/.test(m)?at('exists'):/INVALID_EMAIL|MISSING_EMAIL/.test(m)?at('needEmail'):/WEAK_PASSWORD|MISSING_PASSWORD/.test(m)?at('needPass'):/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|USER_DISABLED/.test(m)?at('wrong'):/TOO_MANY/.test(m)?at('many'):!navigator.onLine?gt('net'):gt('fail')}
+function setAuthPw(j,email){AUTH={idToken:j.idToken,refreshToken:j.refreshToken,uid:j.localId,exp:Date.now()+(+j.expiresIn||3600)*1000,g:{email:email||j.email||'',name:'',p:'password'}};save('cw2_auth',AUTH)}
+const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const hasServer=()=>!!(BUILT_IN_KEY&&C.db);
+function createProfile(id,n,anon){
+  C.me=id;save(CFG,C);
+  const used=Object.values(D.users).map(x=>x.color);
+  setPath('users/'+id,{name:n,anon:!!anon,pic:PFPK[Math.floor(Math.random()*PFPK.length)],color:COLORS.find(c=>!used.includes(c))||COLORS[0],code:mkCode(x=>Object.values(D.users).some(y=>y.code===x)),created:Date.now()});
+  U.view='ch';render();window.scrollTo(0,0);pull(true);beat();
+}
+async function afterLogin(){ /* AUTH is set: restore the profile, or ask for a name */
+  const u=await get('users/'+AUTH.uid).catch(()=>null);
+  if(u&&u.name){C.me=AUTH.uid;save(CFG,C);for(const k in Q)delete Q[k];save(PQ,Q);D.users[C.me]=u;try{await fullLoad();save(LS,D)}catch(e){}
+    document.body.classList.remove('welcome');U.view='ch';render();window.scrollTo(0,0);pull(true);toast(gt('back'));return}
+  WM='name';renderWelcome();
+}
+let WM='new';
+renderWelcome=function(){
+  document.body.classList.add('welcome');lockDlg=false;
+  document.getElementById('hdr').innerHTML='';fab.hidden=true;
+  if(WM==='name'&&!(AUTH&&AUTH.uid))WM='new';
+  const keep={};['wn','we','wp'].forEach(k=>{const e=document.getElementById(k);if(e)keep[k]=e.value});
+  const v=k=>esc(keep[k]||'');
+  const tabs=WM==='name'?'':`<div class="seg wtabs"><button class="${WM==='new'?'on':''}" data-wm="new">${esc(at('newT'))}</button><button class="${WM==='in'?'on':''}" data-wm="in">${esc(at('inT'))}</button></div>`;
+  const google=WM==='name'?'':`<div class="wel-gc">${gBtn('wgo','block')}</div><div class="wel-or2"><span>${esc(at('or'))}</span></div>`;
+  const nameF=`<label for="wn">${esc(at('name'))}</label><input id="wn" maxlength="24" placeholder="${esc(at('namePh'))}" value="${v('wn')||esc(WM==='name'&&AUTH&&AUTH.g?(AUTH.g.name||'').split(' ')[0].slice(0,24):'')}">${nickUI('wn')}`;
+  const emF=`<label for="we">${esc(at('email'))}</label><input id="we" type="email" inputmode="email" autocomplete="email" autocapitalize="off" dir="ltr" value="${v('we')}">`;
+  const pwF=`<label for="wp">${esc(at('pass'))}</label><div class="pwrow"><input id="wp" type="password" autocomplete="${WM==='in'?'current-password':'new-password'}" dir="ltr" placeholder="${esc(at('passPh'))}" value="${v('wp')}"><button type="button" class="pweye" id="wpe" aria-label="show">👁</button></div>`;
+  const body=WM==='name'?`<h3 style="margin:0 0 4px">${esc(at('nameT'))}</h3><p class="mut" style="margin:0 0 6px">${esc(at('nameS'))}</p>${nameF}<p class="err" id="oerr"></p><button class="btn block" style="margin-top:8px" id="ogo">${esc(at('start'))}</button>`
+   :WM==='new'?`${google}${nameF}${emF}${pwF}<p class="err" id="oerr"></p><button class="btn block" style="margin-top:8px" id="ogo">${esc(at('create'))}</button>`
+   :`${google}${emF}${pwF}<p class="err" id="oerr"></p><button class="btn block" style="margin-top:8px" id="ogo">${esc(at('signin'))}</button><button type="button" class="linkb" id="wfg">${esc(at('forgot'))}</button>`;
+  M.innerHTML=`<div class="wel"><div class="wlang" data-notr>${[['ar','العربية'],['fr','FR'],['en','EN']].map(([k,l])=>`<button class="${U.lang===k?'on':''}" data-act="lang2" data-l="${k}">${l}</button>`).join('')}</div>${MOON_SVG}<div class="brand wel-logo"><span>${esc(t('t1'))}</span></div>
+  <p class="wel-aya">﴿وَلِكُلٍّ وِجْهَةٌ هُوَ مُوَلِّيهَا ۖ فَاسْتَبِقُوا الْخَيْرَاتِ﴾<br><span>البقرة · 148</span></p>
+  ${tabs}<div class="card wel-card wel-acc" data-notr>${body}</div>
+  <p class="wel-note">تحدَّ أصدقاءك في الخير كل يوم، وتابع تقدّمك بالتقويم الهجري.</p></div>`;
+  const fl={anon:false};if(document.getElementById('wn'))bindNick(M,'wn',fl);
+  M.querySelectorAll('[data-wm]').forEach(b=>b.onclick=()=>{WM=b.dataset.wm;renderWelcome()});
+  const gb=document.getElementById('wgo');if(gb)gb.onclick=async()=>{
+    if(!hasServer()){toast(gt('web'));return}
+    gb.disabled=true;try{const tk=await googleIdToken(),j=await idpSignIn(tk);setAuthFrom(j);await afterLogin()}catch(e){gErr(e)}finally{gb.disabled=false}};
+  const eye=document.getElementById('wpe');if(eye)eye.onclick=()=>{const p=document.getElementById('wp');p.type=p.type==='password'?'text':'password'};
+  const btn=document.getElementById('ogo'),err=document.getElementById('oerr');
+  const val=id=>((document.getElementById(id)||{}).value||'').trim();
+  const busy=on=>{btn.disabled=on;btn.style.opacity=on?.6:1};
+  const go=async()=>{
+    err.textContent='';const n=val('wn'),em=val('we').toLowerCase(),pw=(document.getElementById('wp')||{}).value||'';
+    if(WM!=='in'&&!n){err.textContent=at('needName');return}
+    if(WM==='name'){createProfile(AUTH&&AUTH.uid||uid(),n,fl.anon);return}
+    if(!okEmail(em)){err.textContent=at('needEmail');return}
+    if(pw.length<6){err.textContent=at('needPass');return}
+    if(!hasServer()){ /* offline preview */
+      AUTH={uid:uid(),g:{email:em,p:'password'}};save('cw2_auth',AUTH);createProfile(AUTH.uid,n||em.split('@')[0],fl.anon);return}
+    busy(true);
+    try{
+      if(WM==='new'){const j=await idt('signUp',{email:em,password:pw,returnSecureToken:true});setAuthPw(j,em);createProfile(j.localId,n,fl.anon)}
+      else{const j=await idt('signInWithPassword',{email:em,password:pw,returnSecureToken:true});setAuthPw(j,em);await afterLogin()}
+    }catch(e){err.textContent=authErr(e);if(/EMAIL_EXISTS/.test(e.message)){WM='in';setTimeout(()=>{renderWelcome();const r=document.getElementById('oerr');if(r)r.textContent=at('exists')},900)}}
+    finally{busy(false)}
+  };
+  btn.onclick=go;M.querySelectorAll('.wel-acc input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')go()});
+  const fg=document.getElementById('wfg');if(fg)fg.onclick=async()=>{const em=val('we').toLowerCase();if(!okEmail(em)){err.textContent=at('resetNeed');return}
+    if(!hasServer()){toast(at('resetSent'));return}
+    try{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:em});toast(at('resetSent'))}catch(e){err.textContent=authErr(e)}};
+};
+/* existing users without a linked account: mandatory, shown at entry and again until done */
+let mOpen=false;
+function mandatoryDlg(){
+  mOpen=true;lockDlg=false;
+  dialog(`<div class="gask macc" data-notr><div class="gask-i">🔒</div><h3>${esc(at('mT'))}</h3><p class="mut">${esc(at('mS'))}</p>
+  <div class="wel-gc">${gBtn('mgo','block')}</div><div class="wel-or2"><span>${esc(at('or'))}</span></div>
+  <div style="text-align:start"><label for="me_">${esc(at('email'))}</label><input id="me_" type="email" inputmode="email" autocomplete="email" autocapitalize="off" dir="ltr">
+  <label for="mp_">${esc(at('pass'))}</label><div class="pwrow"><input id="mp_" type="password" autocomplete="new-password" dir="ltr" placeholder="${esc(at('passPh'))}"><button type="button" class="pweye" id="mpe" aria-label="show">👁</button></div>
+  <p class="err" id="merr"></p><button class="btn block" id="msave" style="margin-top:6px">${esc(at('save'))}</button><button type="button" class="linkb" id="mother" hidden>${esc(at('goOther'))}</button></div></div>`,d=>{
+    lockDlg=true;
+    const err=d.querySelector('#merr'),sv=d.querySelector('#msave'),oth=d.querySelector('#mother');
+    const done=()=>{lockDlg=false;mOpen=false;closeDlg();toast(at('saved'));render()};
+    d.querySelector('#mpe').onclick=()=>{const p=d.querySelector('#mp_');p.type=p.type==='password'?'text':'password'};
+    d.querySelector('#mgo').onclick=()=>{if(!hasServer()){AUTH=Object.assign({},AUTH||{},{g:{email:'demo@gmail.com',name:''}});save('cw2_auth',AUTH);done();return}
+      lockDlg=false;mOpen=false;linkGoogle(d.querySelector('#mgo'))};
+    sv.onclick=async()=>{
+      err.textContent='';oth.hidden=true;const em=d.querySelector('#me_').value.trim().toLowerCase(),pw=d.querySelector('#mp_').value;
+      if(!okEmail(em)){err.textContent=at('needEmail');return}if(pw.length<6){err.textContent=at('needPass');return}
+      if(!hasServer()){AUTH=Object.assign({},AUTH||{},{g:{email:em,p:'password'}});save('cw2_auth',AUTH);done();return}
+      sv.disabled=true;
+      try{await authQ();const j=await idt('update',{idToken:AUTH.idToken,email:em,password:pw,returnSecureToken:true});
+        AUTH=Object.assign({},AUTH,{idToken:j.idToken||AUTH.idToken,refreshToken:j.refreshToken||AUTH.refreshToken,exp:j.expiresIn?Date.now()+(+j.expiresIn)*1000:AUTH.exp,g:{email:em,name:'',p:'password'}});save('cw2_auth',AUTH);done()}
+      catch(e){err.textContent=/EMAIL_EXISTS/.test(e.message)?at('used'):authErr(e);if(/EMAIL_EXISTS/.test(e.message))oth.hidden=false}
+      finally{sv.disabled=false}};
+    oth.onclick=async()=>{const em=d.querySelector('#me_').value.trim().toLowerCase(),pw=d.querySelector('#mp_').value;oth.disabled=true;
+      try{const j=await idt('signInWithPassword',{email:em,password:pw,returnSecureToken:true});lockDlg=false;mOpen=false;closeDlg();setAuthPw(j,em);await switchTo(Object.assign({},j,{email:em}));AUTH.g={email:em,name:'',p:'password'};save('cw2_auth',AUTH);toast(gt('back'))}
+      catch(e){err.textContent=authErr(e)}finally{oth.disabled=false}};
+  },true);
+}
+maybeAskGoogle=function(){
+  if(isLinked()||!C.me||!D.users[C.me]||mOpen)return;
+  if(document.body.classList.contains('welcome'))return;
+  const busy=!dlg.hidden||(typeof hrOpen!=='undefined'&&hrOpen)||document.querySelector('#tourx.show,#chatx.show,#instx.show');
+  if(busy)return;
+  mandatoryDlg();
+};
+setInterval(()=>{if(!document.hidden)maybeAskGoogle()},4000);
+vSettings=(function(prev){return function(){let h=prev();if(AUTH&&AUTH.g&&AUTH.g.p==='password')h=h.replace(GSVG+'<div><b>'+esc(gt('linked'))+'</b>','<span class="gem">✉️</span><div><b>'+esc(at('acc2'))+'</b>');return h}})(vSettings);
 
 render();
 if(U.rem&&U.rem.on)schedRem();
