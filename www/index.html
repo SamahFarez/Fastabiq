@@ -1242,11 +1242,11 @@ h2,h3,.name,b,strong{font-weight:600}
 .wel-gc .gbtn{width:100%;max-width:340px;margin:0 auto;justify-content:center}
 .wel-or2{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:14px 0 2px}.wel-or2::before,.wel-or2::after{content:"";flex:1;height:1px;background:var(--line)}
 .pwrow{position:relative}.pwrow input{padding-right:46px!important;padding-left:14px}
-.pweye{position:absolute;top:50%;transform:translateY(-50%);right:6px;border:0;background:none;font-size:18px;width:38px;height:38px;opacity:.7}
+.pweye{display:grid;place-items:center;color:var(--mut);position:absolute;top:50%;transform:translateY(-50%);right:6px;border:0;background:none;font-size:18px;width:38px;height:38px;opacity:.7}
 [dir=ltr] .pwrow input,.pwrow input{text-align:left}
 .linkb[hidden]{display:none!important}.linkb{display:block;margin:12px auto 0;border:0;background:none;color:var(--acc);font:inherit;font-size:14px;text-decoration:underline}
 .macc label{margin-top:10px}
-.gem{font-size:24px}
+.gem{display:grid;color:var(--acc)}.glock{color:#1a2b55}
 </style>
 </head>
 <body>
@@ -4037,6 +4037,7 @@ M.addEventListener('click',e=>{const b=e.target.closest('[data-act="chat"]');if(
 /* refresh unread counts for streak chats every few minutes */
 pull=(function(prev){return async function(f){await prev(f);Object.keys(D.challenges).filter(id=>isStreak(D.challenges[id])&&isMem(id)).forEach(id=>{if(Date.now()-(CHT[id]||0)>180000)chatPeek(id)})}})(pull);
 
+const PWI=['<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></svg>'];
 /* ===== v79: account required (Google or email + password) ===== */
 const AT={
  ar:{newT:'حساب جديد',inT:'تسجيل الدخول',name:'الاسم',namePh:'اكتب اسمك',email:'البريد الإلكتروني',pass:'كلمة المرور',passPh:'6 أحرف على الأقل',create:'إنشاء الحساب',signin:'دخول',forgot:'نسيت كلمة المرور؟',
@@ -4094,7 +4095,7 @@ renderWelcome=function(){
   const google=WM==='name'?'':`<div class="wel-gc">${gBtn('wgo','block')}</div><div class="wel-or2"><span>${esc(at('or'))}</span></div>`;
   const nameF=`<label for="wn">${esc(at('name'))}</label><input id="wn" maxlength="24" placeholder="${esc(at('namePh'))}" value="${v('wn')||esc(WM==='name'&&AUTH&&AUTH.g?(AUTH.g.name||'').split(' ')[0].slice(0,24):'')}">${nickUI('wn')}`;
   const emF=`<label for="we">${esc(at('email'))}</label><input id="we" type="email" inputmode="email" autocomplete="email" autocapitalize="off" dir="ltr" value="${v('we')}">`;
-  const pwF=`<label for="wp">${esc(at('pass'))}</label><div class="pwrow"><input id="wp" type="password" autocomplete="${WM==='in'?'current-password':'new-password'}" dir="ltr" placeholder="${esc(at('passPh'))}" value="${v('wp')}"><button type="button" class="pweye" id="wpe" aria-label="show">👁</button></div>`;
+  const pwF=`<label for="wp">${esc(at('pass'))}</label><div class="pwrow"><input id="wp" type="password" autocomplete="${WM==='in'?'current-password':'new-password'}" dir="ltr" placeholder="${esc(at('passPh'))}" value="${v('wp')}"><button type="button" class="pweye" id="wpe" aria-label="show"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>`;
   const body=WM==='name'?`<h3 style="margin:0 0 4px">${esc(at('nameT'))}</h3><p class="mut" style="margin:0 0 6px">${esc(at('nameS'))}</p>${nameF}<p class="err" id="oerr"></p><button class="btn block" style="margin-top:8px" id="ogo">${esc(at('start'))}</button>`
    :WM==='new'?`${google}${nameF}${emF}${pwF}<p class="err" id="oerr"></p><button class="btn block" style="margin-top:8px" id="ogo">${esc(at('create'))}</button>`
    :`${google}${emF}${pwF}<p class="err" id="oerr"></p><button class="btn block" style="margin-top:8px" id="ogo">${esc(at('signin'))}</button><button type="button" class="linkb" id="wfg">${esc(at('forgot'))}</button>`;
@@ -4107,7 +4108,7 @@ renderWelcome=function(){
   const gb=document.getElementById('wgo');if(gb)gb.onclick=async()=>{
     if(!hasServer()){toast(gt('web'));return}
     gb.disabled=true;try{const tk=await googleIdToken(),j=await idpSignIn(tk);setAuthFrom(j);await afterLogin()}catch(e){gErr(e)}finally{gb.disabled=false}};
-  const eye=document.getElementById('wpe');if(eye)eye.onclick=()=>{const p=document.getElementById('wp');p.type=p.type==='password'?'text':'password'};
+  const eye=document.getElementById('wpe');if(eye)eye.onclick=()=>{const p=document.getElementById('wp');p.type=p.type==='password'?'text':'password';eye.innerHTML=p.type==='password'?PWI[0]:PWI[1]};
   const btn=document.getElementById('ogo'),err=document.getElementById('oerr');
   const val=id=>((document.getElementById(id)||{}).value||'').trim();
   const busy=on=>{btn.disabled=on;btn.style.opacity=on?.6:1};
@@ -4135,15 +4136,15 @@ renderWelcome=function(){
 let mOpen=false;
 function mandatoryDlg(){
   mOpen=true;lockDlg=false;
-  dialog(`<div class="gask macc" data-notr><div class="gask-i">🔒</div><h3>${esc(at('mT'))}</h3><p class="mut">${esc(at('mS'))}</p>
+  dialog(`<div class="gask macc" data-notr><div class="gask-i glock"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg></div><h3>${esc(at('mT'))}</h3><p class="mut">${esc(at('mS'))}</p>
   <div class="wel-gc">${gBtn('mgo','block')}</div><div class="wel-or2"><span>${esc(at('or'))}</span></div>
   <div style="text-align:start"><label for="me_">${esc(at('email'))}</label><input id="me_" type="email" inputmode="email" autocomplete="email" autocapitalize="off" dir="ltr">
-  <label for="mp_">${esc(at('pass'))}</label><div class="pwrow"><input id="mp_" type="password" autocomplete="new-password" dir="ltr" placeholder="${esc(at('passPh'))}"><button type="button" class="pweye" id="mpe" aria-label="show">👁</button></div>
+  <label for="mp_">${esc(at('pass'))}</label><div class="pwrow"><input id="mp_" type="password" autocomplete="new-password" dir="ltr" placeholder="${esc(at('passPh'))}"><button type="button" class="pweye" id="mpe" aria-label="show"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   <p class="err" id="merr"></p><button class="btn block" id="msave" style="margin-top:6px">${esc(at('save'))}</button><button type="button" class="linkb" id="mother" hidden>${esc(at('goOther'))}</button></div></div>`,d=>{
     lockDlg=true;
     const err=d.querySelector('#merr'),sv=d.querySelector('#msave'),oth=d.querySelector('#mother');
     const done=()=>{lockDlg=false;mOpen=false;closeDlg();toast(at('saved'));render()};
-    d.querySelector('#mpe').onclick=()=>{const p=d.querySelector('#mp_');p.type=p.type==='password'?'text':'password'};
+    d.querySelector('#mpe').onclick=e=>{const p=d.querySelector('#mp_');p.type=p.type==='password'?'text':'password';e.currentTarget.innerHTML=p.type==='password'?PWI[0]:PWI[1]};
     d.querySelector('#mgo').onclick=()=>{if(!hasServer()){AUTH=Object.assign({},AUTH||{},{g:{email:'demo@gmail.com',name:''}});save('cw2_auth',AUTH);done();return}
       lockDlg=false;mOpen=false;linkGoogle(d.querySelector('#mgo'))};
     sv.onclick=async()=>{
@@ -4168,7 +4169,7 @@ maybeAskGoogle=function(){
   mandatoryDlg();
 };
 setInterval(()=>{if(!document.hidden)maybeAskGoogle()},4000);
-vSettings=(function(prev){return function(){let h=prev();if(AUTH&&AUTH.g&&AUTH.g.p==='password')h=h.replace(GSVG+'<div><b>'+esc(gt('linked'))+'</b>','<span class="gem">✉️</span><div><b>'+esc(at('acc2'))+'</b>');return h}})(vSettings);
+vSettings=(function(prev){return function(){let h=prev();if(AUTH&&AUTH.g&&AUTH.g.p==='password')h=h.replace(GSVG+'<div><b>'+esc(gt('linked'))+'</b>','<span class="gem"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><div><b>'+esc(at('acc2'))+'</b>');return h}})(vSettings);
 
 render();
 if(U.rem&&U.rem.on)schedRem();
