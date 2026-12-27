@@ -1103,6 +1103,137 @@ h2,h3,.name,b,strong{font-weight:600}
 .mpk-d.sel{outline:2.5px solid var(--gold);outline-offset:2px;transform:scale(1.04)}
 .mpk-d:disabled{cursor:default}
 .mpk-d:not(:disabled):active{transform:scale(.94)}
+
+/* v75: notifications header + delete */
+.nhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nhead h2{margin-bottom:8px}
+.nhact{display:flex;align-items:center;gap:8px}
+.nitem{transition:transform .22s ease,opacity .22s ease}
+.nitem.nout{transform:translateX(30%);opacity:0}
+[dir=rtl] .nitem.nout{transform:translateX(-30%)}
+.nautos button{padding-inline:4px;font-size:12.5px}
+/* v75: sacred months banner */
+.hxb{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 60%),var(--card)}
+.hxb::after{content:"";position:absolute;inset:auto -30px -30px auto;width:120px;height:120px;opacity:.10;background:conic-gradient(from 22.5deg,var(--gold) 0 12.5%,transparent 0 25%,var(--gold) 0 37.5%,transparent 0 50%,var(--gold) 0 62.5%,transparent 0 75%,var(--gold) 0 87.5%,transparent 0);border-radius:50%;pointer-events:none}
+.hxb-t{display:flex;align-items:center;gap:10px}
+.hxb-t>div{flex:1;min-width:0}
+.hx2{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#1a1530;background:linear-gradient(135deg,#ffe7a3,#e9b64f);box-shadow:0 4px 14px color-mix(in srgb,#e9b64f 45%,transparent);animation:hxp 3s ease-in-out infinite}
+@keyframes hxp{50%{box-shadow:0 4px 22px color-mix(in srgb,#e9b64f 75%,transparent)}}
+.hxv{color:var(--gold);font-size:14px;margin-top:2px}
+.hxi{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mut);font:inherit}
+.hxb p{margin:8px 0 0;font-size:13.5px;color:var(--mut);line-height:1.6}
+.hxs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.hxs span{flex:1;min-width:80px;text-align:center;padding:7px 4px;border-radius:10px;font-size:12.5px;background:var(--soft)}
+.hxs span b{display:block;font-size:16px}
+.hxs .g b{color:var(--gold)}.hxs .p b{color:var(--acc3)}.hxs .n b{color:#e0607a}
+.hxscale{margin-top:10px}
+.hxbar{height:10px;border-radius:99px;background:color-mix(in srgb,#e0607a 55%,var(--soft));overflow:hidden}
+.hxbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e9b64f,#ffe7a3);transition:width .5s}
+.hxnums{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:5px}
+.hxnums b{color:var(--ink)}
+/* v75: season decorations */
+.deco{position:relative;height:132px;margin:-10px -6px 4px;pointer-events:none;overflow:visible}
+.deco .lnt{position:absolute;top:-4px;width:var(--w);margin-inline-start:calc(var(--w) / -2);transform-origin:50% 0;animation:lsw 4.6s ease-in-out var(--d) infinite alternate;display:flex;flex-direction:column;align-items:center}
+[dir=rtl] .deco .lnt{margin-inline-start:0;margin-inline-end:calc(var(--w) / -2)}
+.deco .lstr{width:1.2px;height:var(--len);background:linear-gradient(var(--gold),color-mix(in srgb,var(--gold) 55%,transparent))}
+.deco .lsv{width:100%;height:auto;display:block;position:relative;z-index:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.deco .lglow{position:absolute;left:50%;top:calc(var(--len) + var(--w)*.45);width:calc(var(--w)*2.3);height:calc(var(--w)*2.3);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,206,110,.55),rgba(255,180,70,.18) 40%,transparent 70%);animation:lgl 2.8s ease-in-out var(--d) infinite alternate}
+@keyframes lsw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes lgl{from{opacity:.65}to{opacity:1}}
+.dplq{position:absolute;left:50%;top:44px;transform:translateX(-50%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 18px 8px;border-radius:16px;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);font:inherit;max-width:52%;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.dplq b{font-size:14.5px;white-space:nowrap}
+.dplq small{color:var(--gold);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dplq .dst,.dplq .dcr{position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe7a3,#e9b64f);color:#1a1530;font-size:12px}
+.dplq.ram{top:40px}
+.dgar{position:absolute;inset:0 0 auto 0;width:100%;height:40px;color:var(--gold)}
+.dgar .bulb{fill:#ffd27a;animation:blb 2.4s ease-in-out infinite alternate}
+.dgar .b1{fill:#ff9aa8;animation-delay:.8s}.dgar .b2{fill:#9fe6c8;animation-delay:1.6s}
+@keyframes blb{from{opacity:.45}to{opacity:1}}
+.dsparks{position:absolute;inset:0;background-image:radial-gradient(1.4px 1.4px at 30% 30%,#ffe7a3,transparent),radial-gradient(1.2px 1.2px at 68% 22%,#fff,transparent),radial-gradient(1.4px 1.4px at 40% 78%,#ffe7a3,transparent),radial-gradient(1.2px 1.2px at 74% 70%,#fff,transparent);animation:lgl 3.4s ease-in-out infinite alternate;opacity:.8}
+@media (prefers-reduced-motion:reduce){.deco .lnt,.deco .lglow,.dgar .bulb,.dsparks,.hx2{animation:none}}
+
+.hxlist{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 60%),var(--card)}
+.hxlist>p{margin:8px 0 6px;font-size:13px;color:var(--mut);line-height:1.6}
+.hxrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.hxrow>div{flex:1;min-width:0}.hxrow b{display:block;font-size:14.5px}.hxrow small{color:var(--gold);font-size:12px}
+.hxcta{display:flex;align-items:center;gap:12px;width:100%;text-align:start;font:inherit;color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 18%,var(--card)),var(--card))}
+.hxcta>div{flex:1;min-width:0}.hxcta b{display:block}.hxcta span:not(.hx2){font-size:12.5px;color:var(--mut)}
+.hxcta i{font-style:normal;color:var(--gold);font-size:22px}
+[dir=ltr] .hxcta i{transform:none}
+
+.hrs{text-align:center}
+.hrs-l{display:flex;justify-content:center;align-items:flex-start;gap:14px;margin:-6px 0 6px;height:92px}
+.hrs-l .lsv{width:40px;height:auto;transform-origin:50% 0;animation:lsw 4s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px rgba(255,200,100,.55))}
+.hrs-l .lsv:nth-child(2){width:50px;animation-delay:.6s;margin-top:-4px}
+.hrs-l .lsv:nth-child(3){animation-delay:1.2s}
+.hrs h3{margin:4px 0 2px;font-size:21px}
+.hrs-sub{color:var(--gold);font-size:13.5px;margin-bottom:10px}
+.hrs .hr-aya{text-align:center}
+@media (prefers-reduced-motion:reduce){.hrs-l .lsv{animation:none}}
+
+/* v77: moon + star instead of octagram; LTR header and button fixes */
+.brand::before,.sec::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d9b04f' d='M19.5 15.2A8.2 8.2 0 1 1 9.8 3.6a6.6 6.6 0 0 0 9.7 11.6z'/%3E%3Cpath fill='%23d9b04f' d='m17.2 3.2.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z'/%3E%3C/svg%3E") center/contain no-repeat!important}
+.dplq .dst{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d9b04f' d='M19.5 15.2A8.2 8.2 0 1 1 9.8 3.6a6.6 6.6 0 0 0 9.7 11.6z'/%3E%3Cpath fill='%23d9b04f' d='m17.2 3.2.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z'/%3E%3C/svg%3E") center/62% no-repeat,linear-gradient(135deg,#ffe7a3,#e9b64f)!important}
+[dir=ltr] .brand::before{display:none!important}
+[dir=ltr] .hdate{display:none!important}
+[dir=ltr] .brand{padding-inline:2px 6px}
+[dir=ltr] .seg button,[dir=ltr] .chip,[dir=ltr] .row>.btn,[dir=ltr] .rbar .btn,[dir=ltr] .dhead .btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[dir=ltr] nav.tabs button span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:11px}
+[dir=ltr] .lv small{font-size:10px;line-height:1.2}
+
+/* v78 google */
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff!important;color:#1f1f1f!important;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.08);font-weight:600}
+.gbtn.block{width:100%}.gbtn .gsvg{flex:none}
+.wel-g{width:100%;max-width:360px;margin:10px auto 0;text-align:center}
+.wel-or{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.6);font-size:13px;margin:4px 0 12px}.wel-or::before,.wel-or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.18)}
+.gask{text-align:center}.gask-i{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:4px auto 10px;box-shadow:0 4px 14px rgba(0,0,0,.12)}.gask-i svg{width:30px;height:30px}
+.gok{display:flex;align-items:center;gap:12px}.gok .gsvg{width:28px;height:28px}.gok>div{flex:1;min-width:0}.gok .mut{font-size:13px;overflow:hidden;text-overflow:ellipsis}.gck{color:var(--ok,#1d8a63);font-weight:800;font-size:20px}
+/* v78 flame */
+.fl{width:56px;height:70px;flex:none;filter:drop-shadow(0 4px 10px rgba(255,110,20,.35));transform-origin:50% 90%;animation:flk 1.6s ease-in-out infinite}
+.fl .fs0{stop-color:#fff3b0}.fl .fs1{stop-color:#ffb13b}.fl .fs2{stop-color:#f0521d}.fl .fi{fill:#fff6c9;opacity:.9}
+.fl.gold .fs0{stop-color:#fffbe6}.fl.gold .fs1{stop-color:#f3d27a}.fl.gold .fs2{stop-color:#c08a1e}.fl.gold{filter:drop-shadow(0 4px 12px rgba(243,210,122,.55))}
+.fl.risk{animation:flk .7s ease-in-out infinite}.fl.risk .fs2{stop-color:#d9381e}
+.fl.off{animation:none;filter:grayscale(1) opacity(.45)}
+@keyframes flk{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.04,.97) rotate(-2deg)}60%{transform:scale(.97,1.04) rotate(2deg)}}
+.flc{position:relative;overflow:hidden;margin-bottom:12px;background:linear-gradient(160deg,rgba(255,150,40,.14),transparent 60%),var(--card)}
+.flc.gold{background:linear-gradient(160deg,rgba(243,210,122,.22),transparent 60%),var(--card)}
+.flc.risk{box-shadow:0 0 0 1.5px rgba(230,80,30,.55)}
+.flc-top{display:flex;align-items:center;gap:12px}
+.flc-n{display:flex;flex-direction:column;align-items:center;min-width:52px}.flc-n b{font-size:38px;line-height:1;font-weight:900}.flc-n span{font-size:12px;color:var(--mut)}
+.flc-t{flex:1;min-width:0}.flc-m{font-weight:700;margin-top:2px}.flc.risk .flc-m{color:#d9481e}.flc-s{font-size:12px;margin-top:2px}
+.flc-mem{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.flc-u{position:relative;opacity:.55}.flc-u.ok{opacity:1}.flc-u i{position:absolute;bottom:-4px;inset-inline-end:-4px;font-style:normal;font-size:11px;background:var(--card);border-radius:99px;padding:0 3px;box-shadow:0 0 0 1px var(--line)}
+.flc-w{font-size:13px;color:var(--mut);margin-top:8px}
+.flc-b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}.flc-me{font-size:13px}
+.chatb{position:relative;white-space:nowrap}.chatb em,.flchip em{font-style:normal;background:#e5484d;color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;padding:0 5px;display:inline-grid;place-items:center;margin-inline-start:6px}
+.flc-g{font-size:12px;color:var(--goldtx,#9a7417);margin-top:8px;font-weight:700}
+.flpts{white-space:nowrap}.flpts.off{opacity:.5}
+.flstrip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:4px;scrollbar-width:none}.flstrip::-webkit-scrollbar{display:none}
+.flchip{flex:none;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:6px 14px 6px 10px;background:var(--card);box-shadow:0 0 0 1px var(--line);color:inherit;font:inherit;max-width:220px}
+.flchip .fl{width:22px;height:28px;filter:none}.flchip b{font-size:17px}.flchip span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flchip.risk{box-shadow:0 0 0 1.5px rgba(230,80,30,.7)}.flchip.gold{box-shadow:0 0 0 1.5px rgba(243,210,122,.8)}
+.ckind{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ckind button{appearance:none;border:0;border-radius:16px;padding:12px 8px;background:var(--soft,rgba(0,0,0,.04));box-shadow:inset 0 0 0 1.5px var(--line);color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.ckind button span{font-size:24px}.ckind button small{font-size:12px;color:var(--mut);line-height:1.4}
+.ckind button.on{box-shadow:inset 0 0 0 2px var(--acc);background:var(--accsoft,rgba(0,0,0,.06))}
+/* v78 chat */
+#chatx{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:var(--bg)}
+#chatx.show{display:flex}
+.cx-h{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.cx-ht{display:flex;flex-direction:column;min-width:0}.cx-ht b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cx-ht span{font-size:12px;color:var(--mut)}
+.cx-l{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:3px;-webkit-overflow-scrolling:touch}
+.cx-empty{margin:auto;text-align:center;color:var(--mut);max-width:260px;font-size:28px}.cx-empty p{font-size:14px;line-height:1.7}
+.cx-m{display:flex;align-items:flex-end;gap:8px;max-width:84%}.cx-m.first{margin-top:8px}.cx-m.me{align-self:flex-end;flex-direction:row-reverse}
+.cx-m .av{width:30px;height:30px;font-size:13px;flex:none}.cx-sp{width:30px;flex:none}
+.cx-bb{background:var(--card);border-radius:18px;padding:8px 12px;box-shadow:0 0 0 1px var(--line);min-width:0}
+.cx-m.me .cx-bb{background:var(--acc);color:var(--onacc);box-shadow:none}
+.cx-n{display:block;font-size:12px;margin-bottom:2px}.cx-x{white-space:pre-wrap;word-break:break-word;line-height:1.5}
+.cx-t{font-size:11px;opacity:.65;margin-top:3px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.cx-del{appearance:none;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;padding:0 2px;opacity:.9}
+.cx-f{display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);background:var(--card);box-shadow:0 -1px 0 var(--line)}
+.cx-f input{flex:1;min-height:46px;border-radius:99px;margin:0}
+.cx-s{appearance:none;border:0;width:46px;height:46px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;flex:none}
+[dir=rtl] .cx-s svg{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}}
 </style>
 </head>
 <body>
@@ -1160,7 +1291,7 @@ noRes:'Aucun résultat',win1:'1 jour gagné',winN:'{n} jours gagnés',all:'Tous 
 hMonths:'Champions du mois',hMonthsE:'Le premier champion sera couronné à la fin du mois.',hWeeks:'Gagnants de la semaine',hWeeksE:'Le premier gagnant sera couronné dimanche soir.',
 rules:"Points par défi chaque jour : pour les défis chiffrés, 3 pts au meilleur, 2 au deuxième, 1 à tous les autres qui ont saisi un résultat. Les défis « fait » donnent 2 pts. En cas d'égalité, on partage la meilleure place. Le joueur avec le plus de points gagne la journée ; la semaine va du lundi au dimanche.",
 tDone:'Fait / pas fait',tNum:'Nombre',open:'Ouvrir',myCh:'Mes défis',arch:'Archivés',discover:'Découvrir',fromF:'Des personnes que tu suis',allPub:'Défis publics',noPub:'Aucun défi public à rejoindre pour le moment.',
-joinB:'Rejoindre',joinCode:'Rejoindre avec un code',codeLbl:'Code du défi',codePh:'ex. K7Q2XM',badCode:'Aucun défi trouvé avec ce code.',alreadyIn:'Tu participes déjà à ce défi.',joinedCh:'Tu as rejoint « {n} »',
+joinB:'Rejoindre',joinCode:'Avec un code',codeLbl:'Code du défi',codePh:'ex. K7Q2XM',badCode:'Aucun défi trouvé avec ce code.',alreadyIn:'Tu participes déjà à ce défi.',joinedCh:'Tu as rejoint « {n} »',
 m1:'1 membre',mN:'{n} membres',by:'par {n}',chCode:'Code privé',shareCode:'Partager le code',copy:'Copier',share:'Partager',membersT:'Membres',
 shareChMsg:'Rejoins mon défi « {n} » sur فاستبقوا الخيرات ! Va dans Défis → Rejoindre avec un code et saisis : {c}',
 leaveCh:'Quitter le défi',leaveChQ:'Quitter « {n} » ?',leaveChTxt:'Tes résultats restent enregistrés mais tu ne verras plus ce défi.',left:'Tu as quitté le défi',
@@ -1170,7 +1301,7 @@ badPerson:'Personne trouvée avec ce code.',selfCode:"C'est ton propre code.",fo
 shareMe:'Suis-moi sur فاستبقوا الخيرات ! Va dans Personnes → Suivre avec un code et saisis : {c}',edit:'Modifier',
 settings:'Réglages',look:'Apparence',auto:'Auto',light:'Clair',dark:'Sombre',lang:'Langue',server:'Serveur',serverTxt:'Tout le monde doit utiliser le même serveur Firebase pour se voir.',connect:'Connecter',disconnect:'Déconnecter',connected:'Connecté au serveur',notConn:'Non connecté. Tout reste sur ce téléphone.',needServer:'Connecte un serveur dans Personnes → Réglages pour découvrir des défis publics et suivre tes amis.',
 setup:'Configurer Firebase (une fois, environ 3 min)',st1:'Ouvre console.firebase.google.com et crée un projet gratuit.',st2:'Va dans Build → Realtime Database → Créer une base → Démarrer en mode test.',st3:"Dans l'onglet Règles, colle ces règles et clique sur Publier :",st4:"Copie l'URL de la base (comme https://ton-app-default-rtdb.firebaseio.com) et colle-la ci-dessus.",copyRules:'Copier les règles',
-phone:'Ce téléphone',reset:'Effacer toutes les données de ce téléphone',cancel:'Annuler',save:'Enregistrer',editMe:'Modifier le profil',name:'Nom',colour:'Couleur',needName:'Saisis un nom.',saved:'Enregistré',
+phone:'Ce téléphone',reset:'Effacer mes données',cancel:'Annuler',save:'Enregistrer',editMe:'Modifier le profil',name:'Nom',colour:'Couleur',needName:'Saisis un nom.',saved:'Enregistré',
 editC:'Modifier le défi',newC:'Nouveau défi',cPh:'ex. Pompes',how:'Comment est-il compté ?',unit:'Unité (facultatif)',unitPh:'répétitions, km, min, pages…',who:'Qui gagne la journée ?',hiNum:'Le plus grand nombre',loNum:'Le plus petit nombre',needC:'Donne un nom au défi.',
 restore:'Restaurer',archive:'Archiver',del:'Supprimer',cUpd:'Défi modifié',cNew:'Défi créé',restored:'Restauré',archived:'Archivé',delQ:'Supprimer « {n} » ?',delTxt:'Le défi et tous ses résultats sont supprimés pour tous les membres.',cDel:'Défi supprimé',
 welcome:'Bienvenue',welTxt:'Défie tes amis chaque jour, couronne le gagnant de chaque semaine et le Champion du mois.',yourName:'Ton prénom',namePh:'ex. Yanis',start:'Commencer',
@@ -1332,7 +1463,7 @@ function editions(){
 }
 function joinTpl(e){
   const tp=e.tp;
-  if(!D.challenges[e.id])setPath('challenges/'+e.id,{name:tp.t[0],tl:tp.t,ul:tp.u||null,unit:tp.u?tp.u[0]:'',type:tp.ty,low:false,vis:'public',official:true,dow:tp.dow==null?null:tp.dow,rules:TPLR[tp.k]||'',tpl:tp.k,code:mkCode(x=>chs().some(y=>y.code===x)),start:e.start,days:e.days,owner:'',arch:false,created:Date.now()});
+  if(!D.challenges[e.id])setPath('challenges/'+e.id,{name:tp.t[0],tl:tp.t,ul:tp.u||null,unit:tp.u?tp.u[0]:'',type:tp.ty,low:false,vis:'public',official:true,dow:tp.dow==null?null:tp.dow,rules:TPLR[tp.k]||'',tpl:tp.k,hx:!!tp.hx,av:!!tp.av,code:mkCode(x=>chs().some(y=>y.code===x)),start:e.start,days:e.days,owner:'',arch:false,created:Date.now()});
   setPath('members/'+e.id+'/'+C.me,true);toast(t('joinedCh',{n:cname(D.challenges[e.id])}));openDash(e.id);
 }
 function suggHTML(limit){
@@ -2152,7 +2283,7 @@ M.addEventListener('change',e=>{
 
 /* upcoming / new month banner */
 Object.assign(L.ar,{bnNext:'قريبًا: شهر {m}',bnIn:'يبدأ بعد {n} أيام · انضم قبل أن يبدأ',bnIn2:'يبدأ بعد {n} يومًا · انضم قبل أن يبدأ',bnTom:'يبدأ غدًا · انضم الآن',bnNew:'بدأ شهر {m}',bnNewSub:'تحديات جديدة لهذا الشهر، انضم إليها',joinAll:'انضم إلى الكل',joinedAll:'تم الانضمام إلى {n} تحديات'});
-function joinTplQ(e){const tp=e.tp;if(!D.challenges[e.id])setPath('challenges/'+e.id,{name:tp.t[0],tl:tp.t,ul:tp.u||null,unit:tp.u?tp.u[0]:'',type:tp.ty,low:false,vis:'public',official:true,dow:tp.dow==null?null:tp.dow,rules:TPLR[tp.k]||'',tpl:tp.k,code:mkCode(x=>chs().some(y=>y.code===x)),start:e.start,days:e.days,owner:'',arch:false,created:Date.now()});setPath('members/'+e.id+'/'+C.me,true)}
+function joinTplQ(e){const tp=e.tp;if(!D.challenges[e.id])setPath('challenges/'+e.id,{name:tp.t[0],tl:tp.t,ul:tp.u||null,unit:tp.u?tp.u[0]:'',type:tp.ty,low:false,vis:'public',official:true,dow:tp.dow==null?null:tp.dow,rules:TPLR[tp.k]||'',tpl:tp.k,hx:!!tp.hx,av:!!tp.av,code:mkCode(x=>chs().some(y=>y.code===x)),start:e.start,days:e.days,owner:'',arch:false,created:Date.now()});setPath('members/'+e.id+'/'+C.me,true)}
 let BN=[];
 function monthBanner(v){
   if(!HF)return '';
@@ -2589,7 +2720,7 @@ function vNotif(){
   const grp={'اليوم':[],'سابقًا':[]};const st=new Date().setHours(0,0,0,0);
   L_.forEach(n=>grp[n.at>=st?'اليوم':'سابقًا'].push(n));
   for(const g in grp){if(!grp[g].length)continue;h+=`<div class="sect nsect">${g}</div><div class="nlist">`;
-    h+=grp[g].map(n=>`<div class="nitem${nRead[n.id]?'':' unread'}"${n.open?` data-act="nfopen" data-c="${esc(n.open)}" data-t="${n.tab||''}"`:''}>${nIcon(n)}<div class="nbody"><b>${esc(n.title)}</b><div class="mut">${esc(n.sub)}</div><span class="nago">${ago(n.at)}</span></div>${n.btn||''}${n.del?`<button class="rx" data-act="ndel" data-id="${esc(n.del)}" aria-label="حذف">×</button>`:''}</div>`).join('')+'</div>'}
+    h+=grp[g].map(n=>`<div class="nitem${nRead[n.id]?'':' unread'}" data-nid="${esc(n.id)}"${n.open?` data-act="nfopen" data-c="${esc(n.open)}" data-t="${n.tab||''}"`:''}>${nIcon(n)}<div class="nbody"><b>${esc(n.title)}</b><div class="mut">${esc(n.sub)}</div><span class="nago">${ago(n.at)}</span></div>${n.btn||''}${n.del?`<button class="rx" data-act="ndel" data-id="${esc(n.del)}" data-nid="${esc(n.id)}" aria-label="حذف">×</button>`:String(n.id).startsWith('fr:')?'':`<button class="rx" data-act="nhide" data-id="${esc(n.id)}" aria-label="حذف">×</button>`}</div>`).join('')+'</div>'}
   return h;
 }
 function markNRead(){let ch=false;notifList().forEach(n=>{if(!nRead[n.id]){nRead[n.id]=n.kind==='cheer'?Date.now():1;ch=true}});
@@ -3486,6 +3617,412 @@ vSettings=(function(prev){return function(){let h=prev();const N=PALN[U.lang]||P
  const m=h.match(/data-t="dark"[^>]*>[^<]*<\/button><\/div>/);if(m)h=h.replace(m[0],m[0]+row);else h+=`<div class="card">${row}</div>`;return h}})(vSettings);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="pal"]');if(!b)return;e.stopPropagation();U.pal=b.dataset.p;render()},true);
 applyPrefs();
+
+/* ---------- v75: notifications cleanup + sacred months season ---------- */
+let NHID=load('cw2_nhid',{});
+(function(){const lim=Date.now()-60*864e5;let ch=false;for(const k in NHID)if(NHID[k]<lim){delete NHID[k];ch=true}if(ch)save('cw2_nhid',NHID)})();
+const NTXT=({ar:{clr:'مسح الكل',clrQ:'مسح كل الإشعارات؟',clrS:'ستختفي الإشعارات الحالية من هذه الصفحة. الإشعارات الجديدة ستظهر كالعادة.',yes:'مسح',no:'إلغاء',done:'تم مسح الإشعارات',del:'حُذف الإشعار',undo:'تراجع',st:'الإشعارات',auto:'حذف الإشعارات تلقائيًا بعد',a0:'أبدًا',a1:'يوم',a3:'٣ أيام',a7:'أسبوع',a30:'شهر',now:'مسح كل الإشعارات الآن',deco:'زينة المواسم',decoS:'فوانيس وزينة في رمضان والأشهر الحرم',on:'تشغيل',off:'إيقاف',set:'إعدادات الإشعارات'},
+ fr:{clr:'Tout effacer',clrQ:'Effacer toutes les notifications ?',clrS:'Les notifications actuelles disparaîtront de cette page. Les nouvelles apparaîtront normalement.',yes:'Effacer',no:'Annuler',done:'Notifications effacées',del:'Notification supprimée',undo:'Annuler',st:'Notifications',auto:'Supprimer automatiquement après',a0:'Jamais',a1:'1 jour',a3:'3 jours',a7:'1 semaine',a30:'1 mois',now:'Effacer toutes les notifications',deco:'Décorations des saisons',decoS:'Lanternes et décor pendant Ramadan et les mois sacrés',on:'Activé',off:'Désactivé',set:'Réglages des notifications'},
+ en:{clr:'Clear all',clrQ:'Clear all notifications?',clrS:'Current notifications will disappear from this page. New ones will show up as usual.',yes:'Clear',no:'Cancel',done:'Notifications cleared',del:'Notification deleted',undo:'Undo',st:'Notifications',auto:'Auto-delete notifications after',a0:'Never',a1:'1 day',a3:'3 days',a7:'1 week',a30:'1 month',now:'Clear all notifications now',deco:'Season decorations',decoS:'Lanterns and decor in Ramadan and the sacred months',on:'On',off:'Off',set:'Notification settings'}});
+const ntx=()=>NTXT[U.lang]||NTXT.ar;
+notifList=(function(prev){return function(){const out=prev(),days=+U.nauto||0,lim=days?Date.now()-days*864e5:0;return out.filter(n=>!NHID[n.id]&&!(lim&&n.at&&n.at<lim))}})(notifList);
+function nHide(ids){const now=Date.now();ids.forEach(i=>NHID[i]=now);save('cw2_nhid',NHID)}
+function nClearAll(){const T=ntx();dialog(`<h3>${esc(T.clrQ)}</h3><p class="mut">${esc(T.clrS)}</p><div class="row"><button class="btn ghost" data-x>${esc(T.no)}</button><button class="btn red" id="nclr">${esc(T.yes)}</button></div>`,d=>{d.querySelector('[data-x]').onclick=closeDlg;d.querySelector('#nclr').onclick=()=>{const L_=notifList();L_.forEach(n=>{if(n.del&&String(n.id).startsWith('n:'))setPath('nudges/'+C.me+'/'+n.del,null)});nHide(L_.filter(n=>!String(n.id).startsWith('fr:')).map(n=>n.id));closeDlg();render();toast(T.done)}},true)}
+vNotif=(function(prev){return function(){let h=prev();const T=ntx(),has=notifList().some(n=>!String(n.id).startsWith('fr:'));
+ const bar=`<div class="nhead"><h2>الإشعارات</h2><div class="nhact">${has?`<button class="chip" data-act="nclear">${esc(T.clr)}</button>`:''}<button class="icon sm" data-act="nset" aria-label="${esc(T.set)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>`;
+ return h.replace('<h2>الإشعارات</h2>',bar)}})(vNotif);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act="nhide"],[data-act="nclear"],[data-act="nset"],[data-act="nauto"],[data-act="deco"],[data-act="nclr2"],[data-act="ndel"]');if(!b)return;const a=b.dataset.act,T=ntx();
+ if(a==='ndel'){if(b.dataset.nid)nHide([b.dataset.nid]);return}
+ e.stopPropagation();e.preventDefault();
+ if(a==='nhide'){const it=b.closest('.nitem');const id=b.dataset.id;if(it){it.classList.add('nout');setTimeout(()=>{nHide([id]);render()},230)}else{nHide([id]);render()}toast(T.del)}
+ else if(a==='nclear'||a==='nclr2')nClearAll();
+ else if(a==='nset'){U.prev='notif';U.view='set';render();setTimeout(()=>{const x=document.getElementById('nsetc');if(x)x.scrollIntoView({behavior:'smooth',block:'center'})},80)}
+ else if(a==='nauto'){U.nauto=+b.dataset.n;render()}
+ else if(a==='deco'){U.deco=b.dataset.n==='1';render()}
+},true);
+vSettings=(function(prev){return function(){const h=prev(),T=ntx(),na=+U.nauto||0,dc=U.deco!==false;
+ return h+`<div class="card" id="nsetc" style="margin-top:12px" data-notr><label>${esc(T.auto)}</label><div class="seg nautos">${[0,1,3,7,30].map(d=>`<button class="${na===d?'on':''}" data-act="nauto" data-n="${d}">${esc(T['a'+d])}</button>`).join('')}</div><button class="btn ghost" data-act="nclr2" style="width:100%;margin-top:10px">${esc(T.now)}</button>
+ <label style="margin-top:14px">${esc(T.deco)}</label><div class="seg"><button class="${dc?'on':''}" data-act="deco" data-n="1">${esc(T.on)}</button><button class="${dc?'':'on'}" data-act="deco" data-n="0">${esc(T.off)}</button></div><p class="note" style="margin:6px 0 0">${esc(T.decoS)}</p></div>`}})(vSettings);
+
+/* --- sacred months: special challenges (×2 / −2) --- */
+const HXT=[
+ {k:'hr_tongue',av:1,ty:'done',ic:'heart',t:['Guard your tongue','Garde ta langue','حفظ اللسان'],r:'لا غيبة ولا نميمة ولا كذب ولا سبّ. «سَلِمتُ» إن مرّ يومك نظيفًا، «زلّة» إن وقعتَ ثم استغفرت وتداركت، «وقعتُ» إن أطلقتَ لسانك.'},
+ {k:'hr_nosin',av:1,ty:'done',ic:'star8',t:['A day without sins','Un jour sans péché','يومٌ بلا معصية'],r:'﴿فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾. سجّل «سَلِمتُ» إن حفظت جوارحك اليوم من المعاصي.'},
+ {k:'hr_istighfar',ty:'number',ic:'hands',t:['Istighfar ×100','Istighfar ×100','مئة استغفار'],u:['times','fois','مرة'],r:'منجز إذا بلغتَ مئة استغفار في يومك.'},
+ {k:'hr_juz',ty:'number',ic:'quran',t:['A juz a day','Un juz par jour','جزءٌ كل يوم'],u:['pages','pages','صفحة'],r:'منجز إذا قرأتَ جزءًا (٢٠ صفحة تقريبًا). «جزئيًا» لأقل من ذلك.'},
+ {k:'hr_qiyam',ty:'done',ic:'moonstar',t:['Night prayer','Prière de nuit','ركعتان في جوف الليل'],r:'منجز إذا صلّيت ركعتين على الأقل بعد العشاء وقبل الفجر.'},
+ {k:'hr_sadaqa',ty:'done',ic:'sadaqa',t:['Secret charity','Sadaqa en secret','صدقة السرّ'],r:'صدقة لا يعلم بها أحد، ولو قليلة.'},
+ {k:'hr_rahim',ty:'done',dow:5,ic:'users',t:['Family ties every Friday','Liens familiaux chaque vendredi','صلة الرحم كل جمعة'],r:'زيارة أو اتصال بقريب كل جمعة.'}
+];
+HARAM.forEach(m=>HXT.forEach(x=>TPL.push(Object.assign({hx:1,m},x))));
+HXT.forEach(x=>{TPLI[x.k]=x.ic;TPLR[x.k]=x.r});
+const isHM=k=>HF&&HARAM.includes(hij(k).m);
+const HXS=(c,k)=>!!(c&&c.hx&&isHM(k));
+dayPoints=(function(prev){return function(cid,k){const r=prev(cid,k),c=D.challenges[cid];if(!HXS(c,k))return r;const e=(D.scores[cid]||{})[k]||{},pts={};
+ for(const u in r.pts){const v=e[u],l=lvl(v);pts[u]=l===2?4:l===1?2:v==='n'?-2:0}
+ const mx=Math.max(0,...Object.values(pts));return {pts,best:mx>0?Object.keys(pts).filter(u=>pts[u]===mx):[]}}})(dayPoints);
+const AVL={ar:{lvG:'سَلِمتُ',lvGs:'لم أقع فيه',lvP:'زلّة',lvPs:'تداركتُ واستغفرت',lvN:'وقعتُ',lvNs:'أستغفر الله'},fr:{lvG:'Préservé',lvGs:'je n\'y suis pas tombé',lvP:'Un écart',lvPs:'je me suis repris',lvN:'Tombé',lvNs:'j\'implore le pardon'},en:{lvG:'Kept clean',lvGs:'didn\'t fall into it',lvP:'A slip',lvPs:'caught myself, repented',lvN:'Fell into it',lvNs:'I seek forgiveness'}};
+const HXX=()=>({ar:{t:'الأشهر الحُرُم',s:'الحسنة فيهنّ أعظم أجرًا، والظلم فيهنّ أعظم وِزرًا.',v:'﴿فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾',g:'+٤',p:'+٢',n:'−٢',gl:'أنجزته',pl:'جزئيًا',nl:'لم أنجزه',ga:'سَلِمت',na:'وقعت',pl2:'حسناتك هذا الشهر',ml:'زلّاتك',note:'النقاط مضاعفة في هذا التحدي تذكيرًا بعِظم هذه الأشهر.',tg:'+٤ · الحسنة في الشهر الحرام أعظم ✨',tp:'+٢ · خطوة طيبة، أكمل غدًا',tn:'−٢ · أستغفر الله… وعُد أقوى غدًا'},
+ fr:{t:'Mois sacrés',s:'Les bonnes actions y pèsent plus, et les fautes aussi.',v:'﴿فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾',g:'+4',p:'+2',n:'−2',gl:'Fait',pl:'Partiel',nl:'Pas fait',ga:'Préservé',na:'Tombé',pl2:'Bonnes actions ce mois',ml:'Écarts',note:'Points doublés dans ce défi, pour rappeler la grandeur de ces mois.',tg:'+4 · la bonne action pèse plus en mois sacré ✨',tp:'+2 · bon pas, continuez demain',tn:'−2 · demandez pardon… et revenez plus fort'},
+ en:{t:'Sacred months',s:'Good deeds weigh more in them, and so do wrongs.',v:'﴿فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾',g:'+4',p:'+2',n:'−2',gl:'Done',pl:'Partly',nl:'Not done',ga:'Kept clean',na:'Fell',pl2:'Good deeds this month',ml:'Slips',note:'Points are doubled in this challenge, a reminder of how great these months are.',tg:'+4 · good deeds weigh more in a sacred month ✨',tp:'+2 · a good step, keep going tomorrow',tn:'−2 · seek forgiveness… and come back stronger'}})[U.lang]||null;
+function hxBanner(c){const X=HXX()||{},td=today(),s=mS(td),sc=D.scores[c.id]||{};let pl=0,mi=0;
+ range(s,td).forEach(k=>{if(!HXS(c,k))return;const v=(sc[k]||{})[C.me],l=lvl(v);if(l===2)pl+=4;else if(l===1)pl+=2;else if(v==='n')mi+=2});
+ const tot=pl+mi||1,pp=Math.round(pl/tot*100);
+ return `<div class="card hxb" data-notr><div class="hxb-t"><span class="hx2">×2</span><div><b>${esc(X.t)} · ${esc(hName(hij(td).m))}</b><div class="hxv">${X.v}</div></div><button class="hxi" data-act="haraminfo" aria-label="i">?</button></div><p>${esc(X.s)}</p>
+ <div class="hxs"><span class="g">${esc(c.av?X.ga:X.gl)} <b>${X.g}</b></span>${c.av?`<span class="p">${esc(AVL[U.lang]?AVL[U.lang].lvP:'')} <b>${X.p}</b></span>`:`<span class="p">${esc(X.pl)} <b>${X.p}</b></span>`}<span class="n">${esc(c.av?X.na:X.nl)} <b>${X.n}</b></span></div>
+ <div class="hxscale"><div class="hxbar"><i style="width:${pp}%"></i></div><div class="hxnums"><span>${esc(X.pl2)}: <b>+${pl}</b></span><span>${esc(X.ml)}: <b>−${mi}</b></span></div></div><p class="note" style="margin:6px 0 0">${esc(X.note)}</p></div>`}
+dMe=(function(prev){return function(c,p){const Lx=L[U.lang]||L.ar;let bak=null;if(c.av&&AVL[U.lang]){bak={};for(const k in AVL[U.lang]){bak[k]=Lx[k];Lx[k]=AVL[U.lang][k]}}
+ let h;try{h=prev(c,p)}finally{if(bak)Object.assign(Lx,bak)}
+ if(c.av)h=h.replace('class="lv3 lv4"','class="lv3"').replace(/<button class="lv ex[^"]*"[\s\S]*?<\/button>/,'');
+ if(HXS(c,today())){const j=h.indexOf('<div class="card"',h.indexOf('class="card hero"')+5);h=j>0?h.slice(0,j)+hxBanner(c)+h.slice(j):hxBanner(c)+h}
+ return h}})(dMe);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="lvl"]');if(b){const c=D.challenges[U.dash],k=b.dataset.k;if(!HXS(c,k))return;setTimeout(()=>{const X=HXX();if(!X)return;const v=getP(D,`scores/${U.dash}/${k}/${C.me}`);if(v==null)return;const l=lvl(v);toast(l===2?X.tg:l===1?X.tp:v==='n'?X.tn:'')},90);return}
+ const h=e.target.closest('[data-act="haraminfo"],[data-act="decoinfo"]');if(h){e.stopPropagation();haramDlg()}});
+
+/* --- season decorations: lanterns --- */
+const LGL=[['#ffd27a','#e07a12'],['#ff8a8a','#b3203a'],['#7fe0b8','#138a64'],['#8fb5ff','#2a4fb8'],['#ffd27a','#c9630e']];
+function lanternSVG(i,gl){return `<svg viewBox="0 0 60 104" class="lsv" aria-hidden="true"><defs><radialGradient id="lg${i}" cx="50%" cy="48%" r="62%"><stop offset="0" stop-color="#fff8dc"/><stop offset=".42" stop-color="${gl[0]}"/><stop offset="1" stop-color="${gl[1]}"/></radialGradient><linearGradient id="lm${i}" x1="0" x2="1"><stop offset="0" stop-color="#a8741f"/><stop offset=".5" stop-color="#f6d98a"/><stop offset="1" stop-color="#9c6a1a"/></linearGradient></defs>
+<circle cx="30" cy="4.5" r="3.2" fill="none" stroke="url(#lm${i})" stroke-width="1.8"/><path d="M30 7.7v5" stroke="#d9a441" stroke-width="1.6"/><circle cx="30" cy="13.4" r="2.3" fill="url(#lm${i})"/>
+<path d="M18.5 26C19 18 24 14.5 30 14.5S41 18 41.5 26Z" fill="url(#lm${i})"/><path d="M22 25c1-4 4-7 8-7" stroke="#fff3c4" stroke-width="1" opacity=".55" fill="none"/>
+<rect x="14.5" y="25" width="31" height="4.4" rx="2" fill="url(#lm${i})"/>
+<path d="M16 29.4h28l5 21.6-5 21.6H16l-5-21.6z" fill="url(#lg${i})"/>
+<path d="M22.5 68V46.5c0-5 3.4-8.4 7.5-10.4 4.1 2 7.5 5.4 7.5 10.4V68" fill="none" stroke="#fff4cf" stroke-width="1.1" opacity=".75"/><path d="M30 41l2 3.4-2 3.4-2-3.4z" fill="#fff4cf" opacity=".8"/>
+<path d="M16 29.4l-5 21.6 5 21.6M44 29.4l5 21.6-5 21.6M11 51h38" stroke="url(#lm${i})" stroke-width="1.6" fill="none"/>
+<rect x="13.5" y="72.6" width="33" height="4.4" rx="2" fill="url(#lm${i})"/><path d="M17.5 77h25L30 92z" fill="url(#lm${i})"/><path d="M30 92v5" stroke="#d9a441" stroke-width="1.5"/><circle cx="30" cy="99.5" r="2.8" fill="url(#lm${i})"/></svg>`}
+function decoHTML(){if(U.deco===false||!HF||!C.me)return '';const td=today(),m=hij(td).m,ram=m===9,hr=HARAM.includes(m);if(!ram&&!hr)return '';
+ const set=ram?[[4,30,0,62,1],[17,54,.7,50,0],[50,18,1.4,0,0],[83,54,.35,50,2],[96,30,1.1,62,3]]:[[6,26,0,56,0],[19,52,.8,46,4],[81,52,.4,46,4],[94,26,1.2,56,0]];
+ const lt=set.map(([x,len,dl,sz,g],i)=>sz?`<div class="lnt" style="left:${x}%;--len:${len}px;--d:${dl}s;--w:${sz*0.62}px"><span class="lstr"></span><span class="lglow"></span>${lanternSVG((ram?'r':'h')+i,LGL[g])}</div>`:'').join('');
+ const X=HXX()||{},mn=hName(m);
+ const plq=ram?`<button class="dplq ram" data-act="decoram"><span class="dcr">☾</span><b>${U.lang==='ar'?'رمضان كريم':U.lang==='fr'?'Ramadan Moubarak':'Ramadan Kareem'}</b><small>${esc(mn)} ${hij(td).y}</small></button>`:`<button class="dplq" data-act="decoinfo"><span class="dst"></span><b>${esc(X.t||'الأشهر الحُرُم')} · ${esc(mn)}</b><small>${X.v||''}</small></button>`;
+ return `<div class="deco ${ram?'dram':'dhar'}" data-notr>${ram?'<svg class="dgar" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q100 34 200 10 T400 4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>'+Array.from({length:15},(_,i)=>{const t=i/14,x=t*400,y=t<.5?4+30*Math.sin(t*2*Math.PI)*0.9:10+10*Math.sin((t-.5)*2*Math.PI);return `<circle cx="${x.toFixed(1)}" cy="${(y+3).toFixed(1)}" r="2.6" class="bulb b${i%3}"/>`}).join('')+'</svg>':''}${lt}${plq}<span class="dsparks"></span></div>`}
+const _decoWrap=prev=>function(){const h=prev();if(U.view!=='ch'&&U.view!=='disc')return h;return decoHTML()+h};
+vCh=_decoWrap(vCh);vDisc=_decoWrap(vDisc);
+
+/* sacred-month challenges card (Discover) + home CTA */
+function hxEditions(){if(!HF)return [];const m=hij(today()).m;if(!HARAM.includes(m))return [];return editions().cur.filter(e=>e.tp.hx||e.tp.m===m)}
+function hxCard(compact){const E=hxEditions();if(!E.length)return '';const X=HXX()||{},mn=hName(hij(today()).m);
+ if(compact){if(E.some(e=>D.challenges[e.id]&&isMem(e.id)))return '';return `<button class="card hxcta" data-act="hxgo" data-notr><span class="hx2">×2</span><div><b>${esc(X.t)} · ${esc(mn)}</b><span>${esc(U.lang==='ar'?'تحديات خاصة: الأجر مضاعف… والخطأ أيضًا. هل تجرؤ؟':U.lang==='fr'?'Défis spéciaux : récompense doublée… et les fautes aussi. Tu oses ?':'Special challenges: double reward… and double penalty. Dare?')}</span></div><i>${U.lang==='ar'?'‹':'›'}</i></button>`}
+ return `<div class="card hxlist" id="hxlist" data-notr><div class="hxb-t"><span class="hx2">×2</span><div><b>${esc(U.lang==='ar'?'تحديات '+X.t:U.lang==='fr'?'Défis des '+X.t.toLowerCase():X.t+' challenges')} · ${esc(mn)}</b><div class="hxv">${X.v}</div></div></div><p>${esc(X.s)} ${esc(U.lang==='ar'?'أنجزت: +٤ · لم تنجز: −٢':U.lang==='fr'?'Fait : +4 · Pas fait : −2':'Done: +4 · Not done: −2')}</p>
+ ${E.map(e=>{const tp=e.tp,j=D.challenges[e.id]&&isMem(e.id);return `<div class="hxrow"><span class="ci" style="--ic:${ICOL[TPLI[tp.k]]||'#b08a2e'}">${svgI(TPLI[tp.k]||'star8')}</span><div><b>${esc(tp.t[LI[U.lang]]||tp.t[2])}</b><small>${tp.hx?(tp.av?(U.lang==='ar'?'تحدي امتناع · ×2':U.lang==='fr'?'défi d\'abstention · ×2':'avoid challenge · ×2'):'×2'):''}${tp.dow===5?(U.lang==='ar'?' · كل جمعة':U.lang==='fr'?' · chaque vendredi':' · every Friday'):''}</small></div>${j?`<button class="btn ghost small" data-act="dash" data-id="${esc(e.id)}">✓</button>`:`<button class="btn small" data-act="hxjoin" data-id="${esc(e.id)}">${U.lang==='ar'?'انضمام':U.lang==='fr'?'Rejoindre':'Join'}</button>`}</div>`}).join('')}</div>`}
+vDisc=(function(prev){return function(){const h=prev();const c=hxCard(false);if(!c)return h;const k=h.indexOf('<h2');if(k<0)return c+h;const e=h.indexOf('</h2>',k);return h.slice(0,e+5)+c+h.slice(e+5)}})(vDisc);
+vCh=(function(prev){return function(){const h=prev();if(U.view!=='ch')return h;const c=hxCard(true);if(!c)return h;const k=h.indexOf('<div class="card',h.indexOf('class="deco')>=0?h.indexOf('</div>',h.lastIndexOf('dsparks'))+6:0);return k>0?h.slice(0,k)+c+h.slice(k):c+h}})(vCh);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="hxjoin"],[data-act="hxgo"]');if(!b)return;e.stopPropagation();
+ if(b.dataset.act==='hxgo'){U.view='disc';render();setTimeout(()=>{const x=document.getElementById('hxlist');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},80);return}
+ const en=hxEditions().find(x=>x.id===b.dataset.id);if(en)joinTpl(en)},true);
+
+/* v76: sacred month reminder at launch (once per sacred month) */
+let hrOpen=false;
+function haramStart(){
+ const td=today(),h=hij(td),mn=hName(h.m),ar=U.lang==='ar',fr=U.lang==='fr';
+ const ttl=ar?`أهلًا بشهر ${mn}`:fr?`Bienvenue au mois de ${mn}`:`Welcome, ${mn}`;
+ const sub=ar?'شهرٌ من الأشهر الحُرُم الأربعة':fr?'L\'un des quatre mois sacrés':'One of the four sacred months';
+ const txt=ar?'ذو القعدة وذو الحجة والمحرّم متتالية، ورجب وحده. الحسنة فيهنّ أعظم أجرًا، والظلم فيهنّ أعظم وِزرًا، فاغتنمها بالطاعات واحذر المعاصي.':fr?'Dhou al-qi\'da, Dhou al-hijja et Mouharram se suivent, et Rajab est seul. Les bonnes actions y pèsent plus, et les fautes aussi : profitez-en et évitez les péchés.':'Dhu al-Qi\'dah, Dhu al-Hijjah and Muharram come in a row, and Rajab stands alone. Good deeds weigh more in them, and so do wrongs: make the most of them and stay away from sins.';
+ const go=ar?'تحديات الأشهر الحرم ×2':fr?'Défis des mois sacrés ×2':'Sacred-month challenges ×2';
+ const ok=ar?'بإذن الله':fr?'In shâ Allah':'In sha Allah';
+ hrOpen=true;
+ dialog(`<div class="hrs" data-notr><div class="hrs-l">${lanternSVG('s1',LGL[0])}${lanternSVG('s2',LGL[4])}${lanternSVG('s3',LGL[0])}</div>
+ <h3>${esc(ttl)} 🌙</h3><div class="hrs-sub">${esc(sub)}</div>
+ <div class="hr-aya">﴿إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ ۚ فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾<span>${ar?'التوبة · ٣٦':fr?'At-Tawba · 36':'At-Tawbah · 36'}</span></div>
+ <div class="hr-m">${HARAM.map(m=>`<span class="${h.m===m?'on':''}">${esc(hName(m))}</span>`).join('')}</div>
+ <p class="mut">${esc(txt)}</p>
+ <button class="btn block" id="hrsgo">${esc(go)}</button><button class="btn ghost block" id="hrsok" style="margin-top:8px">${esc(ok)}</button></div>`,d=>{
+  const done=()=>{hrOpen=false;closeDlg()};
+  d.querySelector('#hrsok').onclick=done;
+  d.querySelector('#hrsgo').onclick=()=>{done();U.view='disc';render();setTimeout(()=>{const x=document.getElementById('hxlist');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},120)};
+ },true);
+}
+let hrTry=0;
+function maybeHaramStart(){
+ if(!HF||!C.me)return;if(!D.users||!D.users[C.me]){if(hrTry++<15)setTimeout(maybeHaramStart,1000);return}
+ const h=hij(today());if(!HARAM.includes(h.m))return;
+ const key=h.y+'-'+h.m;if(load('cw2_hrseen','')===key)return;
+ const ix=document.getElementById('instx'),tx=document.getElementById('tourx');
+ if((ix&&ix.className.indexOf('show')>=0)||(tx&&tx.className.indexOf('show')>=0)||!dlg.hidden){setTimeout(maybeHaramStart,900);return}
+ save('cw2_hrseen',key);haramStart();
+}
+niyyaDlg=(function(prev){const f=function(...a){if(hrOpen){setTimeout(()=>f(...a),700);return}return prev(...a)};return f})(niyyaDlg);
+setTimeout(maybeHaramStart,450);
+
+/* v77: shorter LTR labels */
+Object.assign(L.fr||{},{lvPs:'pas complet',lvGs:'comme il faut',lvEs:'excuse valable'});
+applyPrefs=(function(prev){return function(){prev();if(U.lang==='ar')return;const b=document.querySelector('nav.tabs button[data-v="ch"]>span:last-child');if(b)b.textContent=U.lang==='fr'?'Défis':'Challenges'}})(applyPrefs);
+applyPrefs();
+
+IC.star8=IC.moonstar;
+
+/* ===== v78: Google sign-in, streak challenges («الشعلة»), 24h chat ===== */
+const GOOGLE_WEB_CLIENT_ID=''; /* Firebase → Authentication → Google → Web client ID (or set cw/cfg/gcid in the database) */
+const tx=o=>o[U.lang]||o.ar;
+IC.fire='<path d="M12 3c1 3.2 5.5 5.6 5.5 10.6a5.5 5.5 0 0 1-11 0c0-2.9 1.5-4.4 2.7-5.8.3 2 1.2 2.9 2.1 3.2-.6-3.4 0-6 .7-8z" fill="currentColor" fill-opacity=".18"/><path d="M12 13.2c.9 1.7 2.6 2.6 2.6 4.6a2.6 2.6 0 0 1-5.2 0c0-1.4.8-2.1 1.5-2.9.2.8.6 1.1 1 1.2-.3-1-.1-2 .1-2.9z"/>';ICOL.fire='#e0601e';if(!PICK.includes('fire'))PICK.push('fire');
+const GSVG='<svg class="gsvg" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const GT={
+ ar:{btn:'المتابعة بحساب Google',have:'لديك حساب من قبل؟ سجّل الدخول لاسترجاع تحدياتك ونقاطك.',or:'أو',
+  ask:'احفظ بياناتك',askTxt:'اربط حسابك بـ Google حتى لا تضيع تحدياتك ونقاطك إن غيّرت الهاتف أو حذفت التطبيق.',link:'ربط بحساب Google',later:'لاحقًا',
+  linked:'مرتبط بـ Google',linkedOk:'تم الربط، بياناتك محفوظة ✓',back:'أهلًا بعودتك، تم استرجاع بياناتك ✓',newAcc:'حسابك جاهز، اكتب اسمك وابدأ',
+  acc:'الحساب',accTxt:'غير مرتبط. إن حذفت التطبيق أو غيّرت الهاتف قد تضيع بياناتك.',
+  used:'حساب Google هذا مرتبط بحساب آخر في التطبيق',usedTxt:'هل تريد الانتقال إليه؟ ستظهر تحديات ذلك الحساب ونقاطه، ويبقى الحساب الحالي على حاله.',sw:'الانتقال إليه',
+  nocfg:'تسجيل الدخول بـ Google لم يُفعَّل بعد في الخادم.',web:'تسجيل الدخول بـ Google يعمل في التطبيق المثبّت.',fail:'تعذّر تسجيل الدخول. حاول مرة أخرى.',net:'تحتاج اتصالًا بالإنترنت.',pick:'اختر حسابك'},
+ fr:{btn:'Continuer avec Google',have:'Déjà un compte ? Connectez-vous pour retrouver vos défis et vos points.',or:'ou',
+  ask:'Sauvegardez vos données',askTxt:'Liez votre compte à Google pour ne pas perdre vos défis et vos points si vous changez de téléphone ou supprimez l\'application.',link:'Lier à Google',later:'Plus tard',
+  linked:'Lié à Google',linkedOk:'Compte lié, vos données sont sauvegardées ✓',back:'Bon retour, vos données sont restaurées ✓',newAcc:'Votre compte est prêt : écrivez votre prénom et commencez',
+  acc:'Compte',accTxt:'Non lié. Si vous supprimez l\'application ou changez de téléphone, vos données peuvent être perdues.',
+  used:'Ce compte Google est déjà lié à un autre compte',usedTxt:'Voulez-vous y passer ? Ses défis et ses points s\'afficheront ; le compte actuel reste tel quel.',sw:'Y passer',
+  nocfg:'La connexion Google n\'est pas encore activée sur le serveur.',web:'La connexion Google fonctionne dans l\'application installée.',fail:'Connexion impossible. Réessayez.',net:'Connexion Internet nécessaire.',pick:'Choisissez votre compte'},
+ en:{btn:'Continue with Google',have:'Already have an account? Sign in to get your challenges and points back.',or:'or',
+  ask:'Keep your data safe',askTxt:'Link your account to Google so you don\'t lose your challenges and points if you change phones or delete the app.',link:'Link with Google',later:'Later',
+  linked:'Linked to Google',linkedOk:'Linked, your data is saved ✓',back:'Welcome back, your data is restored ✓',newAcc:'Your account is ready: type your name and start',
+  acc:'Account',accTxt:'Not linked. If you delete the app or change phones, your data may be lost.',
+  used:'This Google account is linked to another account',usedTxt:'Switch to it? That account\'s challenges and points will show; the current account stays as it is.',sw:'Switch',
+  nocfg:'Google sign-in isn\'t turned on on the server yet.',web:'Google sign-in works in the installed app.',fail:'Couldn\'t sign in. Try again.',net:'You need an internet connection.',pick:'Choose your account'}};
+const gt=k=>(GT[U.lang]||GT.ar)[k];
+async function gcid(){
+  if(GOOGLE_WEB_CLIENT_ID)return GOOGLE_WEB_CLIENT_ID;
+  const c=load('cw2_gcid','');if(c)return c;
+  if(!C.db)return '';
+  try{const r=await fetch(DBR()+'cfg/gcid.json');if(r.ok){const v=await r.json();if(typeof v==='string'&&v){save('cw2_gcid',v);return v}}}catch(e){}
+  return '';
+}
+function socialPlugin(){const C_=window.Capacitor;if(!C_||!C_.isNativePlatform||!C_.isNativePlatform())return null;return (C_.Plugins&&C_.Plugins.SocialLogin)||(C_.registerPlugin?C_.registerPlugin('SocialLogin'):null)}
+function loadJs(src){return new Promise((res,rej)=>{if(document.querySelector('script[src="'+src+'"]'))return res();const s=document.createElement('script');s.src=src;s.async=true;s.onload=res;s.onerror=()=>rej(new Error('web'));document.head.appendChild(s);setTimeout(()=>rej(new Error('web')),8000)})}
+async function googleIdToken(){
+  const id=await gcid();if(!id)throw new Error('nocfg');
+  const sl=socialPlugin();
+  if(sl){await sl.initialize({google:{webClientId:id}});const r=await sl.login({provider:'google',options:{filterByAuthorizedAccounts:false}});const tk=r&&r.result&&r.result.idToken;if(!tk)throw new Error('fail');return tk}
+  if(!/^https:/.test(location.protocol))throw new Error('web');
+  await loadJs('https://accounts.google.com/gsi/client');
+  if(!window.google||!google.accounts||!google.accounts.id)throw new Error('web');
+  return new Promise((res,rej)=>{
+    let done=false;
+    google.accounts.id.initialize({client_id:id,callback:r=>{done=true;closeDlg();r&&r.credential?res(r.credential):rej(new Error('fail'))}});
+    dialog(`<h3>${esc(gt('pick'))}</h3><div id="gisb" style="display:flex;justify-content:center;min-height:48px;margin:14px 0"></div><div class="row"><button class="btn ghost" data-x>${t('cancel')}</button></div>`,d=>{
+      google.accounts.id.renderButton(d.querySelector('#gisb'),{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:U.lang});
+      const iv=setInterval(()=>{if(dlg.hidden){clearInterval(iv);if(!done)rej(new Error('cancel'))}},400)});
+  });
+}
+async function idpSignIn(idTok,linkTok){
+  const body={postBody:'id_token='+encodeURIComponent(idTok)+'&providerId=google.com',requestUri:location.protocol==='https:'?location.origin:'http://localhost',returnSecureToken:true,returnIdpCredential:true};
+  if(linkTok)body.idToken=linkTok;
+  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key='+BUILT_IN_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  const em=(j.error&&j.error.message)||j.errorMessage||'';
+  if(em)throw new Error(/ALREADY_LINKED|CREDENTIAL_ALREADY_IN_USE/.test(em)?'used':em);
+  if(!j.idToken)throw new Error('fail');
+  return j;
+}
+function setAuthFrom(j){AUTH={idToken:j.idToken,refreshToken:j.refreshToken,uid:j.localId,exp:Date.now()+(+j.expiresIn||3600)*1000,g:{email:j.email||'',name:j.displayName||j.fullName||''}};save('cw2_auth',AUTH)}
+function gErr(e){const m=e&&e.message||'';if(m==='cancel')return;toast(m==='nocfg'?gt('nocfg'):m==='web'?gt('web'):!navigator.onLine?gt('net'):gt('fail'))}
+const isLinked=()=>!!(AUTH&&AUTH.g);
+async function switchTo(j){
+  setAuthFrom(j);C.me=j.localId;save(CFG,C);
+  for(const k in Q)delete Q[k];save(PQ,Q);
+  try{await fullLoad();save(LS,D)}catch(e){}
+  U.view='ch';render();window.scrollTo(0,0);pull(true);
+}
+async function linkGoogle(btn){
+  if(!BUILT_IN_KEY||!C.db){toast(gt('web'));return}
+  if(btn)btn.disabled=true;
+  try{
+    const tk=await googleIdToken();await authQ();
+    try{const j=await idpSignIn(tk,AUTH&&AUTH.idToken);setAuthFrom(j);closeDlg();toast(gt('linkedOk'));render()}
+    catch(e){
+      if(e.message!=='used')throw e;
+      dialog(`<h3>${esc(gt('used'))}</h3><p class="mut">${esc(gt('usedTxt'))}</p><div class="row"><button class="btn ghost" data-x>${t('cancel')}</button><button class="btn" id="gsw">${esc(gt('sw'))}</button></div>`,d=>{
+        d.querySelector('#gsw').onclick=async()=>{d.querySelector('#gsw').disabled=true;try{const j=await idpSignIn(tk);closeDlg();await switchTo(j);toast(gt('back'))}catch(e2){gErr(e2)}}});
+    }
+  }catch(e){gErr(e)}finally{if(btn)btn.disabled=false}
+}
+async function welcomeGoogle(btn){
+  if(!BUILT_IN_KEY||!C.db){toast(gt('web'));return}
+  btn.disabled=true;
+  try{
+    const tk=await googleIdToken(),j=await idpSignIn(tk);setAuthFrom(j);
+    const u=await get('users/'+j.localId).catch(()=>null);
+    if(u&&u.name){C.me=j.localId;save(CFG,C);D.users[C.me]=u;await switchTo(j);toast(gt('back'));return}
+    const inp=document.getElementById('on');if(inp){if(!inp.value)inp.value=(AUTH.g.name||'').split(' ')[0].slice(0,24);inp.focus()}
+    const n=document.getElementById('gnote');if(n)n.textContent=gt('newAcc');
+    btn.hidden=true;
+  }catch(e){gErr(e)}finally{btn.disabled=false}
+}
+const gBtn=(id,cls)=>`<button class="btn gbtn${cls?' '+cls:''}" id="${id}" data-notr>${GSVG}<span>${esc(gt('btn'))}</span></button>`;
+renderWelcome=(function(prev){return function(){
+  prev();
+  const card=M.querySelector('.wel-card');if(!card||isLinked())return;
+  card.insertAdjacentHTML('afterend',`<div class="wel-g" data-notr><div class="wel-or"><span>${esc(gt('or'))}</span></div>${gBtn('wgo')}<p class="wel-note" id="gnote">${esc(gt('have'))}</p></div>`);
+  const b=document.getElementById('wgo');b.onclick=()=>welcomeGoogle(b);
+}})(renderWelcome);
+/* ask existing users once at entry (again after 7 days if "later") */
+let gAskT=0;
+function maybeAskGoogle(tries){
+  tries=tries||0;if(isLinked()||!C.me||!D.users[C.me])return;
+  const last=load('cw2_gask',0);if(Date.now()-last<7*864e5)return;
+  const busy=!dlg.hidden||(typeof hrOpen!=='undefined'&&hrOpen)||document.querySelector('#tourx.show,#chatx.show');
+  if(busy){if(tries<20){clearTimeout(gAskT);gAskT=setTimeout(()=>maybeAskGoogle(tries+1),3000)}return}
+  save('cw2_gask',Date.now());
+  dialog(`<div class="gask" data-notr><div class="gask-i">${GSVG}</div><h3>${esc(gt('ask'))}</h3><p class="mut">${esc(gt('askTxt'))}</p>${gBtn('gal','block')}<button class="btn ghost block" data-x style="margin-top:8px">${esc(gt('later'))}</button></div>`,d=>{const b=d.querySelector('#gal');b.onclick=()=>linkGoogle(b)},true);
+}
+setTimeout(()=>maybeAskGoogle(0),2500);
+/* settings: account card */
+vSettings=(function(prev){return function(){
+  const h=prev(),k=h.indexOf('<div class="card">');
+  const card=`<div class="card gacc" data-notr><label style="margin-top:0">${esc(gt('acc'))}</label>${isLinked()?`<div class="gok">${GSVG}<div><b>${esc(gt('linked'))}</b><div class="mut">${esc(AUTH.g.email||AUTH.g.name||'')}</div></div><span class="gck">✓</span></div>`:`<p class="mut" style="margin:0 0 10px">${esc(gt('accTxt'))}</p>${gBtn('gset','block')}`}</div><div style="height:12px"></div>`;
+  return k<0?h+card:h.slice(0,k)+card+h.slice(k);
+}})(vSettings);
+M.addEventListener('click',e=>{const b=e.target.closest('#gset');if(b)linkGoogle(b)});
+
+/* ---------- streak challenges «الشعلة» ---------- */
+const ST={
+ ar:{kind:'نوع التحدي',race:'سباق',raceS:'من يتصدّر الترتيب؟',fire:'شعلة',fireS:'نحافظ عليها معًا كل يوم',ph:'أي شيء: الوتر، المشي، صفحة قرآن…',
+  tip:'الشعلة تبقى مشتعلة ما دام كل المشاركين يسجّلون كل يوم. إن نسي أحد يومًا انطفأت وعادت إلى الصفر.',
+  days:n=>n===1?'يوم':n===2?'يومان':n<=10?'أيام':'يومًا',lit:'الشعلة مشتعلة اليوم 🔥',risk:'الشعلة ستنطفئ الليلة!',out:'انطفأت الشعلة، أشعلوها من جديد اليوم',start:'سجّل اليوم لتشعلها',
+  wait:'ننتظر:',youWait:'سجّل يومك لتحافظ على الشعلة',all:'الكل سجّل اليوم ✓',next:n=>`باقي ${n} حتى الوسام التالي`,mine:'شعلتي',group:'شعلة المجموعة',chat:'الدردشة',chatS:'تختفي الرسائل بعد 24 ساعة',
+  rank:'الشعلة',best:'الأطول',sacred:'شعلة ذهبية في الأشهر الحُرُم',ms:n=>`🏅 ${n} يومًا متتالية، ما شاء الله!`},
+ fr:{kind:'Type de défi',race:'Course',raceS:'Qui sera en tête ?',fire:'Flamme',fireS:'On la garde allumée ensemble',ph:'N\'importe quoi : witr, marche, une page de Coran…',
+  tip:'La flamme reste allumée tant que tous les participants notent chaque jour. Si quelqu\'un oublie un jour, elle s\'éteint et repart à zéro.',
+  days:n=>n<2?'jour':'jours',lit:'Flamme allumée aujourd\'hui 🔥',risk:'La flamme va s\'éteindre ce soir !',out:'Flamme éteinte : rallumez-la aujourd\'hui',start:'Notez aujourd\'hui pour l\'allumer',
+  wait:'On attend :',youWait:'Notez votre journée pour garder la flamme',all:'Tout le monde a noté ✓',next:n=>`Encore ${n} avant le prochain badge`,mine:'Ma flamme',group:'Flamme du groupe',chat:'Discussion',chatS:'Les messages disparaissent après 24 h',
+  rank:'Flamme',best:'Record',sacred:'Flamme dorée pendant les mois sacrés',ms:n=>`🏅 ${n} jours d'affilée, ma shaa Allah !`},
+ en:{kind:'Challenge type',race:'Race',raceS:'Who tops the ranking?',fire:'Streak',fireS:'Keep it lit together every day',ph:'Anything: witr, walking, a page of Quran…',
+  tip:'The flame stays lit as long as every participant logs every day. If someone misses a day, it goes out and restarts at zero.',
+  days:n=>n===1?'day':'days',lit:'Flame lit today 🔥',risk:'The flame goes out tonight!',out:'The flame went out: light it again today',start:'Log today to light it',
+  wait:'Waiting for:',youWait:'Log your day to keep the flame',all:'Everyone logged today ✓',next:n=>`${n} more to the next badge`,mine:'My streak',group:'Group streak',chat:'Chat',chatS:'Messages disappear after 24h',
+  rank:'Streak',best:'Best',sacred:'Golden flame in the sacred months',ms:n=>`🏅 ${n} days in a row, ma shaa Allah!`}};
+const st_=k=>(ST[U.lang]||ST.ar)[k];
+const MSTONE=[3,7,14,30,40,100,200,365];
+const isStreak=c=>!!(c&&c.streak);
+const keeps=v=>v==='e'||lvl(v)>=1;
+function firstLogs(cid){const sc=D.scores[cid]||{},f={};Object.keys(sc).sort().forEach(k=>{for(const u in sc[k]||{})if(!f[u]&&has(sc[k][u]))f[u]=k});return f}
+function flame(cid,only){
+  const c=D.challenges[cid];if(!c)return {n:0,today:false,risk:false,best:0};
+  const cc=Object.assign({},c,{id:cid}),sc=D.scores[cid]||{},td=today(),f=firstLogs(cid),mem=only?[only]:memIds(cid);
+  const s0=c.start||Object.keys(sc).sort()[0]||td;
+  const lit=k=>{const act=mem.filter(u=>f[u]&&f[u]<=k);return act.length>0&&act.every(u=>keeps((sc[k]||{})[u]))};
+  const todayLit=lit(td);let k=todayLit?td:addDays(td,-1),n=0,guard=0;
+  while(k>=s0&&guard++<2000){if(!inWin(cc,k)){k=addDays(k,-1);continue}if(!lit(k))break;n++;k=addDays(k,-1)}
+  let best=0,run=0;guard=0;for(let x=s0;x<=td&&guard++<2000;x=addDays(x,1)){if(!inWin(cc,x))continue;if(lit(x)){run++;if(run>best)best=run}else if(x<td)run=0}
+  return {n,today:todayLit,risk:!todayLit&&n>0,best:Math.max(best,n)};
+}
+const isSacredNow=()=>{try{return HARAM.includes(hij(today()).m)}catch(e){return false}};
+function flameSVG(state){return `<svg class="fl ${state}" viewBox="0 0 64 80" aria-hidden="true"><defs><radialGradient id="flg${state}" cx="50%" cy="80%" r="70%"><stop offset="0" class="fs0"/><stop offset=".55" class="fs1"/><stop offset="1" class="fs2"/></radialGradient></defs><path class="fo" fill="url(#flg${state})" d="M32 4c4 12 18 20 18 40a18 18 0 0 1-36 0c0-10 5-15 9-20 1 7 4 10 7 11-2-12 0-22 2-31z"/><path class="fi" d="M32 40c3 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 5-10 .5 3 2 4 3 4-1-4 0-8 1-11z"/></svg>`}
+function flameState(fl){return fl.n===0&&!fl.today?'off':fl.risk?'risk':isSacredNow()?'gold':'on'}
+function nextMs(n){const m=MSTONE.find(x=>x>n);return m?m-n:0}
+function flameCard(c){
+  const id=c.id,fl=flame(id),me=flame(id,C.me),mem=memIds(id),td=today(),sc=(D.scores[id]||{})[td]||{},st=flameState(fl);
+  const waiting=mem.filter(u=>!keeps(sc[u])),iWait=waiting.includes(C.me);
+  const msg=fl.today?st_('lit'):fl.risk?st_('risk'):fl.best>0?st_('out'):st_('start');
+  const unread=chatUnread(id);
+  return `<div class="card flc ${st}" data-notr><div class="flc-top">${flameSVG(st)}<div class="flc-n"><b>${fl.n}</b><span>${esc(st_('days')(fl.n))}</span></div><div class="flc-t"><b>${esc(st_('group'))}</b><div class="flc-m">${esc(msg)}</div>${nextMs(fl.n)?`<div class="mut flc-s">${esc(st_('next')(nextMs(fl.n)))}</div>`:''}</div></div>
+  <div class="flc-mem">${mem.map(u=>`<span class="flc-u${keeps(sc[u])?' ok':''}">${av(u)}<i>${keeps(sc[u])?'✓':'⏳'}</i></span>`).join('')}</div>
+  <div class="flc-w">${iWait?esc(st_('youWait')):waiting.length?esc(st_('wait'))+' '+waiting.map(u=>esc(uname(u))).join(U.lang==='ar'?'، ':', '):esc(st_('all'))}</div>
+  <div class="flc-b"><span class="flc-me">🔥 ${esc(st_('mine'))}: <b>${me.n}</b> · ${esc(st_('best'))}: <b>${me.best}</b></span><button class="btn small chatb" data-act="chat" data-id="${esc(id)}">💬 ${esc(st_('chat'))}${unread?`<em>${unread}</em>`:''}</button></div>
+  ${st==='gold'?`<div class="flc-g">${esc(st_('sacred'))}</div>`:''}</div>`;
+}
+vDash=(function(prev){return function(){
+  const h=prev(),c=D.challenges[U.dash];if(U.view!=='dash'||!isStreak(c)||!isMem(U.dash))return h;
+  const cc=Object.assign({},c,{id:U.dash});chatPeek(U.dash);
+  const k=h.indexOf('<div class="seg dtabs">');const h2=h.replace(`>${t('tabRank')}<`,`>${esc(st_('rank'))}<`);const k2=h2.indexOf('<div class="seg dtabs">');
+  return k<0?flameCard(cc)+h2:h2.slice(0,k2)+flameCard(cc)+h2.slice(k2);
+}})(vDash);
+dRank=(function(prev){return function(c){
+  if(!isStreak(c))return prev(c);
+  const id=c.id,td=today(),sc=(D.scores[id]||{})[td]||{},L_=memIds(id).map(u=>({u,f:flame(id,u)})).sort((a,b)=>b.f.n-a.f.n||b.f.best-a.f.best);
+  return `<div class="card" data-notr>${L_.map(({u,f},i)=>`<div class="lb-row rk${u===C.me?' me':''}"><span class="rank ${i===0&&f.n>0?'g1':''}">${i+1}</span>${av(u)}<div><div class="name">${esc(uname(u))}${u===C.me?' '+t('you'):''}</div><div class="mut" style="font-size:12px">${esc(st_('best'))}: ${f.best}</div>${reactLine(id,u)}</div><div class="pts flpts ${flameState(f)}">🔥${f.n}</div>${stDot(sc[u])}</div>`).join('')}</div><p class="note" data-notr>${esc(st_('tip'))}</p>`;
+}})(dRank);
+/* home: streak strip */
+function streakStrip(){
+  const L_=Object.keys(D.challenges).filter(id=>isStreak(D.challenges[id])&&isMem(id)&&!D.challenges[id].arch);if(!L_.length)return '';
+  return `<div class="flstrip" data-notr>${L_.map(id=>{const c=Object.assign({},D.challenges[id],{id}),f=flame(id),s=flameState(f),u=chatUnread(id);return `<button class="flchip ${s}" data-act="dash" data-id="${esc(id)}">${flameSVG(s)}<b>${f.n}</b><span>${esc(cname(c))}</span>${u?`<em>${u}</em>`:''}</button>`}).join('')}</div>`;
+}
+vCh=(function(prev){return function(){const h=prev(),s=streakStrip();if(!s)return h;const g=h.indexOf('class="hgreet"');let k=g<0?-1:h.indexOf('<div class="card',g);if(k<0)k=h.indexOf('<div class="card wk wk2">');return k<0?s+h:h.slice(0,k)+s+h.slice(k)}})(vCh);
+/* creation: choose race or streak */
+let ST_NEW=false;
+chDlg=(function(prev){return function(id){
+  ST_NEW=false;prev(id);if(id)return;
+  const sh=dlg.querySelector('.sheet');if(!sh)return;const h3=sh.querySelector('h3');
+  h3.insertAdjacentHTML('afterend',`<label data-notr>${esc(st_('kind'))}</label><div class="ckind" data-notr><button data-k="race" class="on"><span>🏆</span><b>${esc(st_('race'))}</b><small>${esc(st_('raceS'))}</small></button><button data-k="fire"><span>🔥</span><b>${esc(st_('fire'))}</b><small>${esc(st_('fireS'))}</small></button></div><p class="note" id="cktip" data-notr hidden>${esc(st_('tip'))}</p>`);
+  const cn=sh.querySelector('#cn'),ph0=cn.placeholder;
+  sh.querySelectorAll('.ckind button').forEach(b=>b.onclick=()=>{
+    ST_NEW=b.dataset.k==='fire';sh.querySelectorAll('.ckind button').forEach(x=>x.classList.toggle('on',x===b));
+    sh.querySelector('#cktip').hidden=!ST_NEW;cn.placeholder=ST_NEW?st_('ph'):ph0;
+    if(ST_NEW){const d0=sh.querySelector('#cdur [data-d="0"]');if(d0)d0.click();const md=sh.querySelector('#cmode [data-m="done"]');if(md)md.click();const ic=sh.querySelector('#cic [data-i="fire"],#cic [data-i="flame"]');if(ic)ic.click()}
+  });
+}})(chDlg);
+closeDlg=(function(prev){return function(){const o=dlg.hidden;prev();if(!o&&dlg.hidden)setTimeout(()=>{ST_NEW=false},0)}})(closeDlg);
+setPath=(function(prev){return function(p,v){
+  const m=typeof p==='string'&&p.match(/^challenges\/([^/]+)$/);
+  if(m&&v&&typeof v==='object'&&!v.streak){const old=D.challenges[m[1]];if((ST_NEW&&!old)||(old&&old.streak))v=Object.assign({},v,{streak:true})}
+  return prev(p,v);
+}})(setPath);
+pubStub=(function(prev){return function(c,id){const o=prev(c,id);if(c&&c.streak)o.streak=true;return o}})(pubStub);
+/* milestone toast after logging */
+M.addEventListener('click',e=>{const b=e.target.closest('[data-act="lvl"]');if(!b||U.view!=='dash'||!isStreak(D.challenges[U.dash]))return;const id=U.dash,before=flame(id).n;setTimeout(()=>{const f=flame(id);if(f.n>before&&MSTONE.includes(f.n))toast(st_('ms')(f.n))},350)});
+
+/* ---------- chat: messages disappear after 24h ---------- */
+const DAY=864e5,CHS=load('cw2_chseen',{}),CHC={},CHT={};
+let chatId=null,chatIv=0;
+function chLocal(){return load('cw2_chat',{})}
+async function chatFetch(cid){
+  const since=Date.now()-DAY;
+  if(!C.db){const all=chLocal(),o=all[cid]||{};let ch=false;for(const k in o)if(o[k].t<since){delete o[k];ch=true}if(ch){all[cid]=o;save('cw2_chat',all)}return o}
+  const q=await authQ(),base=DBR()+'chat/'+encodeURIComponent(cid)+'.json'+(q?q+'&':'?');
+  let r=await fetch(base+'orderBy=%22t%22&startAt='+since);
+  let o=r.ok?await r.json():null;
+  if(!r.ok){r=await fetch(base.replace(/[?&]$/,''));o=r.ok?await r.json():null}
+  o=o||{};const out={},old={};for(const k in o){const m=o[k];if(!m)continue;if(m.t>=since)out[k]=m;else old[k]=null}
+  if(Object.keys(old).length)fetch(base.replace(/[?&]$/,''),{method:'PATCH',body:JSON.stringify(old)}).catch(()=>{});
+  chatSweep(cid,base);
+  return out;
+}
+const SWEPT={};
+function chatSweep(cid,base){if(SWEPT[cid])return;SWEPT[cid]=1;fetch(base+'orderBy=%22t%22&endAt='+(Date.now()-DAY)).then(r=>r.ok?r.json():null).then(o=>{if(!o)return;const z={};for(const k in o)z[k]=null;if(Object.keys(z).length)fetch(base.replace(/[?&]$/,''),{method:'PATCH',body:JSON.stringify(z)})}).catch(()=>{})}
+function chatUnread(cid){const o=CHC[cid];if(!o)return 0;const s=CHS[cid]||0;return Object.values(o).filter(m=>m.by!==C.me&&m.t>s&&m.t>=Date.now()-DAY).length}
+function chatPeek(cid){if(Date.now()-(CHT[cid]||0)<60000)return;CHT[cid]=Date.now();chatFetch(cid).then(o=>{const prevN=chatUnread(cid);CHC[cid]=o;if(chatUnread(cid)!==prevN&&!chatId)schedRender()}).catch(()=>{})}
+async function chatSend(cid,x){
+  x=x.trim().slice(0,500);if(!x)return;const mid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  if(!C.db){const all=chLocal();all[cid]=all[cid]||{};all[cid][mid]={by:C.me,t:Date.now(),x};save('cw2_chat',all);CHC[cid]=all[cid];return}
+  CHC[cid]=CHC[cid]||{};CHC[cid][mid]={by:C.me,t:Date.now(),x,pend:1};
+  const q=await authQ();
+  const r=await fetch(DBR()+'chat/'+encodeURIComponent(cid)+'/'+mid+'.json'+q,{method:'PUT',body:JSON.stringify({by:C.me,t:{'.sv':'timestamp'},x})});
+  if(!r.ok){delete CHC[cid][mid];toast(gt('net'));throw new Error('send')}
+  delete CHC[cid][mid].pend;
+}
+async function chatDel(cid,mid){
+  if(!C.db){const all=chLocal();if(all[cid])delete all[cid][mid];save('cw2_chat',all);CHC[cid]=all[cid]||{};return}
+  if(CHC[cid])delete CHC[cid][mid];
+  const q=await authQ();fetch(DBR()+'chat/'+encodeURIComponent(cid)+'/'+mid+'.json'+q,{method:'DELETE'}).catch(()=>{});
+}
+const CHX={ar:{ph:'اكتب رسالة…',empty:'لا رسائل الآن. ابدأ الحديث، وكل رسالة تختفي بعد 24 ساعة.',left:h=>h<1?'تختفي قريبًا':`تختفي بعد ${h} س`,del:'حذف'},fr:{ph:'Écrire un message…',empty:'Aucun message. Lancez la discussion : chaque message disparaît après 24 h.',left:h=>h<1?'disparaît bientôt':`disparaît dans ${h} h`,del:'Supprimer'},en:{ph:'Write a message…',empty:'No messages yet. Start talking: each message disappears after 24h.',left:h=>h<1?'disappears soon':`disappears in ${h}h`,del:'Delete'}};
+const cx=k=>(CHX[U.lang]||CHX.ar)[k];
+function chatList(cid){
+  const o=CHC[cid]||{},L_=Object.entries(o).filter(([,m])=>m&&m.t>=Date.now()-DAY).sort((a,b)=>a[1].t-b[1].t);
+  if(!L_.length)return `<div class="cx-empty">💬<p>${esc(cx('empty'))}</p></div>`;
+  let lastBy=null;
+  return L_.map(([k,m])=>{const me=m.by===C.me,first=m.by!==lastBy;lastBy=m.by;const d=new Date(m.t),hh=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),left=Math.floor((m.t+DAY-Date.now())/36e5);
+    return `<div class="cx-m${me?' me':''}${first?' first':''}">${!me&&first?av(m.by):!me?'<span class="cx-sp"></span>':''}<div class="cx-bb">${!me&&first?`<b class="cx-n" style="color:${esc(ucol(m.by))}">${esc(uname(m.by))}</b>`:''}<div class="cx-x" dir="auto">${esc(m.x)}</div><div class="cx-t">${hh} · ⏳ ${esc(cx('left')(left))}${m.pend?' · …':''}${me?` <button class="cx-del" data-mid="${esc(k)}">${esc(cx('del'))}</button>`:''}</div></div></div>`}).join('');
+}
+function chatPaint(stick){
+  const el=document.getElementById('chatx');if(!el||!chatId)return;const l=el.querySelector('.cx-l');
+  const atEnd=l.scrollHeight-l.scrollTop-l.clientHeight<80;l.innerHTML=chatList(chatId);if(stick||atEnd)l.scrollTop=l.scrollHeight;
+  CHS[chatId]=Date.now();save('cw2_chseen',CHS);
+}
+async function chatPoll(){if(!chatId||document.hidden)return;try{CHC[chatId]=Object.assign({},Object.fromEntries(Object.entries(CHC[chatId]||{}).filter(([,m])=>m.pend)),await chatFetch(chatId));chatPaint()}catch(e){}}
+function openChat(cid){
+  const c=D.challenges[cid];if(!c)return;chatId=cid;
+  let el=document.getElementById('chatx');if(!el){el=document.createElement('div');el.id='chatx';document.body.appendChild(el)}
+  el.setAttribute('data-notr','');el.dir=U.lang==='ar'?'rtl':'ltr';
+  el.innerHTML=`<div class="cx-h"><button class="icon sm" id="cxb" aria-label="${esc(t('back'))}">${U.lang==='ar'?'›':'‹'}</button>${ci(Object.assign({},c,{id:cid}))}<div class="cx-ht"><b>${esc(cname(Object.assign({},c,{id:cid})))}</b><span>⏳ ${esc(st_('chatS'))}</span></div></div><div class="cx-l"></div><form class="cx-f" id="cxf"><input id="cxi" maxlength="500" autocomplete="off" placeholder="${esc(cx('ph'))}" dir="auto"><button class="cx-s" aria-label="send"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12.6 2-12.6 2z"/></svg></button></form>`;
+  el.className='show';document.body.style.overflow='hidden';
+  chatPaint(true);chatPoll();clearInterval(chatIv);chatIv=setInterval(chatPoll,4000);
+  el.querySelector('#cxb').onclick=closeChat;
+  const f=el.querySelector('#cxf'),i=el.querySelector('#cxi');
+  f.onsubmit=async e=>{e.preventDefault();const v=i.value;if(!v.trim())return;i.value='';const p=chatSend(cid,v);chatPaint(true);try{await p}catch(_){i.value=v}chatPaint(true)};
+  el.querySelector('.cx-l').onclick=e=>{const b=e.target.closest('.cx-del');if(b){chatDel(cid,b.dataset.mid).then(()=>chatPaint())}};
+}
+function closeChat(){const el=document.getElementById('chatx');clearInterval(chatIv);chatId=null;if(el){el.className='';el.innerHTML=''}document.body.style.overflow='';render()}
+M.addEventListener('click',e=>{const b=e.target.closest('[data-act="chat"]');if(b){e.stopPropagation();openChat(b.dataset.id)}},true);
+{const _gb78=goBackInApp;goBackInApp=function(){if(chatId){closeChat();return true}return _gb78()}}
+/* refresh unread counts for streak chats every few minutes */
+pull=(function(prev){return async function(f){await prev(f);Object.keys(D.challenges).filter(id=>isStreak(D.challenges[id])&&isMem(id)).forEach(id=>{if(Date.now()-(CHT[id]||0)>180000)chatPeek(id)})}})(pull);
 
 render();
 if(U.rem&&U.rem.on)schedRem();
