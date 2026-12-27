@@ -74,4 +74,22 @@ dependencies {
 `;
   fs.writeFileSync(gradlePath, g);
 }
+
+// Google sign-in plugin pulls androidx.browser 1.9.0, which needs compileSdk 36 / AGP 8.9.
+// Pin it to 1.8.0 (works with Capacitor 7: compileSdk 35, AGP 8.7).
+const rootGradle = path.join(root, 'android', 'build.gradle');
+let rg = fs.readFileSync(rootGradle, 'utf8');
+if (!rg.includes('androidx.browser:browser:1.8.0')) {
+  rg += `
+// added by scripts/android-setup.js
+allprojects {
+    configurations.all {
+        resolutionStrategy {
+            force 'androidx.browser:browser:1.8.0'
+        }
+    }
+}
+`;
+  fs.writeFileSync(rootGradle, rg);
+}
 console.log('[setup] widgets, icon, splash, version and signing key added');
