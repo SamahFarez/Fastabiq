@@ -110,6 +110,20 @@
             ".write": "auth != null && ((auth.uid === $r && (!newData.exists() || newData.child('at').isNumber())) || (auth.uid === $t && !newData.exists()))"
           }
         }
+      },
+      "cfg": {
+        ".read": true
+      },
+      "chat": {
+        "$cid": {
+          ".read": "auth != null && root.child('cw/members/' + $cid + '/' + auth.uid).exists()",
+          ".indexOn": [
+            "t"
+          ],
+          "$mid": {
+            ".write": "auth != null && root.child('cw/members/' + $cid + '/' + auth.uid).exists() && ((!data.exists() && newData.child('by').val() === auth.uid && newData.child('t').val() === now && newData.child('x').isString() && newData.child('x').val().length > 0 && newData.child('x').val().length <= 500) || (data.exists() && !newData.exists() && (data.child('by').val() === auth.uid || data.child('t').val() < now - 86400000)))"
+          }
+        }
       }
     }
   }
