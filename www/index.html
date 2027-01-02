@@ -1305,6 +1305,69 @@ body{height:100%;height:100dvh;overflow-y:auto;overflow-x:hidden;overscroll-beha
 [dir=ltr] .bnA{background-position:right 14px top 10px,center,center,center!important}
 [dir=ltr] .bnA::before{left:auto;right:-22px}
 [dir=ltr] .bnA .bhead{padding-right:66px}
+/* v84 */
+.brand::before{display:none!important}
+body.nohdr #hdr{display:none!important}
+body.nohdr main{padding-top:calc(env(safe-area-inset-top) + 14px)}
+header.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:4px;column-gap:10px}
+header.top .hl{display:contents}
+header.top .brand{grid-column:1;grid-row:1;justify-self:start;justify-content:flex-start!important}
+header.top #bellBtn{grid-column:2;grid-row:1;margin:0;order:0}
+header.top .hmeta{grid-column:1;grid-row:2;justify-self:start}
+header.top .hdate{grid-column:2;grid-row:2;gap:6px}
+header.top .hdate b{font-size:14px!important;display:inline!important}
+header.top .hdate span span{display:inline!important;font-size:11.5px}
+header.top .hdate>span{display:flex;align-items:baseline;gap:6px}
+header.top .moon{width:20px!important;height:20px!important}
+[dir=ltr] header.top .hmeta{grid-column:1/3}
+.ttl-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.ttl-row>h2{margin:0;flex:1;min-width:0}
+main>.ttl-row{margin:6px 0 12px}
+.hbell.pbell{margin-inline-start:0;order:0}
+.phead>h2{flex:1;min-width:0}.phead{display:flex;align-items:center;gap:8px}.phead .gearb,.phead .hbell{margin:0!important;flex:none}
+.phead .hbell.pbell+*, .phead .gearb{flex:none}
+.dhead .hbell.pbell{margin-inline-start:4px}
+.gaddm{margin-bottom:10px;display:flex!important;align-items:center;justify-content:center;gap:6px}.gaddm svg,#aminv svg{flex:none}#aminv{display:flex!important;align-items:center;justify-content:center;gap:6px}
+.amr .av{flex:none!important;width:36px!important;height:36px!important;min-width:0;padding:0;font-size:15px}
+.ams{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:0 12px;margin:6px 0 8px;color:var(--mut)}
+.ams input{border:0!important;background:none!important;box-shadow:none!important;padding:11px 0!important;margin:0!important;flex:1;min-width:0}
+.aml{max-height:46vh;overflow-y:auto;margin:0 -4px 10px;padding:0 4px}
+.amh{font-size:12px;color:var(--mut);font-weight:700;margin:10px 2px 4px}
+.amr{display:flex;align-items:center;gap:10px;width:100%;padding:8px 6px;border:0;background:none;color:inherit;border-radius:12px;text-align:start;font:inherit}
+.amr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amr small{color:var(--mut);font-size:11.5px}
+.amr.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.amr.dis{opacity:.55}
+.amc{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.amr.on .amc{background:var(--acc);border-color:var(--acc)}
+.amr.on .amc::after{content:"";width:9px;height:5px;border:2px solid #1a1405;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+#aminv{margin-bottom:6px}
+/* intro */
+#introfx{position:fixed;inset:0;z-index:200;overflow:hidden;background:radial-gradient(120% 80% at 50% 110%,#2a1f4d 0%,#0f0c24 45%,#05040e 100%);color:#fff;display:grid;place-items:center;transition:opacity .65s ease,transform .65s ease;cursor:pointer}
+#introfx.out{opacity:0;transform:scale(1.06)}
+.ifx-sky i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:0;animation:ifxTw 2.4s ease-in-out var(--d) infinite}
+@keyframes ifxTw{0%,100%{opacity:.1}50%{opacity:.9}}
+.ifx-l{position:absolute;top:0;width:var(--w);transform:translate(-50%,-140%);animation:ifxDrop 1.5s cubic-bezier(.3,1.35,.5,1) var(--dl) forwards}
+.ifx-l .lsv{display:block;width:100%;height:auto;transform-origin:50% -100%;animation:ifxSw 3.2s ease-in-out calc(var(--dl) + 1.2s) infinite;filter:drop-shadow(0 0 14px rgba(255,200,90,.55))}
+.ifx-s{display:block;width:1.5px;height:var(--len);margin:0 auto;background:linear-gradient(#c9a24a00,#c9a24a)}
+.ifx-g{position:absolute;left:50%;bottom:10%;width:240%;aspect-ratio:1;transform:translate(-50%,30%);background:radial-gradient(circle,rgba(255,196,90,.35),transparent 65%);pointer-events:none;opacity:0;animation:ifxFade .8s ease calc(var(--dl) + .9s) forwards}
+@keyframes ifxDrop{0%{transform:translate(-50%,-140%)}100%{transform:translate(-50%,0)}}
+@keyframes ifxSw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes ifxFade{to{opacity:1}}
+.ifx-c{position:relative;text-align:center;padding:0 28px;margin-top:22vh}
+.ifx-star{width:64px;height:64px;margin:0 auto 14px;opacity:0;transform:translate(38vw,-46vh) scale(.2) rotate(-90deg);animation:ifxStar 1.3s cubic-bezier(.2,.8,.25,1) .1s forwards,ifxPulse 2s ease-in-out 1.5s infinite;filter:drop-shadow(0 0 18px #ffd978) drop-shadow(0 0 40px rgba(255,200,90,.6))}
+[dir=ltr] .ifx-star{transform:translate(-38vw,-46vh) scale(.2) rotate(90deg)}
+.ifx-star svg{width:100%;height:100%;display:block}
+@keyframes ifxStar{60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ifxPulse{0%,100%{scale:1}50%{scale:1.15}}
+.ifx-lab,.ifx-m,.ifx-y,.ifx-v{opacity:0;transform:translateY(14px);animation:ifxUp .9s ease forwards}
+.ifx-lab{font-size:14px;letter-spacing:.06em;color:#f3d27a;animation-delay:1.35s}
+.ifx-m{font-family:"Ruqaa","Noto Naskh Arabic",serif;font-size:56px;line-height:1.35;font-weight:700;background:linear-gradient(100deg,#fff3c4,#f3c24e 60%,#d08a1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(243,194,78,.45));animation-delay:1.6s}
+.ifx-y{font-size:13px;opacity:.7;color:#e9dcb5;animation-delay:1.8s}
+.ifx-v{margin-top:14px;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:19px;color:#f6e6b4;animation-delay:2.1s}
+@keyframes ifxUp{to{opacity:1;transform:none}}
+.ifx-y{--o:.7}
+@media (prefers-reduced-motion:reduce){.ifx-l,.ifx-star,.ifx-lab,.ifx-m,.ifx-y,.ifx-v{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
 <body>
@@ -4281,11 +4344,11 @@ const fixSv=v=>{if(v&&typeof v==='object'){if(v['.sv']==='timestamp')return Date
 function ldbRef(p,mk){const ks=p.split('/');let o=LDB;for(let i=0;i<ks.length-1;i++){if(!o[ks[i]]||typeof o[ks[i]]!=='object'){if(!mk)return [null,null];o[ks[i]]={}}o=o[ks[i]]}return [o,ks[ks.length-1]]}
 async function dbGet(p,qs){
   if(!C.db){const [o,k]=ldbRef(p);return o&&o[k]!=null?JSON.parse(JSON.stringify(o[k])):null}
-  const q=await authQ();const r=await fetch(DBR()+p+'.json'+(q||'')+(qs?(q?'&':'?')+qs:''));if(!r.ok)throw new Error('get '+r.status);return r.json();
+  const go=async()=>{const q=await authQ();return fetch(DBR()+p+'.json'+(q||'')+(qs?(q?'&':'?')+qs:''))};let r=await go();if(r.status===401&&AUTH){AUTH.exp=0;r=await go()}if(!r.ok)throw new Error('get '+r.status);return r.json();
 }
 async function dbPut(p,v){
   if(!C.db){const [o,k]=ldbRef(p,1);o[k]=fixSv(v);save('cw2_ldb',LDB);return}
-  const q=await authQ();const r=await fetch(DBR()+p+'.json'+q,{method:'PUT',body:JSON.stringify(v)});if(!r.ok)throw new Error('put '+r.status);
+  const go=async()=>{const q=await authQ();return fetch(DBR()+p+'.json'+q,{method:'PUT',body:JSON.stringify(v)})};let r=await go();if(r.status===401&&AUTH){AUTH.exp=0;r=await go()}if(!r.ok)throw new Error('put '+r.status);
 }
 async function dbDel(p){
   if(!C.db){const [o,k]=ldbRef(p);if(o){delete o[k];save('cw2_ldb',LDB)}return}
@@ -4356,7 +4419,7 @@ function gList(gid){
   let lastBy=null;
   return L_.map(([k,m])=>{
     const left=Math.floor((m.t+DAY-Date.now())/36e5),tl=`${ago2(m.t)} · ${GI.clock} ${esc(cx('left')(left))}`;
-    if(m.sys){lastBy=null;const c=m.cid&&gChObj(m.cid);const txt=m.sys==='join'?g2('sysJoin')(uname(m.by)):g2('sysCh')(uname(m.by),m.name||(c?cname(Object.assign({},c,{id:m.cid})):''));
+    if(m.sys){lastBy=null;const c=m.cid&&gChObj(m.cid);const txt=m.sys==='add'?ga('sysAdd')(uname(m.by),m.names||''):m.sys==='join'?g2('sysJoin')(uname(m.by)):g2('sysCh')(uname(m.by),m.name||(c?cname(Object.assign({},c,{id:m.cid})):''));
       return `<div class="cx-sys"><span>${esc(txt)}</span>${m.cid&&c?`<button class="chip" data-gopen="${esc(m.cid)}">${esc(isMem(m.cid)?g2('open'):g2('join'))}</button>`:''}</div>`}
     const me=m.by===C.me,first=m.by!==lastBy;lastBy=m.by;
     const body=m.poll?pollHTML(gid,k,m):`<div class="cx-x" dir="auto">${esc(m.x)}</div>`;
@@ -4448,7 +4511,7 @@ function newGroupDlg(){
         await dbPut('groups/'+gid,g);await dbPut('gcodes/'+code,gid);await dbPut('gmembers/'+gid+'/'+C.me,true);await dbPut('mygroups/'+C.me+'/'+gid,true);
         G.list[gid]=true;G.g[gid]=g;G.mem[gid]={[C.me]:true};G.ch[gid]={};saveG();
         closeDlg();openGroup(gid);
-      }catch(e){b.disabled=false;d.querySelector('#gerr').textContent=gt('net')}
+      }catch(e){b.disabled=false;d.querySelector('#gerr').textContent=gErr(e)}
     };
   });
 }
@@ -4460,7 +4523,7 @@ function joinGroupDlg(){
         if(G.list[gid]&&G.mem[gid]&&G.mem[gid][C.me]){closeDlg();openGroup(gid);toast(g2('already'));return}
         await dbPut('gmembers/'+gid+'/'+C.me,true);await dbPut('mygroups/'+C.me+'/'+gid,true);G.list[gid]=true;await gLoad(gid);
         gPost(gid,{sys:'join'}).catch(()=>{});closeDlg();openGroup(gid);toast(g2('joined')(gName(gid)))}
-      catch(e){er.textContent=gt('net');b.disabled=false}};
+      catch(e){er.textContent=gErr(e);b.disabled=false}};
     d.querySelector('#gcok').onclick=go;d.querySelector('#gc').onkeydown=e=>{if(e.key==='Enter')go()};
   });
 }
@@ -4505,7 +4568,7 @@ function vGroup(){
   <div class="sec">${esc(g2('gch'))}</div>
   <div class="card gchs">${gCh(gid).length?gCh(gid).map(cid=>gChRow(gid,cid)).join(''):`<p class="mut" style="margin:0">${esc(g2('noCh'))}</p>`}<button class="btn block ghost" data-gact="newch" style="margin-top:10px">${GI.plus}<span>${esc(g2('newCh'))}</span></button></div>
   <div class="sec">${esc(g2('mem'))}</div>
-  <div class="card gmem">${mem.map(x=>`<div class="gm">${av(x)}<span>${esc(uname(x))}${x===C.me?' '+t('you'):''}</span>${x===g.owner?`<em>${esc(g2('owner'))}</em>`:''}</div>`).join('')}</div>
+  <div class="card gmem"><button class="btn block ghost gaddm" data-gact="addm">${GI.plus}<span>${esc(ga('addM'))}</span></button>${mem.map(x=>`<div class="gm">${av(x)}<span>${esc(uname(x))}${x===C.me?' '+t('you'):''}</span>${x===g.owner?`<em>${esc(g2('owner'))}</em>`:''}</div>`).join('')}</div>
   <button class="btn block danger ghost gleave" data-gact="leave">${GI.out}<span>${esc(g2('leave'))}</span></button></div>`;
 }
 vPeople=(function(prev){return function(){if(U.view==='grps')return vGroups();if(U.view==='grp')return vGroup();return prev()}})(vPeople);
@@ -4528,6 +4591,7 @@ M.addEventListener('click',e=>{
   else if(a==='chat')openGChat(gid);
   else if(a==='newch')groupChDlg(gid);
   else if(a==='invite'){const g=G.g[gid];shareText(g2('inviteTxt')(g.name,g.code))}
+  else if(a==='addm')addMembersDlg(gid);
   else if(a==='leave')leaveGroup(gid);
   else if(a==='rename')renameGroup(gid);
 },true);
@@ -4558,13 +4622,87 @@ function navFix(){
   const n=Object.keys(G.list||{}).reduce((s,g)=>s+gUnread(g),0),bd=document.querySelector('nav.tabs .gnb');if(bd){bd.textContent=n>9?'9+':String(n);bd.hidden=!n}
   document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v==='grps'?(U.view==='grps'||U.view==='grp'):x.dataset.v===U.view));
   const hd=document.getElementById('hdr');
-  if(hd&&C.me&&D.users[C.me]&&!document.body.classList.contains('welcome')&&!hd.querySelector('#bellBtn')){
+  if(hd&&C.me&&D.users[C.me]&&!document.body.classList.contains('welcome')&&!document.getElementById('bellBtn')){
     const k=nUnread();hd.insertAdjacentHTML('beforeend',`<button class="hbell${U.view==='notif'?' on':''}" id="bellBtn" aria-label="notifications">${BELL2}${k?`<i>${k>9?'9+':k}</i>`:''}</button>`);bindBell();
   }
 }
 render=(function(prev){return function(){prev();navFix()}})(render);
 applyPrefs=(function(prev){return function(){prev();navFix()}})(applyPrefs);
 setInterval(()=>{if(!document.hidden&&C.me)navFix()},5000);
+
+/* v84: group errors, add members, header only on home + bell on every page title, season intro */
+const GA={
+ ar:{addM:'إضافة أعضاء',addT:'أضف إلى المجموعة',srch:'ابحث بالاسم',fol:'تتابعهم',fers:'يتابعونك',inch:'معك في التحديات',none:'لا يوجد أحد لإضافته بعد. تابع أصدقاءك أو شارك رمز الدعوة.',add:n=>n?'إضافة ('+n+')':'إضافة',shareInv:'دعوة من جهات الاتصال',sysAdd:(a,b)=>a+' أضاف '+b,added:n=>'أُضيف '+n,perm:'الخادم رفض الطلب. قواعد قاعدة البيانات لم تُحدَّث بعد (database.rules.json).',fail:'تعذّر الحفظ، حاول مرة أخرى.',inG:'في المجموعة'},
+ fr:{addM:'Ajouter des membres',addT:'Ajouter au groupe',srch:'Rechercher un nom',fol:'Abonnements',fers:'Abonnés',inch:'Dans vos défis',none:'Personne à ajouter pour l\'instant. Suivez vos amis ou partagez le code.',add:n=>n?'Ajouter ('+n+')':'Ajouter',shareInv:'Inviter depuis les contacts',sysAdd:(a,b)=>a+' a ajouté '+b,added:n=>n+' ajouté(s)',perm:'Le serveur a refusé. Les règles de la base ne sont pas encore publiées (database.rules.json).',fail:'Échec de l\'enregistrement, réessayez.',inG:'Déjà membre'},
+ en:{addM:'Add members',addT:'Add to group',srch:'Search by name',fol:'Following',fers:'Followers',inch:'In your challenges',none:'No one to add yet. Follow your friends or share the invite code.',add:n=>n?'Add ('+n+')':'Add',shareInv:'Invite from contacts',sysAdd:(a,b)=>a+' added '+b,added:n=>n+' added',perm:'The server refused. The database rules aren\'t published yet (database.rules.json).',fail:'Couldn\'t save. Try again.',inG:'Already in'}};
+const ga=k=>(GA[U.lang]||GA.ar)[k];
+function gErr(e){const m=String(e&&e.message||'');if(!navigator.onLine)return gt('net');if(/\b40[13]\b/.test(m))return ga('perm');if(/Failed to fetch|NetworkError|Load failed/i.test(m))return gt('net');return ga('fail')+(m?' ('+m+')':'')}
+const GI_SRCH='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>';
+function addMembersDlg(gid){
+  const g=G.g[gid];if(!g)return;const inG=new Set(gMem(gid));
+  const fo=fol(),fe=Object.keys((D.followers||{})[C.me]||{}).filter(u=>D.users[u]&&u!==C.me);
+  const chp=new Set();myCh(false).forEach(c=>memIds(c.id).forEach(u=>{if(u!==C.me)chp.add(u)}));
+  const seen=new Set(),groups=[[ga('fol'),fo],[ga('fers'),fe],[ga('inch'),[...chp]]].map(([h,l])=>[h,l.filter(u=>{if(seen.has(u))return false;seen.add(u);return true})]).filter(x=>x[1].length);
+  const sel=new Set();
+  const row=u=>`<button type="button" class="amr${inG.has(u)?' dis':''}" data-u="${esc(u)}" ${inG.has(u)?'disabled':''} data-n="${esc(uname(u).toLowerCase())}">${av(u)}<span><bdi>${esc(uname(u))}</bdi></span>${inG.has(u)?`<small>${esc(ga('inG'))}</small>`:'<i class="amc"></i>'}</button>`;
+  dialog(`<div data-notr><h3>${esc(ga('addT'))}</h3><div class="ams">${GI_SRCH}<input id="amq" placeholder="${esc(ga('srch'))}" dir="auto"></div>
+   <div class="aml">${groups.length?groups.map(([h,l])=>`<div class="amh">${esc(h)}</div>${l.map(row).join('')}`).join(''):`<p class="mut">${esc(ga('none'))}</p>`}</div>
+   <button type="button" class="btn ghost block" id="aminv">${GI.share}<span>${esc(ga('shareInv'))}</span></button><p class="err" id="amerr"></p>
+   <div class="row"><button class="btn ghost" data-x>${t('cancel')}</button><button class="btn" id="amok" disabled>${esc(ga('add')(0))}</button></div></div>`,d=>{
+    const ok=d.querySelector('#amok');
+    d.querySelector('.aml').onclick=e=>{const b=e.target.closest('.amr');if(!b||b.disabled)return;const u=b.dataset.u;if(sel.has(u))sel.delete(u);else sel.add(u);b.classList.toggle('on',sel.has(u));ok.disabled=!sel.size;ok.textContent=ga('add')(sel.size)};
+    d.querySelector('#amq').oninput=e=>{const q=e.target.value.trim().toLowerCase();d.querySelectorAll('.amr').forEach(b=>b.hidden=!!q&&!b.dataset.n.includes(q))};
+    d.querySelector('#aminv').onclick=()=>shareText(g2('inviteTxt')(g.name,g.code));
+    ok.onclick=async()=>{ok.disabled=true;const er=d.querySelector('#amerr');er.textContent='';const done=[];
+      try{for(const u of sel){await dbPut('gmembers/'+gid+'/'+u,true);await dbPut('mygroups/'+u+'/'+gid,true);G.mem[gid]=G.mem[gid]||{};G.mem[gid][u]=true;done.push(u)}}
+      catch(e){er.textContent=gErr(e);ok.disabled=false}
+      if(done.length){saveG();const names=done.map(uname).join('، ');gPost(gid,{sys:'add',names:names.slice(0,200)}).catch(()=>{});if(!er.textContent){closeDlg();toast(ga('added')(names))}render()}
+    };
+  },true);
+}
+/* header: only on home; bell sits on each page's title row */
+function bellHTML(){const k=nUnread();return `<button class="hbell${U.view==='notif'?' on':''}" id="bellBtn" aria-label="notifications">${BELL2}${k?`<i>${k>9?'9+':k}</i>`:''}</button>`}
+function placeBell(){
+  const ok=C.me&&D.users[C.me]&&!document.body.classList.contains('welcome'),home=U.view==='ch';
+  document.body.classList.toggle('nohdr',!!ok&&!home);
+  const hd=document.getElementById('hdr');let b=document.getElementById('bellBtn');
+  if(!ok){if(b)b.remove();return}
+  const want=home?hd:(U.view==='notif'?null:M);
+  if(b&&want&&want.contains(b)){const k=nUnread(),i=b.querySelector('i');if(k){if(i)i.textContent=k>9?'9+':k;else b.insertAdjacentHTML('beforeend',`<i>${k>9?'9+':k}</i>`)}else if(i)i.remove();return}
+  document.querySelectorAll('#bellBtn').forEach(x=>x.remove());if(!want)return;
+  if(home){hd.insertAdjacentHTML('beforeend',bellHTML());bindBell();return}
+  const h=M.querySelector('h2');if(!h)return;const p=h.parentElement;let host;
+  if(p.classList.contains('phead')||p.classList.contains('nhead')||p.classList.contains('ttl-row'))host=p;
+  else if(p.parentElement&&p.parentElement.classList.contains('dhead'))host=p.parentElement;
+  else if(p.classList.contains('dhead'))host=p;
+  else{const w=document.createElement('div');w.className='ttl-row';h.before(w);w.appendChild(h);host=w}
+  const gear=host.classList.contains('phead')&&host.querySelector('.gearb');
+  if(gear){if(U.view==='group'&&!host.querySelector('.pedit'))gear.insertAdjacentHTML('beforebegin',`<button class="icon gearb pedit" data-act="editme" aria-label="${esc(t('editRules')||'edit')}">${GI.edit}</button>`);gear.insertAdjacentHTML('beforebegin',bellHTML());gear.previousElementSibling.classList.add('pbell')}
+  else{host.insertAdjacentHTML('beforeend',bellHTML());host.lastElementChild.classList.add('pbell')}
+  bindBell();
+}
+navFix=(function(prev){return function(){prev();placeBell()}})(navFix);
+render=(function(prev){return function(){prev();placeBell()}})(render);
+/* season intro: star + falling lanterns + the month */
+function introFX(){
+  if(!C.me||!D.users[C.me]||document.body.classList.contains('welcome'))return;
+  try{if(sessionStorage.getItem('cw_ifx'))return;sessionStorage.setItem('cw_ifx','1')}catch(e){}
+  const td=today(),h=hij(td);if(!h)return;const m=h.m,ram=m===9,hr=HARAM.includes(m);if(!ram&&!hr)return;
+  const X=HXX()||{},mn=hName(m),L_=U.lang;
+  const lab=ram?(L_==='ar'?'مبارك عليكم الشهر':L_==='fr'?'Ramadan Moubarak':'Ramadan Kareem'):(X.t||'الأشهر الحُرُم');
+  const sub=ram?'﴿شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ﴾':(X.v||'﴿فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾');
+  const LS_=[[8,70,.55,44,0],[24,150,.85,34,4],[50,105,.7,52,ram?1:0],[76,150,1,34,4],[92,70,.6,44,ram?2:0]];
+  const stars=Array.from({length:46},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*70).toFixed(1)}%;--s:${(Math.random()*2+1).toFixed(1)}px;--d:${(Math.random()*2).toFixed(2)}s"></i>`).join('');
+  const el=document.createElement('div');el.id='introfx';el.setAttribute('data-notr','');el.dir=L_==='ar'?'rtl':'ltr';
+  el.innerHTML=`<div class="ifx-sky">${stars}</div>
+   ${LS_.map(([x,len,dl,w,g],i)=>`<div class="ifx-l" style="left:${x}%;--len:${len}px;--dl:${dl}s;--w:${w}px"><span class="ifx-s"></span>${lanternSVG('fx'+i,LGL[g])}<span class="ifx-g"></span></div>`).join('')}
+   <div class="ifx-c"><div class="ifx-star"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ifxg"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffd978"/><stop offset="1" stop-color="#d79b2b"/></radialGradient></defs><path d="M50 4C53 36 64 47 96 50C64 53 53 64 50 96C47 64 36 53 4 50C36 47 47 36 50 4Z" fill="url(#ifxg)"/></svg></div>
+   <div class="ifx-lab">${esc(lab)}</div><div class="ifx-m">${esc(mn)}</div><div class="ifx-y">${h.y}</div><div class="ifx-v">${sub}</div></div>`;
+  document.body.appendChild(el);
+  let gone=false;const end=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>el.remove(),700)};
+  el.onclick=end;setTimeout(end,4600);
+}
+setTimeout(introFX,60);
 
 render();
 if(U.rem&&U.rem.on)schedRem();
