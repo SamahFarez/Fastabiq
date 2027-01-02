@@ -1289,11 +1289,22 @@ body.chatopen #dlg{z-index:95}body.chatopen .toast,body.chatopen #toast{z-index:
 /* v81: no horizontal scroll, no rubber-band */
 *,*::before,*::after{box-sizing:border-box}
 html,body{max-width:100%;overflow-x:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-body{touch-action:pan-y;position:relative}
 #main,main,.wrap{max-width:100%;overflow-x:hidden}
 .flstrip,.gstrip,.mstrip,.chips,.seg{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .cx-l{overscroll-behavior:contain}
 img,svg,video,canvas{max-width:100%}
+
+/* v82 shell */
+html{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100%;height:100dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+#hdr{position:sticky;top:0}
+.hbell{position:relative;appearance:none;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:inherit;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;margin-inline-start:auto;order:9}
+.hbell.on{background:var(--accsoft,rgba(0,0,0,.08));color:var(--acc)}
+.hbell i{position:absolute;top:-3px;inset-inline-end:-3px;font-style:normal;background:#e5484d;color:#fff;border-radius:99px;font-size:10px;font-weight:800;min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+/* LTR: banner moon goes to the right so it does not cover the calendar icon */
+[dir=ltr] .bnA{background-position:right 14px top 10px,center,center,center!important}
+[dir=ltr] .bnA::before{left:auto;right:-22px}
+[dir=ltr] .bnA .bhead{padding-right:66px}
 </style>
 </head>
 <body>
@@ -1304,7 +1315,7 @@ img,svg,video,canvas{max-width:100%}
   <button data-v="ch"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2" fill="currentColor" fill-opacity=".15"/><path d="M3.5 9.6h17M8 3v4M16 3v4"/><path d="M13.6 11.7a3.5 3.5 0 1 0 3 5.1 2.8 2.8 0 0 1-3-5.1z" fill="currentColor" stroke="none"/><path d="m8.7 12.4.55 1.25 1.25.55-1.25.55-.55 1.25-.55-1.25-1.25-.55 1.25-.55z" fill="currentColor" stroke="none"/></svg><span></span></button>
   <button data-v="disc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".15"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor" fill-opacity=".35"/></svg><span></span></button>
   <button data-v="rank"><svg viewBox="0 0 256 256" class="ph" fill="currentColor" style="stroke:none"><path d="M200,48v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112V48Z" opacity="0.2"/><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/></svg><span></span></button>
-  <button data-v="notif"><span class="nbw"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" fill="currentColor" fill-opacity=".15"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><i class="nbadge" hidden></i></span><span></span></button>
+  <button data-v="grps"><span class="nbw"><svg viewBox="0 0 24 24"><path d="M4 5.5h12v8.5H9l-3.5 3v-3H4z" fill="currentColor" fill-opacity=".15"/><path d="M19.5 9.5h.5v8h-1.5v2.5l-3-2.5H11"/></svg><i class="nbadge gnb" hidden></i></span><span data-notr></span></button>
   <button data-v="group"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="currentColor" fill-opacity=".15"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span></span></button>
 </nav>
 <div id="dlg" hidden></div>
@@ -4244,7 +4255,7 @@ const GT2={
   poll:'استطلاع',pollT:'استطلاع جديد',pollQ:'السؤال',pollQPh:'أي تحدٍّ نبدأ هذا الأسبوع؟',opt:'خيار',addOpt:'إضافة خيار',send:'إرسال',needQ:'اكتب السؤال وخيارين على الأقل',
   votes:n=>n===0?'لا أصوات بعد':n===1?'صوت واحد':n===2?'صوتان':n<=10?n+' أصوات':n+' صوتًا',makeCh:o=>`أنشئ التحدي: «${o}»`,
   sysJoin:n=>`${n} انضم إلى المجموعة`,sysCh:(n,c)=>`${n} أنشأ تحديًا: «${c}»`,forGroup:n=>`تحدٍّ خاص بمجموعة «${n}»: لا يظهر إلا لأعضائها`,ph:'اكتب رسالة…',all:'الكل',inGroup:'في المجموعة'},
- fr:{groups:'Mes groupes',groupsS:'Petits groupes avec la famille et les amis : discussion effacée après 24 h, sondages et défis rien qu\'à vous.',newG:'Nouveau groupe',joinG:'Rejoindre avec un code',gname:'Nom du groupe',gnamePh:'Ex. : Famille, amis de la mosquée…',icon:'Icône',color:'Couleur',create:'Créer',
+ fr:{groups:'Mes groupes',groupsS:'Petits groupes avec la famille et les amis : discussion effacée après 24 h, sondages et défis rien qu\'à vous.',newG:'Nouveau groupe',joinG:'Avec un code',gname:'Nom du groupe',gnamePh:'Ex. : Famille, amis de la mosquée…',icon:'Icône',color:'Couleur',create:'Créer',
   empty:'Aucun groupe. Créez-en un et invitez vos amis avec le code.',members:n=>n+(n<2?' membre':' membres'),chs:n=>n===0?'aucun défi':n+(n<2?' défi':' défis'),
   code:'Code d\'invitation',invite:'Inviter',inviteTxt:(n,c)=>`Rejoins mon groupe « ${n} » dans l'application Fastabiqu Al-Khayrat avec le code : ${c}`,chat:'Discussion',chatS:'Messages et sondages effacés après 24 h',
   gch:'Défis du groupe',newCh:'Nouveau défi du groupe',noCh:'Aucun défi. Proposez des idées dans un sondage, puis créez le défi.',join:'Rejoindre',open:'Ouvrir',race:'Classement',streak:'Flamme',
@@ -4472,7 +4483,7 @@ function gRow(gid){
 }
 function vGroups(){
   const L_=Object.keys(G.list).filter(gid=>G.g[gid]);
-  return `<div data-notr><div class="dhead"><button class="icon sm" data-act="back" aria-label="${esc(t('back'))}">‹</button><span class="ci" style="--ic:#5b5fe0">${GI.users}</span><div style="flex:1;min-width:0"><h2 class="dname">${esc(g2('groups'))}</h2><div class="mut" style="font-size:13px">${esc(g2('groupsS'))}</div></div></div>
+  return `<div data-notr><div class="dhead"><span class="ci" style="--ic:#5b5fe0">${GI.users}</span><div style="flex:1;min-width:0"><h2 class="dname">${esc(g2('groups'))}</h2><div class="mut" style="font-size:13px">${esc(g2('groupsS'))}</div></div></div>
   <div class="row grp-acts"><button class="btn" data-gact="new">${GI.plus}<span>${esc(g2('newG'))}</span></button><button class="btn ghost" data-gact="join">${GI.key}<span>${esc(g2('joinG'))}</span></button></div>
   ${L_.length?L_.map(gRow).join(''):`<div class="card gempty">${SV('<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.7-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M15.5 5.8a2.8 2.8 0 0 1 0 5.4M17.5 14.6c1.6.6 2.6 2.1 3 4.4"/>',40)}<p class="mut">${esc(g2('empty'))}</p></div>`}</div>`;
 }
@@ -4536,6 +4547,24 @@ maybeAskGoogle=(function(prev){return async function(){
   if(hasServer()&&!gChecked)return;
   prev();
 }})(maybeAskGoogle);
+
+
+/* v82: app shell (header and nav never move), groups tab, bell in header */
+window.scrollTo=(function(orig){return function(a,b){try{if(typeof a==='object')document.body.scrollTo(a);else document.body.scrollTo(a||0,b||0)}catch(e){orig.apply(window,arguments)}}})(window.scrollTo);
+const GTAB={ar:'المجموعات',fr:'Groupes',en:'Groups'};
+const BELL2='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" fill="currentColor" fill-opacity=".12"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>';
+function navFix(){
+  const b=document.querySelector('nav.tabs button[data-v="grps"]>span:last-child');if(b)b.textContent=GTAB[U.lang]||GTAB.ar;
+  const n=Object.keys(G.list||{}).reduce((s,g)=>s+gUnread(g),0),bd=document.querySelector('nav.tabs .gnb');if(bd){bd.textContent=n>9?'9+':String(n);bd.hidden=!n}
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v==='grps'?(U.view==='grps'||U.view==='grp'):x.dataset.v===U.view));
+  const hd=document.getElementById('hdr');
+  if(hd&&C.me&&D.users[C.me]&&!document.body.classList.contains('welcome')&&!hd.querySelector('#bellBtn')){
+    const k=nUnread();hd.insertAdjacentHTML('beforeend',`<button class="hbell${U.view==='notif'?' on':''}" id="bellBtn" aria-label="notifications">${BELL2}${k?`<i>${k>9?'9+':k}</i>`:''}</button>`);bindBell();
+  }
+}
+render=(function(prev){return function(){prev();navFix()}})(render);
+applyPrefs=(function(prev){return function(){prev();navFix()}})(applyPrefs);
+setInterval(()=>{if(!document.hidden&&C.me)navFix()},5000);
 
 render();
 if(U.rem&&U.rem.on)schedRem();
