@@ -1368,6 +1368,16 @@ main>.ttl-row{margin:6px 0 12px}
 @keyframes ifxUp{to{opacity:1;transform:none}}
 .ifx-y{--o:.7}
 @media (prefers-reduced-motion:reduce){.ifx-l,.ifx-star,.ifx-lab,.ifx-m,.ifx-y,.ifx-v{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* v85 */
+.qcg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:34vh;overflow-y:auto;padding:2px}
+.qcg button{display:flex;align-items:center;gap:8px;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit;text-align:start;min-width:0}
+.qcg button b{font-size:12.5px;font-weight:600;line-height:1.3;min-width:0}
+.qcg button .ci{width:32px;height:32px;flex:none}
+.qcg button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent)}
+#qcok{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px}
+.gicp{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-height:30vh;overflow-y:auto}
+.icons#cic{max-height:30vh;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -4589,7 +4599,7 @@ M.addEventListener('click',e=>{
   else if(a==='new')newGroupDlg();
   else if(a==='join')joinGroupDlg();
   else if(a==='chat')openGChat(gid);
-  else if(a==='newch')groupChDlg(gid);
+  else if(a==='newch')quickChDlg(gid);
   else if(a==='invite'){const g=G.g[gid];shareText(g2('inviteTxt')(g.name,g.code))}
   else if(a==='addm')addMembersDlg(gid);
   else if(a==='leave')leaveGroup(gid);
@@ -4703,6 +4713,119 @@ function introFX(){
   el.onclick=end;setTimeout(end,4600);
 }
 setTimeout(introFX,60);
+
+/* v85: more icons, edit group (name/icon/color), quick group challenges */
+Object.assign(IC,{
+ book:'<path d="M5 4.5h10.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".18"/><path d="M5 18a2 2 0 0 1 2-2h10.5M9 8h5M9 11h4"/>',
+ sun:'<circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity=".18"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+ moon:'<path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.3 6.3 0 0 0 10.1 10.1z" fill="currentColor" fill-opacity=".18"/>',
+ sujood:'<circle cx="17.5" cy="15.4" r="1.9"/><path d="M3 19.5h18M4.5 19.5c.6-3.5 2.6-6.4 5.6-6.4 2.2 0 3.6 1.2 4.9 2.6M10.1 13.1 13 9.5"/><path d="M2.5 21.5h19" opacity=".5"/>',
+ dates:'<ellipse cx="9" cy="14" rx="3.4" ry="5.2" transform="rotate(-25 9 14)" fill="currentColor" fill-opacity=".18"/><ellipse cx="15.5" cy="12.5" rx="3.2" ry="5" transform="rotate(20 15.5 12.5)"/><path d="M11 4.5c1 1.2 1.2 2.6.9 4"/>',
+ cup:'<path d="M4.5 8.5h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z" fill="currentColor" fill-opacity=".18"/><path d="M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.8M8 2.8c-.8 1 .8 2-.1 3.2M12 2.8c-.8 1 .8 2-.1 3.2"/>',
+ dumbbell:'<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11" /><rect x="5" y="7" width="3" height="10" rx="1" fill="currentColor" fill-opacity=".18"/><rect x="16" y="7" width="3" height="10" rx="1" fill="currentColor" fill-opacity=".18"/>',
+ walk:'<circle cx="13" cy="4.5" r="1.8"/><path d="M10.5 21l2-5.5-2.5-2.5 1-5 3 2.5 3 .5M12.5 15.5 15 21M10.8 8 7.5 9.5 6.5 13"/>',
+ bike:'<circle cx="6" cy="16" r="3.6"/><circle cx="18" cy="16" r="3.6"/><path d="M6 16l4-7h5l3 7M10 9 8.8 6.5H7M15 9l-3 7H6"/>',
+ bed:'<path d="M3 18.5V6M3 14h18v4.5M21 14v-2a3 3 0 0 0-3-3h-7v5" fill="currentColor" fill-opacity=".18"/><circle cx="7" cy="11" r="1.8"/><path d="M15.5 3.5h3l-3 3h3"/>',
+ phoneoff:'<rect x="6.5" y="2.8" width="11" height="18.4" rx="2.5" fill="currentColor" fill-opacity=".18"/><path d="M10.5 18h3M3.5 3.5l17 17"/>',
+ pen:'<path d="M15.5 4.5l4 4L9 19l-5 1 1-5z" fill="currentColor" fill-opacity=".18"/><path d="M13.5 6.5l4 4"/>',
+ bulb:'<path d="M9 17.5h6M9.8 20.5h4.4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2v1.7h5.2v-1.7c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="currentColor" fill-opacity=".18"/>',
+ tree:'<path d="M12 21.5V15M12 2.8l-6 8h3l-4 5.2h14l-4-5.2h3z" fill="currentColor" fill-opacity=".18"/>',
+ home:'<path d="M3.5 11 12 3.8l8.5 7.2M5.8 9.2v11.3h12.4V9.2" fill="currentColor" fill-opacity=".18"/><path d="M10 20.5v-5h4v5"/>',
+ family:'<circle cx="8" cy="6.5" r="2.3"/><circle cx="16" cy="6.5" r="2.3"/><circle cx="12" cy="12.6" r="1.8"/><path d="M3.8 19.5c.3-4 1.8-6.4 4.2-6.4M20.2 19.5c-.3-4-1.8-6.4-4.2-6.4M9 20.5c.3-2.6 1.4-4 3-4s2.7 1.4 3 4"/>',
+ coin:'<ellipse cx="12" cy="7" rx="7" ry="3" fill="currentColor" fill-opacity=".18"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+ gift:'<rect x="3.5" y="8" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".18"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8C10.5 4 6.5 4 7 6.5 7.3 8 12 8 12 8zm0 0c1.5-4 5.5-4 5-1.5C16.7 8 12 8 12 8z"/>',
+ clock:'<circle cx="12" cy="12.5" r="8" fill="currentColor" fill-opacity=".18"/><path d="M12 8v4.8l3 1.8M4.5 4.5l2.5-2M19.5 4.5l-2.5-2"/>',
+ apple:'<path d="M12 7.5c-2-1.6-6.5-1.2-6.5 4 0 4.5 3 9 5 9 .8 0 1-.5 1.5-.5s.7.5 1.5.5c2 0 5-4.5 5-9 0-5.2-4.5-5.6-6.5-4z" fill="currentColor" fill-opacity=".18"/><path d="M12 7.5c0-2 1-3.8 3-4.5"/>',
+ nosugar:'<rect x="5.5" y="6.5" width="13" height="11" rx="2" fill="currentColor" fill-opacity=".18"/><path d="M9 6.5v11M15 6.5v11M3.5 3.5l17 17"/>',
+ smile:'<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".18"/><path d="M8.5 14.2a4.2 4.2 0 0 0 7 0M9.2 9.5h.01M14.8 9.5h.01"/>',
+ mountain:'<path d="M2.5 19.5l6.5-11 4 6.5 2.5-3.5 6 8z" fill="currentColor" fill-opacity=".18"/><path d="M7.2 11.5 9 13l1.6-1.5"/>',
+ flag:'<path d="M5 21V3.5M5 4h12l-2.5 4.2L17 12.5H5" fill="currentColor" fill-opacity=".18"/>',
+ grad:'<path d="M2.5 9 12 4.5 21.5 9 12 13.5z" fill="currentColor" fill-opacity=".18"/><path d="M6.5 11v4.5c1.5 1.6 3.3 2.3 5.5 2.3s4-.7 5.5-2.3V11M21.5 9v5"/>',
+ globe:'<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".18"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5S14.4 18.1 12 20.5M12 3.5C9.6 5.9 8.5 8.7 8.5 12s1.1 6.1 3.5 8.5"/>',
+ leafx:'<path d="M5 19c0-8 5-13.5 14.5-14-.2 9.5-5.6 14.5-13.5 14.5z" fill="currentColor" fill-opacity=".18"/><path d="M5 19.5c3-4 6-6.6 9.5-8.5"/>',
+ music_off:'<path d="M9 17.5V6l10-2v11.5"/><circle cx="6.8" cy="17.5" r="2.3"/><circle cx="16.8" cy="15.5" r="2.3"/><path d="M3.5 3.5l17 17"/>',
+ tongue:'<path d="M4.5 5.5h15v9.5h-8L7 19v-4H4.5z" fill="currentColor" fill-opacity=".18"/><path d="M4 4l16 16"/>',
+ eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="12" r="2.8"/>',
+ star:'<path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor" fill-opacity=".18"/>'
+});
+Object.assign(ICOL,{book:'#8a5a2b',sun:'#e0a11e',moon:'#5b4ad0',sujood:'#2f8a5b',dates:'#9a5a1e',cup:'#a0522d',dumbbell:'#d04a3a',walk:'#13907d',bike:'#1f8fb0',bed:'#5a64c9',phoneoff:'#6b6480',pen:'#3a6fd0',bulb:'#d4a017',tree:'#2e8b3e',home:'#c9632b',family:'#d4486a',coin:'#c09020',gift:'#c93a7a',clock:'#4a7ac9',apple:'#d43a3a',nosugar:'#9a4ac0',smile:'#e08a1e',mountain:'#4a8a7a',flag:'#d04a3a',grad:'#3a4ad0',globe:'#1f8fb0',leafx:'#3a9a4a',music_off:'#7a5ab0',tongue:'#b0443a',eye:'#3a7a9a',star:'#d4a017'});
+const NEWIC=['book','sujood','sun','moon','dates','cup','apple','nosugar','dumbbell','walk','bike','mountain','bed','clock','phoneoff','music_off','tongue','eye','pen','bulb','grad','globe','tree','leafx','home','family','coin','gift','smile','flag','star'];
+NEWIC.forEach(k=>{if(!PICK.includes(k))PICK.push(k)});
+const GICONS2=['users','family','home','mosque','quran','book','moonstar','moon','sun','heart','hands','sujood','kaaba','lantern','star','run','walk','dumbbell','bike','mountain','water','cup','dates','apple','leaf','tree','fire','flag','grad','bulb','pen','globe','gift','smile','coin'].filter(k=>IC[k]);
+GICONS.length=0;GICONS2.forEach(k=>GICONS.push(k));
+/* strings */
+const QC={
+ ar:{quick:'تحدٍّ سريع للمجموعة',pick:'اختر فكرة',mode:'النوع',race:'ترتيب',streak:'سلسلة',dur:'المدة',w1:'أسبوع',m1:'شهر',m40:'40 يومًا',open:'بلا نهاية',name:'الاسم',create:'أنشئ التحدي',more:'خيارات أكثر',editG:'تعديل المجموعة',save:'حفظ',raceS:'الأعلى مجموعًا يتصدّر',streakS:'لا تكسر السلسلة يوميًا',made:n=>'أُنشئ «'+n+'» للمجموعة'},
+ fr:{quick:'Défi rapide pour le groupe',pick:'Choisis une idée',mode:'Type',race:'Classement',streak:'Série',dur:'Durée',w1:'1 semaine',m1:'1 mois',m40:'40 jours',open:'Sans fin',name:'Nom',create:'Créer le défi',more:'Plus d\'options',editG:'Modifier le groupe',save:'Enregistrer',raceS:'Le plus haut total mène',streakS:'Ne casse pas la série',made:n=>'« '+n+' » créé pour le groupe'},
+ en:{quick:'Quick group challenge',pick:'Pick an idea',mode:'Type',race:'Leaderboard',streak:'Streak',dur:'Duration',w1:'1 week',m1:'1 month',m40:'40 days',open:'No end',name:'Name',create:'Create challenge',more:'More options',editG:'Edit group',save:'Save',raceS:'Highest total leads',streakS:'Don\'t break the chain',made:n=>'“'+n+'” created for the group'}};
+const qc=k=>(QC[U.lang]||QC.ar)[k];
+/* [icon, qty?, unit{ar,fr,en}|null, names ar/fr/en] */
+const QIDEAS=[
+ ['quran',1,['صفحة','page','page'],['ورد القرآن','Lecture du Coran','Quran reading']],
+ ['sunrise',0,null,['أذكار الصباح والمساء','Adhkar matin et soir','Morning & evening adhkar']],
+ ['moonstar',0,null,['قيام الليل / الوتر','Qiyam / Witr','Night prayer / Witr']],
+ ['mosque',0,null,['الصلاة في وقتها','Prière à l\'heure','Prayers on time']],
+ ['beads',1,['مرة','fois','times'],['الاستغفار','Istighfar','Istighfar']],
+ ['heart',1,['مرة','fois','times'],['الصلاة على النبي ﷺ','Salawat sur le Prophète ﷺ','Salawat on the Prophet ﷺ']],
+ ['sun',0,null,['صلاة الضحى','Prière de Duha','Duha prayer']],
+ ['sadaqa',0,null,['صدقة يومية','Aumône quotidienne','Daily charity']],
+ ['fast',0,null,['صيام الاثنين والخميس','Jeûne lundi et jeudi','Fast Mon & Thu']],
+ ['book',1,['صفحة','page','page'],['قراءة كتاب','Lire un livre','Read a book']],
+ ['walk',1,['خطوة','pas','steps'],['المشي','Marche','Walking']],
+ ['dumbbell',0,null,['رياضة يومية','Sport quotidien','Daily workout']],
+ ['water',1,['كوب','verre','glass'],['شرب الماء','Boire de l\'eau','Drink water']],
+ ['nosugar',0,null,['بدون سكر','Sans sucre','No sugar']],
+ ['bed',0,null,['النوم مبكرًا','Dormir tôt','Sleep early']],
+ ['phoneoff',0,null,['بدون هاتف قبل النوم','Pas de téléphone avant de dormir','No phone before bed']],
+ ['tongue',0,null,['بدون غيبة','Pas de médisance','No backbiting']],
+ ['pen',0,null,['المراجعة والدراسة','Révision et études','Study session']],
+ ['family',0,null,['برّ الوالدين','Bienfaisance envers les parents','Kindness to parents']],
+ ['smile',0,null,['الابتسامة صدقة','Sourire est une aumône','A smile is charity']]
+];
+const LIx=()=>U.lang==='fr'?1:U.lang==='en'?2:0;
+function quickChDlg(gid){
+  const g=G.g[gid];if(!g)return;let pick=0,mode='race',dur=30;
+  const li=LIx();
+  dialog(`<div data-notr><h3>${esc(qc('quick'))}</h3><div class="gfor">${gIc(g)}<span>${esc(g2('forGroup')(g.name))}</span></div>
+   <label>${esc(qc('pick'))}</label><div class="qcg" id="qcg">${QIDEAS.map((q,i)=>`<button type="button" data-q="${i}" style="--ic:${ICOL[q[0]]||'#6b6480'}"><span class="ci">${svgI(q[0])}</span><b>${esc(q[3][li])}</b></button>`).join('')}</div>
+   <label for="qcn">${esc(qc('name'))}</label><input id="qcn" maxlength="40" dir="auto">
+   <label>${esc(qc('mode'))}</label><div class="ckind qck"><button type="button" data-m="race"><span>${GI.trophy}</span><b>${esc(qc('race'))}</b><small>${esc(qc('raceS'))}</small></button><button type="button" data-m="streak"><span>${GI.flame}</span><b>${esc(qc('streak'))}</b><small>${esc(qc('streakS'))}</small></button></div>
+   <label>${esc(qc('dur'))}</label><div class="chips wrap" id="qcd">${[[7,'w1'],[30,'m1'],[40,'m40'],[0,'open']].map(([n,k])=>`<button type="button" class="chip" data-d="${n}">${esc(qc(k))}</button>`).join('')}</div>
+   <p class="err" id="qcerr"></p>
+   <button class="btn block" id="qcok">${GI.plus}<span>${esc(qc('create'))}</span></button>
+   <div class="row" style="margin-top:8px"><button class="btn ghost" data-x>${t('cancel')}</button><button class="btn ghost" id="qcmore">${esc(qc('more'))}</button></div></div>`,d=>{
+    const nm=d.querySelector('#qcn');
+    const sync=()=>{d.querySelectorAll('#qcg button').forEach(b=>b.classList.toggle('on',+b.dataset.q===pick));d.querySelectorAll('.qck button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));d.querySelectorAll('#qcd button').forEach(b=>b.classList.toggle('on',+b.dataset.d===dur))};
+    const setPick=i=>{pick=i;nm.value=QIDEAS[i][3][li];sync()};
+    d.querySelectorAll('#qcg button').forEach(b=>b.onclick=()=>setPick(+b.dataset.q));
+    d.querySelectorAll('.qck button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;if(mode==='streak'&&dur&&dur<30)dur=0;sync()});
+    d.querySelectorAll('#qcd button').forEach(b=>b.onclick=()=>{dur=+b.dataset.d;sync()});
+    d.querySelector('#qcmore').onclick=()=>{const n=nm.value.trim();closeDlg();setTimeout(()=>groupChDlg(gid,n),0)};
+    setPick(0);
+    d.querySelector('#qcok').onclick=()=>{
+      const n=nm.value.trim().slice(0,40);if(!n){d.querySelector('#qcerr').textContent=t('needC');return}
+      const q=QIDEAS[pick],qty=!!q[1]&&mode!=='streak',nid=uid();
+      G_NEW=gid;ST_NEW=mode==='streak';
+      try{
+        setPath('challenges/'+nid,{name:n,type:qty?'number':'done',share:qty,unit:qty?q[2][li]:'',low:false,vis:'private',code:mkCode(x=>chs().some(y=>y.code===x)),start:today(),icon:q[0],rules:'',days:dur||0,owner:C.me,arch:false,created:Date.now()});
+        setPath('members/'+nid+'/'+C.me,true);
+      }finally{G_NEW=null;ST_NEW=false}
+      closeDlg();toast(qc('made')(n));render();
+    };
+  });
+}
+function editGroupDlg(gid){
+  const g=G.g[gid];if(!g)return;let ic=g.icon||'users';
+  const cols=COLORS.includes(g.color)?COLORS:[g.color].concat(COLORS);
+  dialog(`<div data-notr><h3>${esc(qc('editG'))}</h3><label for="egn">${esc(g2('gname'))}</label><input id="egn" maxlength="30" dir="auto" value="${esc(g.name)}"><label>${esc(g2('icon'))}</label><div class="gicp">${GICONS.map(k=>`<button type="button" data-gi="${k}" class="${k===ic?'on':''}">${svgI(k)}</button>`).join('')}</div><label>${esc(g2('color'))}</label>${swatches(g.color||COLORS[2])}<p class="err" id="egerr"></p><div class="row"><button class="btn ghost" data-x>${t('cancel')}</button><button class="btn" id="egok">${esc(qc('save'))}</button></div></div>`,d=>{
+    const col=swatchSel(d,g.color||COLORS[2]);
+    d.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>{ic=b.dataset.gi;d.querySelectorAll('[data-gi]').forEach(x=>x.classList.toggle('on',x===b))});
+    d.querySelector('#egok').onclick=async()=>{const nm=d.querySelector('#egn').value.trim().slice(0,30);if(!nm)return;const b=d.querySelector('#egok');b.disabled=true;
+      const ng=Object.assign({},g,{name:nm,icon:ic,color:col()});
+      try{await dbPut('groups/'+gid,ng);G.g[gid]=ng;saveG();closeDlg();render()}catch(e){b.disabled=false;d.querySelector('#egerr').textContent=gErr(e)}};
+  },true);
+}
+renameGroup=editGroupDlg;
 
 render();
 if(U.rem&&U.rem.on)schedRem();
